@@ -286,18 +286,68 @@ export function createFirebaseCloudProvider(options: FirebaseSyncOptions): Cloud
       const changes: Record<string, unknown>[] = [];
       const sinceMs = since ? Date.parse(since) : Number.NaN;
       for (const collection of collections) {
+        let pageToken: string | null = null;
+        do {
+          const response = await fetchImpl(
+            firestoreDocUrl(options.config, `users/${session.localId}/${collection}`, {
+              orderBy: "updatedAt",
+              limit: "500",
+              ...(pageToken ? { pageToken } : {}),
+            }),
+            { headers: { Authorization: `Bearer ${session.idToken}` } },
+          );
+          if (!response.ok) {
+            throw new Error(`Firestore pull ${collection} failed: HTTP ${response.status}`);
+          }
+          const data = (await response.json()) as {
+            documents?: unknown[];
+            nextPageToken?: string;
+          };
+          for (const raw of data.documents ?? []) {
+            const normalized = normalizeFirestoreDocument(raw);
+            if (!normalized) continue;
+            if (Number.isFinite(sinceMs)) {
+              const updatedMs = Date.parse(String(normalized.updatedAt ?? ""));
+              if (Number.isFinite(updatedMs) && updatedMs <= sinceMs) continue;
+            }
+            changes.push(normalized);
+          }
+          pageToken = data.nextPageToken || null;
+        } while (pageToken);
+      }
+      let offset = 0;
+      while (true) {
         const response = await fetchImpl(
-          firestoreDocUrl(options.config, `users/${session.localId}/${collection}`, {
-            orderBy: "updatedAt",
-            limit: "500",
-          }),
-          { headers: { Authorization: `Bearer ${session.idToken}` } },
+          `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(options.config.projectId)}/databases/(default)/documents:runQuery`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${session.idToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              structuredQuery: {
+                from: [{ collectionId: "submissions" }],
+                where: {
+                  fieldFilter: {
+                    field: { fieldPath: "uid" },
+                    op: "EQUAL",
+                    value: { stringValue: session.localId },
+                  },
+                },
+                orderBy: [{ field: { fieldPath: "__name__" }, direction: "ASCENDING" }],
+                limit: 500,
+                offset,
+              },
+            }),
+          },
         );
         if (!response.ok) {
-          throw new Error(`Firestore pull ${collection} failed: HTTP ${response.status}`);
+          throw new Error(`Firestore pull submissions failed: HTTP ${response.status}`);
         }
-        const data = (await response.json()) as { documents?: unknown[] };
-        for (const raw of data.documents ?? []) {
+        const rows = (await response.json()) as Array<{ document?: unknown }>;
+        const documents = rows.flatMap((row) => (row.document ? [row.document] : []));
+        for (const raw of documents) {
           const normalized = normalizeFirestoreDocument(raw);
           if (!normalized) continue;
           if (Number.isFinite(sinceMs)) {
@@ -306,6 +356,8 @@ export function createFirebaseCloudProvider(options: FirebaseSyncOptions): Cloud
           }
           changes.push(normalized);
         }
+        if (documents.length < 500) break;
+        offset += documents.length;
       }
       return { changes, serverTime: new Date().toISOString() };
     },

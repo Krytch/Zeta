@@ -106,6 +106,7 @@ describe("Firebase connector", () => {
       if (url.includes("syncOutbox")) {
         return new Response(JSON.stringify({ accepted: ["op_1"], rejected: [] }), { status: 200 });
       }
+      if (url.includes(":runQuery")) return new Response(JSON.stringify([]), { status: 200 });
       return new Response(JSON.stringify({ documents: [document] }), { status: 200 });
     }) as unknown as typeof fetch;
     const provider = createFirebaseCloudProvider({
@@ -128,10 +129,50 @@ describe("Firebase connector", () => {
       version: 3,
       updatedAt: "2026-01-01T00:00:00.000Z",
     });
-    expect(calls.filter((call) => call.url.includes("firestore.googleapis.com"))).toHaveLength(5);
+    expect(
+      calls.filter(
+        (call) => call.url.includes("firestore.googleapis.com") && !call.url.includes(":runQuery"),
+      ),
+    ).toHaveLength(5);
+    expect(calls.some((call) => call.url.includes(":runQuery"))).toBe(true);
 
     const newerOnly = await provider.pull("2026-02-01T00:00:00.000Z");
     expect(newerOnly.changes).toHaveLength(0);
+  });
+
+  it("continues Firestore pulls using page tokens", async () => {
+    const calls: string[] = [];
+    const first = {
+      name: "projects/demo-cp/databases/(default)/documents/users/uid-1/settings/theme",
+      fields: { value: { stringValue: "dark" } },
+      updateTime: "2026-01-01T00:00:00.000Z",
+    };
+    const second = {
+      name: "projects/demo-cp/databases/(default)/documents/users/uid-1/settings/font",
+      fields: { value: { stringValue: "mono" } },
+      updateTime: "2026-01-02T00:00:00.000Z",
+    };
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.includes(":runQuery")) return new Response(JSON.stringify([]));
+      if (url.includes("/settings?") && !url.includes("pageToken=")) {
+        return new Response(JSON.stringify({ documents: [first], nextPageToken: "page-2" }));
+      }
+      if (url.includes("pageToken=page-2")) {
+        return new Response(JSON.stringify({ documents: [second] }));
+      }
+      return new Response(JSON.stringify({ documents: [] }));
+    }) as unknown as typeof fetch;
+    const provider = createFirebaseCloudProvider({
+      config,
+      getSession: () => session,
+      fetchImpl,
+    });
+
+    const result = await provider.pull(null);
+    expect(result.changes).toHaveLength(2);
+    expect(calls.some((url) => url.includes("pageToken=page-2"))).toBe(true);
   });
 
   it("refuses writes without a function endpoint unless direct writes are enabled", async () => {

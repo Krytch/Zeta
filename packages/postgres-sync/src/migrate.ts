@@ -1,9 +1,9 @@
 import { Pool } from "pg";
-import { ensurePostgresSyncSchema, type PoolLike } from "./index.ts";
+import { ensurePostgresSyncSchema, ensureWikiArticlesSchema, type PoolLike } from "./index.ts";
 
-const connectionString = process.env.DATABASE_URL;
+const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!connectionString) {
-  console.error("DATABASE_URL is required for the PostgreSQL sync migration.");
+  console.error("DIRECT_URL or DATABASE_URL is required for the PostgreSQL sync migration.");
   process.exitCode = 1;
 } else {
   const pool = new Pool({
@@ -12,6 +12,7 @@ if (!connectionString) {
   });
   try {
     await ensurePostgresSyncSchema(pool as unknown as PoolLike);
+    await ensureWikiArticlesSchema(pool as unknown as PoolLike);
     console.log("PostgreSQL sync tables are ready.");
   } catch (error) {
     console.error("PostgreSQL sync migration failed:", error);

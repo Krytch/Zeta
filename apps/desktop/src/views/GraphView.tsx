@@ -193,6 +193,10 @@ export function GraphView({
             ?
           </button>
           <span className="mono">{Math.round(camera.scale * 100)}%</span>
+          <span className="pill graph-coverage">
+            {layout.nodes.length} {uiLang === "en" ? "lessons" : "bài"} · {layout.edges.length}{" "}
+            {uiLang === "en" ? "links" : "liên kết"}
+          </span>
           <button className="secondary" onClick={() => zoom(0.15)}>
             +
           </button>

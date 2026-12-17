@@ -45,7 +45,7 @@ export function StlView({ onOpenLesson, onOpenIde, languageMode = "cpp", uiLang 
       </div>
 
       <div className="card">
-        <div className="toolbar compact-sticky-bar" style={{ flexWrap: "wrap" }}>
+        <div className="toolbar compact-tab-bar" style={{ flexWrap: "wrap" }}>
           <input
             aria-label={t(
               uiLang,

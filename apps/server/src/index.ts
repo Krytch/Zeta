@@ -3,7 +3,13 @@ import { randomUUID } from "node:crypto";
 import { buildTutorMessages, type TutorRequest } from "@platform/ai-tutor";
 import { CURRICULUM } from "@platform/curriculum";
 import { BUILTIN_PROBLEMS } from "@platform/problems";
-import { createPostgresSyncProvider, type PoolLike } from "@platform/postgres-sync";
+import {
+  createPostgresSyncProvider,
+  createPostgresWikiStore,
+  type PoolLike,
+  type WikiArticleRecord,
+  type WikiContentStore,
+} from "@platform/postgres-sync";
 import type { ExecuteRequest, OutboxOperation } from "@platform/shared-types";
 import type { SyncStore } from "@platform/sync-engine";
 import { Pool } from "pg";
@@ -28,6 +34,7 @@ export interface ServerOptions {
   provider?: AiProvider | null;
   verifier?: FirebaseTokenVerifier | null;
   syncStore?: SyncStore | null;
+  wikiStore?: WikiContentStore | null;
   allowedOrigins?: readonly string[];
   adminUids?: readonly string[];
   maxBodyBytes?: number;
@@ -130,7 +137,9 @@ function validateExecuteRequest(input: ExecuteRequest, maxBodyBytes: number): vo
   if (!input.toolchainPath || typeof input.toolchainPath !== "string") {
     throw apiError(400, "Thieu toolchainPath");
   }
-  const language = String((input as ExecuteRequest & { language?: string }).language ?? "cpp").toLowerCase();
+  const language = String(
+    (input as ExecuteRequest & { language?: string }).language ?? "cpp",
+  ).toLowerCase();
   const allowed = new Set(["cpp", "cpp17", "c++17", "cpp20", "c++20", "python", "python3", "java"]);
   if (!allowed.has(language)) {
     throw apiError(400, "language chi ho tro cpp17, cpp20, python3, java");
@@ -188,7 +197,7 @@ async function authorizeAdmin(
   }
   const devUid = String(request.headers["x-admin-uid"] ?? "");
   if (admins.length > 0 && !admins.includes(devUid)) {
-      throw apiError(403, "YÃªu cáº§u quyá»n Admin (server-side RBAC)");
+    throw apiError(403, "YÃªu cáº§u quyá»n Admin (server-side RBAC)");
   }
   return { uid: devUid || "local-dev", role: "local-dev-admin" };
 }
@@ -285,13 +294,7 @@ async function handleSyncPull(
 /** Never serialize internal queue links, rejudge snapshots or hidden testcases to clients. */
 function publicSubmission(record: StoredSubmission): Record<string, unknown> {
   const safe: Record<string, unknown> = { ...record };
-  for (const key of [
-    "queueSubmissionId",
-    "clientRequestId",
-    "judgeRequest",
-    "tests",
-    "scoring",
-  ]) {
+  for (const key of ["queueSubmissionId", "clientRequestId", "judgeRequest", "tests", "scoring"]) {
     delete safe[key];
   }
   return safe;
@@ -387,9 +390,7 @@ async function handleSubmissions(
       ...(language ? { language } : {}),
       ...(problemId ? { problemId } : {}),
       ...(status ? { status } : {}),
-      ...(sort === "durationMs" || sort === "scorePercent" || sort === "createdAt"
-        ? { sort }
-        : {}),
+      ...(sort === "durationMs" || sort === "scorePercent" || sort === "createdAt" ? { sort } : {}),
       ...(order === "asc" || order === "desc" ? { order } : {}),
       limit: Number(url.searchParams.get("limit") ?? 20),
       offset: Number(url.searchParams.get("offset") ?? 0),
@@ -490,6 +491,7 @@ export async function handleRequest(
         judge: "educational-subprocess",
         auth: options.verifier ? "firebase-id-token" : "disabled-local-development",
         sync: options.syncStore ? "configured" : "unconfigured",
+        wiki: options.wikiStore ? "configured" : "unconfigured",
         ai: options.provider ? options.provider.name : "unconfigured",
         lessonCount: CURRICULUM.lessons.length,
       });
@@ -553,7 +555,9 @@ export async function handleRequest(
         const rec = q.enqueue({
           request: body.request,
           ...(typeof body.problemId === "string" ? { problemId: body.problemId } : {}),
-          ...(typeof body.clientRequestId === "string" ? { clientRequestId: body.clientRequestId } : {}),
+          ...(typeof body.clientRequestId === "string"
+            ? { clientRequestId: body.clientRequestId }
+            : {}),
         });
         json(response, 202, rec);
       } catch (error) {
@@ -579,6 +583,12 @@ export async function handleRequest(
     if (request.method === "GET" && url.pathname === "/api/problems") {
       const store = options.problemStore;
       json(response, 200, { problems: store ? store.list() : [] });
+      return;
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/wikiArticles") {
+      if (!options.wikiStore) throw apiError(503, "Wiki store chua duoc cau hinh");
+      json(response, 200, { articles: await options.wikiStore.listPublished() });
       return;
     }
 
@@ -621,6 +631,41 @@ export async function handleRequest(
         problems: store.adminList(),
         persistenceError: store.persistenceError ?? null,
       });
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/admin/wikiArticles") {
+      const admin = await authorizeAdmin(request, options);
+      if (!options.wikiStore) throw apiError(503, "Wiki store chua duoc cau hinh");
+      const body = await readJsonObject(
+        request,
+        Math.max(options.maxBodyBytes ?? 2_097_152, 8_388_608),
+      );
+      if (
+        !Array.isArray(body.articles) ||
+        body.articles.length === 0 ||
+        body.articles.length > 500
+      ) {
+        throw apiError(400, "articles phai co tu 1 den 500 bai");
+      }
+      const articles: WikiArticleRecord[] = body.articles.map((raw) => {
+        if (
+          typeof raw !== "object" ||
+          raw === null ||
+          Array.isArray(raw) ||
+          typeof raw.id !== "string" ||
+          !raw.id.trim() ||
+          typeof raw.titleVi !== "string" ||
+          (raw.track !== "cpp" && raw.track !== "python") ||
+          (raw.status !== "draft" && raw.status !== "published")
+        ) {
+          throw apiError(400, "Bai Wiki khong dung dinh dang");
+        }
+        return raw as WikiArticleRecord;
+      });
+      await options.wikiStore.upsertMany(articles);
+      recordAudit(admin.uid, "wiki.bulk-upsert", `${articles.length} articles`);
+      json(response, 200, { ok: true, count: articles.length });
       return;
     }
 
@@ -673,7 +718,9 @@ export async function handleRequest(
           ? { problemId: url.searchParams.get("problemId")! }
           : {}),
         ...(url.searchParams.get("verdict") ? { verdict: url.searchParams.get("verdict")! } : {}),
-        ...(url.searchParams.get("language") ? { language: url.searchParams.get("language")! } : {}),
+        ...(url.searchParams.get("language")
+          ? { language: url.searchParams.get("language")! }
+          : {}),
         ...(url.searchParams.get("status") ? { status: url.searchParams.get("status")! } : {}),
         limit: Number(url.searchParams.get("limit") ?? 50),
         offset: Number(url.searchParams.get("offset") ?? 0),
@@ -691,7 +738,10 @@ export async function handleRequest(
       const admin = await authorizeAdmin(request, options);
       const queue = options.judgeQueue;
       if (!queue) throw apiError(503, "Judge queue chua duoc cau hinh");
-      const errors = queue.list({ status: "ERROR", limit: Number(url.searchParams.get("limit") ?? 50) });
+      const errors = queue.list({
+        status: "ERROR",
+        limit: Number(url.searchParams.get("limit") ?? 50),
+      });
       json(response, 200, {
         ok: true,
         actorUid: admin.uid,
@@ -709,9 +759,7 @@ export async function handleRequest(
       json(response, 200, {
         ok: true,
         actorUid: admin.uid,
-        reports: store.listReports(
-          status === "OPEN" || status === "RESOLVED" ? { status } : {},
-        ),
+        reports: store.listReports(status === "OPEN" || status === "RESOLVED" ? { status } : {}),
       });
       return;
     }
@@ -795,6 +843,7 @@ export function optionsFromEnv(
       })
     : null;
   const syncStore = pool ? createPostgresSyncProvider({ pool: pool as unknown as PoolLike }) : null;
+  const wikiStore = pool ? createPostgresWikiStore(pool as unknown as PoolLike) : null;
   const allowedOrigins = env.SERVER_ALLOWED_ORIGINS
     ? env.SERVER_ALLOWED_ORIGINS.split(",")
         .map((value) => value.trim())
@@ -824,6 +873,7 @@ export function optionsFromEnv(
     ...(provider ? { provider } : { provider: null }),
     ...(verifier ? { verifier } : { verifier: null }),
     ...(syncStore ? { syncStore } : { syncStore: null }),
+    ...(wikiStore ? { wikiStore } : { wikiStore: null }),
     allowedOrigins,
     adminUids,
     maxBodyBytes,
@@ -867,4 +917,3 @@ export { FirebaseTokenVerifier } from "./auth.ts";
 export { createGeminiProvider, createOpenAiCompatibleProvider, providerFromEnv } from "./ai.ts";
 export { JudgeInputError, executeRemote, newExecutionId, parseDiagnostics } from "./judge.ts";
 export { randomUUID };
-

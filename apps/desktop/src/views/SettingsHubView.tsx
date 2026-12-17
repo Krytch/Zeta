@@ -6,6 +6,7 @@ import { SyncView } from "./SyncView";
 import { NotesView } from "./NotesView";
 import { AdminView } from "./AdminView";
 import { t, type UiLanguage } from "../i18n";
+import { useAdminAccess } from "../hooks/useAdminAccess";
 
 interface Props {
   toolchains: ToolchainInfo[];
@@ -25,12 +26,11 @@ export function SettingsHubView({
   uiLang = "vi",
 }: Props) {
   const [tab, setTab] = useState<Tab>("general");
+  const adminAccess = useAdminAccess();
+  const isAdmin = adminAccess.status === "admin";
   return (
     <>
-      <div className="page-head">
-        <h2>{t(uiLang, "settings.title")}</h2>
-      </div>
-      <div className="toolbar compact-sticky-bar" style={{ marginBottom: 12 }}>
+      <div className="toolbar compact-tab-bar settings-tabs page-tab-dock" role="tablist">
         <button
           className={tab === "general" ? "primary" : "secondary"}
           onClick={() => setTab("general")}
@@ -49,12 +49,14 @@ export function SettingsHubView({
         <button className={tab === "data" ? "primary" : "secondary"} onClick={() => setTab("data")}>
           {t(uiLang, "settings.tabData")}
         </button>
-        <button
-          className={tab === "admin" ? "primary" : "secondary"}
-          onClick={() => setTab("admin")}
-        >
-          {t(uiLang, "settings.tabAdmin")}
-        </button>
+        {isAdmin && (
+          <button
+            className={tab === "admin" ? "primary" : "secondary"}
+            onClick={() => setTab("admin")}
+          >
+            {t(uiLang, "settings.tabAdmin")}
+          </button>
+        )}
       </div>
       {tab === "general" && (
         <SettingsView
@@ -75,7 +77,14 @@ export function SettingsHubView({
       )}
       {tab === "sync" && <SyncView onError={onError} uiLang={uiLang} />}
       {tab === "data" && <NotesView onError={onError} uiLang={uiLang} />}
-      {tab === "admin" && <AdminView toolchains={toolchains} uiLang={uiLang} onError={onError} />}
+      {adminAccess.status === "error" && (
+        <p className="notice" role="status">
+          {adminAccess.message}
+        </p>
+      )}
+      {tab === "admin" && isAdmin && (
+        <AdminView toolchains={toolchains} uiLang={uiLang} onError={onError} />
+      )}
     </>
   );
 }

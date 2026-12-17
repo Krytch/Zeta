@@ -405,7 +405,9 @@ export function VisualizerView({
         <h2>{t(uiLang, "visualizer.title")}</h2>
       </div>
 
-      <div className={`visualizer-layout${sidebarPinned ? " sidebar-pinned" : ""}`}>
+      <div
+        className={`visualizer-layout${sidebarPinned ? " sidebar-pinned" : ""}${sidebarOpen ? " sidebar-open" : ""}`}
+      >
         <aside
           className={`visualizer-sidebar ${sidebarOpen ? "is-open" : "is-closed"}`}
           aria-label="Danh mục mô phỏng"
@@ -696,39 +698,23 @@ export function VisualizerView({
                   <div className="trace-action">{current.actionVi}</div>
                   <div className="muted">{current.explanationVi}</div>
                 </div>
+              </div>
 
-                <div className="trace-inspector">
-                  <div>
-                    <span className="viz-label">Biến</span>
-                    {current.variables.length === 0 ? (
-                      <span className="muted">—</span>
-                    ) : (
-                      <div className="trace-vars">
-                        {current.variables.map((variable) => (
-                          <span key={variable.name} className="trace-var">
-                            <span className="trace-var-name">{variable.name}</span>
-                            <span className="trace-var-value mono">{variable.value}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
+              <div className="card viz-inspector">
+                <h3>Trạng thái mô phỏng</h3>
+                <span className="viz-label">Biến</span>
+                {current.variables.length === 0 ? (
+                  <span className="muted">—</span>
+                ) : (
+                  <div className="trace-vars">
+                    {current.variables.map((variable) => (
+                      <span key={variable.name} className="trace-var">
+                        <span className="trace-var-name">{variable.name}</span>
+                        <span className="trace-var-value mono">{variable.value}</span>
+                      </span>
+                    ))}
                   </div>
-                  <div>
-                    <span className="viz-label">Sự kiện gần đây</span>
-                    <div className="trace-events">
-                      {visibleEvents.length === 0 && <span className="muted">—</span>}
-                      {visibleEvents.map((item) => (
-                        <span
-                          className={`trace-event state-${eventClass(item.kind)}`}
-                          key={item.id}
-                        >
-                          <span className="mono">#{item.id}</span> {item.messageVi}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
+                )}
                 {Object.keys(current.metrics).length > 0 && (
                   <div className="trace-vars metrics">
                     {Object.entries(current.metrics).map(([name, value]) => (
@@ -739,6 +725,15 @@ export function VisualizerView({
                     ))}
                   </div>
                 )}
+                <span className="viz-label">Sự kiện gần đây</span>
+                <div className="trace-events">
+                  {visibleEvents.length === 0 && <span className="muted">—</span>}
+                  {visibleEvents.map((item) => (
+                    <span className={`trace-event state-${eventClass(item.kind)}`} key={item.id}>
+                      <span className="mono">#{item.id}</span> {item.messageVi}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="trace-stage viz-stage">

@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { createServer } from "vite";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -83,32 +85,41 @@ try {
 
     if (pending.length > 0) {
       const updates = Object.fromEntries(pending.map(({ id, data }) => [id, data]));
-      const result = spawnSync(
-        process.execPath,
-        [
-          firebaseCli,
-          "database:update",
-          "/wikiArticles",
-          "--project",
-          projectId,
-          "--instance",
-          instance,
-          "--force",
-        ],
-        {
-          input: JSON.stringify(updates),
-          encoding: "utf8",
-          maxBuffer: 8 * 1024 * 1024,
-          windowsHide: true,
-        },
-      );
-      if (result.error) throw result.error;
-      if (result.status !== 0) {
-        throw new Error(
-          result.stderr.trim() || `Firebase CLI exited with status ${result.status}.`,
+      const tempDirectory = mkdtempSync(join(tmpdir(), "cp-wiki-publish-"));
+      const inputFile = join(tempDirectory, "wiki-articles.json");
+      try {
+        writeFileSync(inputFile, JSON.stringify(updates), "utf8");
+        const result = spawnSync(
+          process.execPath,
+          [
+            firebaseCli,
+            "database:update",
+            "/wikiArticles",
+            inputFile,
+            "--project",
+            projectId,
+            "--instance",
+            instance,
+            "--force",
+          ],
+          {
+            encoding: "utf8",
+            maxBuffer: 8 * 1024 * 1024,
+            windowsHide: true,
+          },
         );
+        if (result.error) throw result.error;
+        if (result.status !== 0) {
+          throw new Error(
+            result.stderr.trim() ||
+              result.stdout.trim() ||
+              `Firebase CLI exited with status ${result.status}.`,
+          );
+        }
+        if (result.stdout.trim()) console.log(result.stdout.trim());
+      } finally {
+        rmSync(tempDirectory, { recursive: true, force: true });
       }
-      if (result.stdout.trim()) console.log(result.stdout.trim());
     }
 
     console.log(

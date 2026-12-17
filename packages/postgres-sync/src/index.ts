@@ -2,6 +2,12 @@ import type { OutboxOperation } from "@platform/shared-types";
 import type { SyncHealthResult, SyncPullResult, SyncPushResult } from "@platform/sync-engine";
 
 export { syncDocuments, outboxProcessed } from "./schema.ts";
+export {
+  createPostgresWikiStore,
+  ensureWikiArticlesSchema,
+  type WikiArticleRecord,
+  type WikiContentStore,
+} from "./wiki.ts";
 
 export interface QueryResult {
   rows: Array<Record<string, unknown>>;

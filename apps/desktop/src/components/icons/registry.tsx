@@ -24,6 +24,8 @@ import {
   Map as MapIcon,
   Network,
   NotebookPen,
+  PanelLeftClose,
+  PanelLeftOpen,
   Play,
   Route,
   Search,
@@ -60,7 +62,9 @@ export type AppIconName =
   | "brand"
   | "bookmark"
   | "bookmark-filled"
-  | "info";
+  | "info"
+  | "panel-close"
+  | "panel-open";
 
 export const APP_ICONS: Record<AppIconName, LucideIcon> = {
   home: House,
@@ -86,6 +90,8 @@ export const APP_ICONS: Record<AppIconName, LucideIcon> = {
   bookmark: Bookmark,
   "bookmark-filled": BookmarkCheck,
   info: Info,
+  "panel-close": PanelLeftClose,
+  "panel-open": PanelLeftOpen,
 };
 
 export const APP_ICON_SIZES = {

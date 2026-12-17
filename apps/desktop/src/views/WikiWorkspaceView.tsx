@@ -24,7 +24,8 @@ import {
   saveWikiStore,
   upsertArticle,
 } from "../wiki/store";
-import { fetchWikiArticles } from "../adapters/firebase";
+import { currentIdToken, fetchWikiArticles } from "../adapters/firebase";
+import { useAdminAccess } from "../hooks/useAdminAccess";
 
 interface Props {
   initialArticleId?: string | undefined;
@@ -34,6 +35,7 @@ interface Props {
 }
 
 type EditorTab = "edit" | "preview";
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 function chapterLine(a: WikiArticle): string {
   if (!a.chapterVi) return "";
@@ -187,6 +189,8 @@ export function WikiWorkspaceView({
   const [tocOpen, setTocOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const saveTimer = useRef<number | null>(null);
+  const adminAccess = useAdminAccess();
+  const isAdmin = adminAccess.status === "admin";
 
   useEffect(() => {
     setTrack(languageMode === "python" ? "python" : "cpp");
@@ -282,6 +286,7 @@ export function WikiWorkspaceView({
     setStatusMsg("");
   }
   function startEdit(article: WikiArticle) {
+    if (!isAdmin) return;
     setDraft(cloneArticle(article));
     setSelectedId(article.id);
     setMode("edit");
@@ -289,6 +294,7 @@ export function WikiWorkspaceView({
     setQuality([]);
   }
   function startNew() {
+    if (!isAdmin) return;
     const cat =
       categoryId !== "all"
         ? categoryId
@@ -306,7 +312,42 @@ export function WikiWorkspaceView({
     await saveWikiStore(nextStore);
     setStatusMsg(msg);
   }
+  async function pushWikiArticles(nextArticles: readonly WikiArticle[]): Promise<void> {
+    if (!API_BASE_URL) throw new Error("Chưa cấu hình VITE_API_BASE_URL cho Supabase API.");
+    const token = await currentIdToken();
+    const response = await fetch(`${API_BASE_URL}/api/admin/wikiArticles`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ articles: nextArticles }),
+    });
+    const result: unknown = await response.json();
+    if (!response.ok) {
+      const message =
+        typeof result === "object" &&
+        result !== null &&
+        "error" in result &&
+        typeof result.error === "string"
+          ? result.error
+          : `HTTP ${response.status}`;
+      throw new Error(message);
+    }
+  }
+  async function syncPublishedWiki(): Promise<void> {
+    try {
+      const published = articles.filter((article) => article.status === "published");
+      await pushWikiArticles(published);
+      setStatusMsg(`Đã đồng bộ ${published.length} bài Wiki lên Supabase.`);
+    } catch (cause) {
+      setStatusMsg(
+        `Không đồng bộ được Wiki lên Supabase: ${cause instanceof Error ? cause.message : String(cause)}`,
+      );
+    }
+  }
   function scheduleAutosave(nextDraft: WikiArticle) {
+    if (!isAdmin) return;
     setDraft(nextDraft);
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => {
@@ -322,7 +363,7 @@ export function WikiWorkspaceView({
     }, 800);
   }
   async function saveDraft(publish: boolean) {
-    if (!draft) return;
+    if (!isAdmin || !draft) return;
     const normalized: WikiArticle = {
       ...draft,
       slug:
@@ -353,7 +394,17 @@ export function WikiWorkspaceView({
     await persist(nextStore, nextArticles, publish ? "Đã publish bài viết." : "Đã lưu bản nháp.");
     setDraft(normalized);
     setSelectedId(normalized.id);
-    if (publish) setMode("read");
+    if (publish) {
+      try {
+        await pushWikiArticles([normalized]);
+        setStatusMsg("Đã publish bài viết lên Supabase.");
+      } catch (cause) {
+        setStatusMsg(
+          `Đã lưu bản local, nhưng chưa publish được lên Supabase: ${cause instanceof Error ? cause.message : String(cause)}`,
+        );
+      }
+      setMode("read");
+    }
   }
   async function toggleBookmark(articleId: string) {
     const reading = getReading(store, articleId);
@@ -419,7 +470,9 @@ export function WikiWorkspaceView({
   }
 
   return (
-    <div className={`wiki-workspace${sidebarPinned ? " sidebar-pinned" : ""}`}>
+    <div
+      className={`wiki-workspace${sidebarPinned ? " sidebar-pinned" : ""}${sidebarOpen ? " sidebar-open" : ""}`}
+    >
       <div
         className={`wiki-sidebar card ${sidebarOpen ? "is-open" : "is-closed"}`}
         onMouseEnter={() => setSidebarHovered(true)}
@@ -458,9 +511,21 @@ export function WikiWorkspaceView({
             >
               Python
             </button>
-            <button className="secondary" onClick={startNew}>
-              + Bài viết
-            </button>
+            {isAdmin && (
+              <button className="secondary" onClick={startNew}>
+                + Bài viết
+              </button>
+            )}
+            {isAdmin && (
+              <button
+                className="secondary"
+                type="button"
+                disabled={!API_BASE_URL}
+                onClick={() => void syncPublishedWiki()}
+              >
+                Đồng bộ Wiki lên Supabase
+              </button>
+            )}
           </div>
           <label htmlFor="wiki-q">Tìm bài viết</label>
           <input
@@ -573,9 +638,15 @@ export function WikiWorkspaceView({
       </div>
 
       <div className="wiki-main card">
+        {statusMsg && mode === "read" && <p className="notice">{statusMsg}</p>}
         {wikiCloudError && (
           <div className="wiki-cloud-warning" role="status" aria-live="polite">
             {wikiCloudError} Đang hiển thị dữ liệu Wiki đóng gói trong ứng dụng.
+          </div>
+        )}
+        {adminAccess.status === "error" && (
+          <div className="wiki-cloud-warning" role="status">
+            {adminAccess.message} Các thao tác biên tập bị ẩn.
           </div>
         )}
         {!selected && <p className="muted">Chọn một bài viết hoặc tạo bài mới.</p>}
@@ -612,7 +683,7 @@ export function WikiWorkspaceView({
                 </div>
               </div>
               <div className="wiki-article-actions">
-                {selected.sourceMarkdown === undefined && (
+                {isAdmin && selected.sourceMarkdown === undefined && (
                   <button className="secondary" onClick={() => startEdit(selected)}>
                     Sửa
                   </button>

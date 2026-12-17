@@ -60,6 +60,27 @@ describe("curriculum integrity", () => {
     }
   });
 
+  it("includes every C++ lesson in its mapset and connected knowledge graph", () => {
+    const cppLessons = CURRICULUM.lessons.filter((lesson) => (lesson.language ?? "cpp") === "cpp");
+    const cppIds = new Set(cppLessons.map((lesson) => lesson.id));
+    const cppEdges = CURRICULUM.edges.filter(
+      (edge) => cppIds.has(edge.fromId) && cppIds.has(edge.toId),
+    );
+    const cppModules = CURRICULUM.modules.filter((module) =>
+      module.lessonIds.some((id) => cppIds.has(id)),
+    );
+    const mapsetLessonIds = new Set(cppModules.flatMap((module) => module.lessonIds));
+    const graph = layoutCurriculumGraph(cppLessons, cppEdges);
+
+    expect(cppLessons.every((lesson) => mapsetLessonIds.has(lesson.id))).toBe(true);
+    expect(graph.nodes.map((node) => node.id).sort()).toEqual([...cppIds].sort());
+    expect(
+      cppLessons.every((lesson) =>
+        cppEdges.some((edge) => edge.fromId === lesson.id || edge.toId === lesson.id),
+      ),
+    ).toBe(true);
+  });
+
   it("only references verified resource roots or verified VNOI/CP-Algorithms pages", () => {
     const allowed = new Set([
       "https://cses.fi/problemset/",

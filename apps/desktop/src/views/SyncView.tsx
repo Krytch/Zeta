@@ -12,6 +12,7 @@ import {
   clearSession,
   drainCloud,
   firebaseStatus,
+  migrateFirebaseDataToSupabase,
   pullAll,
   pullPreview,
   signIn,
@@ -96,6 +97,29 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
     }
   }
 
+  async function migrateData() {
+    const confirmed = window.confirm(
+      "Chuyển dữ liệu của tài khoản Firebase đang đăng nhập sang Supabase? " +
+        "Dữ liệu Firebase sẽ được giữ nguyên; các bản ghi xung đột sẽ được báo lại.",
+    );
+    if (!confirmed) return;
+    setBusy(true);
+    try {
+      const result = await migrateFirebaseDataToSupabase();
+      const rejection = result.rejected[0];
+      setMessage(
+        `Đã chuyển ${result.accepted}/${result.sourceCount} bản ghi sang Supabase.` +
+          (result.rejected.length
+            ? ` ${result.rejected.length} bản ghi bị từ chối${rejection ? `: ${rejection.error}` : "."}`
+            : " Dữ liệu Firebase gốc vẫn được giữ nguyên."),
+      );
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function retry(operation: OutboxOperation) {
     await platform.updateOutbox({
       ...operation,
@@ -164,8 +188,8 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
         <h2>{t(uiLang, "syncView.title")}</h2>
         <p>
           Mỗi thay đổi được ghi vào outbox bền vững với operation ID, idempotency key và retry
-          counter. Cloud Function <span className="mono">syncOutbox</span> áp conflict policy phía
-          server và ghi ledger idempotency trong cùng transaction.
+          counter. Cloud Function hoặc server sync áp conflict policy phía server và ghi ledger
+          idempotency trong cùng transaction.
         </p>
       </div>
 
@@ -200,8 +224,13 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
             </p>
             <div className="toolbar">
               <button className="primary" disabled={busy} onClick={() => void drain()}>
-                Đẩy outbox lên Firebase
+                Đẩy outbox lên {account.selfHostedConfigured ? "Supabase" : "Firebase"}
               </button>
+              {account.selfHostedConfigured && (
+                <button className="secondary" disabled={busy} onClick={() => void migrateData()}>
+                  Chuyển dữ liệu Firebase sang Supabase
+                </button>
+              )}
               <button className="secondary" disabled={busy} onClick={() => void preview()}>
                 Xem dữ liệu server
               </button>
@@ -238,41 +267,50 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
                 onChange={(event) => setPassword(event.target.value)}
               />
             </div>
-            <button className="primary" disabled={busy} onClick={() => void authenticate("sign-in")}>
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() => void authenticate("sign-in")}
+            >
               Đăng nhập
             </button>
-            <button className="secondary" disabled={busy} onClick={() => void authenticate("sign-up")}>
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => void authenticate("sign-up")}
+            >
               Đăng ký
             </button>
           </div>
         )}
         {!account.functionsConfigured && !account.selfHostedConfigured && (
           <p className="notice">
-            Chưa đặt VITE_FIREBASE_FUNCTIONS_BASE_URL hoặc VITE_SYNC_BASE_URL. Ghi vào Firestore bị
-            chặn để tránh ghi vượt quyền; hãy deploy Cloud Function hoặc server self-hosted trước khi
-            bật sync.
+            Chưa đặt VITE_FIREBASE_FUNCTIONS_BASE_URL hoặc VITE_SYNC_BASE_URL. Ghi cloud bị chặn để
+            tránh ghi vượt quyền; hãy deploy Cloud Function hoặc server trước khi bật sync.
           </p>
         )}
         {account.selfHostedConfigured && (
           <p className="notice">
-            Đang dùng server self-hosted qua VITE_SYNC_BASE_URL. Server cần DATABASE_URL, Firebase ID
-            token và bảng sync đã migrate.
+            Đang dùng Supabase qua server tại VITE_SYNC_BASE_URL. Server cần DATABASE_URL, Firebase
+            ID token và bảng sync đã migrate. Nút chuyển dữ liệu chỉ nhập dữ liệu của tài khoản đang
+            đăng nhập; cần chạy lại riêng cho từng tài khoản.
           </p>
         )}
         {message && <p className="notice">{message}</p>}
         <p className="muted">
-          Lần sync thành công cuối: {sync?.lastSuccessfulSync ?? "chưa từng"} · Provider: {sync?.cloudProvider ?? "firebase"}
+          Lần sync thành công cuối: {sync?.lastSuccessfulSync ?? "chưa từng"} · Provider:{" "}
+          {sync?.cloudProvider ?? "firebase"}
         </p>
       </div>
 
       {remotePreview !== null && (
         <div className="card">
-          <h3>Dữ liệu từ Firestore ({remotePreview.length} documents)</h3>
+          <h3>Dữ liệu từ cloud ({remotePreview.length} documents)</h3>
           <pre className="code scroll">{JSON.stringify(remotePreview, null, 2)}</pre>
           <p className="notice">
-            Đây là bản xem trước read-only từ Firestore (document đã chuẩn hóa collection/documentId và
-            field). Ứng dụng chưa tự đồng nhất hóa document server vào SQLite để tránh ghi đè offline
-            change; conflict được giữ lại trong outbox cho tới khi bạn xử lý thủ công.
+            Đây là bản xem trước read-only từ cloud (document đã chuẩn hóa collection/documentId và
+            field). Ứng dụng chưa tự đồng nhất hóa document server vào SQLite để tránh ghi đè
+            offline change; conflict được giữ lại trong outbox cho tới khi bạn xử lý thủ công.
           </p>
         </div>
       )}
@@ -283,8 +321,8 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
           <p className="notice">
             "Giữ local" tăng version lên serverVersion + 1 rồi đưa operation lại vào hàng đợi. "Bỏ
             local" xóa operation; dữ liệu trên server không bị ghi đè. "So sánh server" tải document
-            hiện tại để xem khác biệt từng field trước khi quyết định. Với submission immutable, hãy tạo
-            submission mới thay vì sửa bản cũ.
+            hiện tại để xem khác biệt từng field trước khi quyết định. Với submission immutable, hãy
+            tạo submission mới thay vì sửa bản cũ.
           </p>
           <table>
             <thead>
@@ -324,7 +362,11 @@ export function SyncView({ onError, uiLang = "vi" }: Props) {
                           <button className="secondary" onClick={() => void retry(operation)}>
                             Thử lại
                           </button>
-                          <button className="secondary" disabled={busy} onClick={() => void compare(operation)}>
+                          <button
+                            className="secondary"
+                            disabled={busy}
+                            onClick={() => void compare(operation)}
+                          >
                             So sánh server
                           </button>
                           <button className="primary" onClick={() => void keepLocal(operation)}>

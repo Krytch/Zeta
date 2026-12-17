@@ -26,29 +26,27 @@ export function RoadmapView({
 }: Props) {
   return (
     <>
-      <div className="card">
-        <div
-          className="toolbar compact-sticky-bar"
-          role="tablist"
-          aria-label={t(uiLang, "roadmap.title")}
+      <div
+        className="toolbar compact-tab-bar roadmap-tabs page-tab-dock"
+        role="tablist"
+        aria-label={t(uiLang, "roadmap.title")}
+      >
+        <button
+          className={section === "graph" ? "primary" : "secondary"}
+          role="tab"
+          aria-selected={section === "graph"}
+          onClick={() => onSectionChange("graph")}
         >
-          <button
-            className={section === "graph" ? "primary" : "secondary"}
-            role="tab"
-            aria-selected={section === "graph"}
-            onClick={() => onSectionChange("graph")}
-          >
-            {t(uiLang, "roadmap.graph")}
-          </button>
-          <button
-            className={section === "mapset" ? "primary" : "secondary"}
-            role="tab"
-            aria-selected={section === "mapset"}
-            onClick={() => onSectionChange("mapset")}
-          >
-            {t(uiLang, "roadmap.mapset")}
-          </button>
-        </div>
+          {t(uiLang, "roadmap.graph")}
+        </button>
+        <button
+          className={section === "mapset" ? "primary" : "secondary"}
+          role="tab"
+          aria-selected={section === "mapset"}
+          onClick={() => onSectionChange("mapset")}
+        >
+          {t(uiLang, "roadmap.mapset")}
+        </button>
       </div>
       {section === "graph" ? (
         <GraphView

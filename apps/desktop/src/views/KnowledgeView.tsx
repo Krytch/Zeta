@@ -154,7 +154,7 @@ export function KnowledgeView({
       </div>
 
       <div className="card" style={{ marginBottom: 12 }}>
-        <div className="toolbar compact-sticky-bar" style={{ flexWrap: "wrap" }}>
+        <div className="toolbar compact-tab-bar" style={{ flexWrap: "wrap" }}>
           {(isPython ? TABS_PY : TABS_CPP).map((item) => (
             <button
               key={item.id}

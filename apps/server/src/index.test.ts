@@ -14,6 +14,7 @@ import {
   handleRequest,
   type ServerOptions,
 } from "./index.ts";
+import type { WikiArticleRecord, WikiContentStore } from "@platform/postgres-sync";
 import { parseDiagnostics } from "./judge.ts";
 import { InMemoryJudgeQueue } from "./queue.ts";
 import { ProblemStore, resolveJudgingProblem } from "./problem-store.ts";
@@ -96,6 +97,49 @@ async function submissionServer(overrides: Partial<ServerOptions> = {}): Promise
   return { url, queue, store };
 }
 
+describe("Supabase-backed Wiki API", () => {
+  it("returns published Wiki entries and restricts bulk writes to administrators", async () => {
+    const rows: WikiArticleRecord[] = [];
+    const wikiStore: WikiContentStore = {
+      listPublished: async () => rows.filter((article) => article.status === "published"),
+      upsertMany: async (articles) => {
+        rows.push(...articles);
+      },
+    };
+    const url = await listeningServer({
+      wikiStore,
+      adminUids: ["admin-user"],
+    });
+
+    const denied = await fetch(`${url}/api/admin/wikiArticles`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ articles: [] }),
+    });
+    expect(denied.status).toBe(403);
+
+    const article: WikiArticleRecord = {
+      id: "binary-search",
+      titleVi: "Tìm kiếm nhị phân",
+      track: "cpp",
+      status: "published",
+    };
+    const saved = await fetch(`${url}/api/admin/wikiArticles`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Uid": "admin-user",
+      },
+      body: JSON.stringify({ articles: [article] }),
+    });
+    expect(saved.status).toBe(200);
+    expect(await saved.json()).toMatchObject({ ok: true, count: 1 });
+
+    const response = await fetch(`${url}/api/wikiArticles`);
+    expect(await response.json()).toMatchObject({ articles: [article] });
+  });
+});
+
 async function waitForSubmission(
   url: string,
   id: string,
@@ -162,7 +206,13 @@ describe("judge contract", () => {
       toolchainPath: pythonAvailable,
       standard: "c++17",
       args: [],
-      sources: [{ path: "main.py", content: "import sys\n\n# sum two ints\nprint(sum(map(int, sys.stdin.read().strip().split())))\n" }],
+      sources: [
+        {
+          path: "main.py",
+          content:
+            "import sys\n\n# sum two ints\nprint(sum(map(int, sys.stdin.read().strip().split())))\n",
+        },
+      ],
       entryPath: "main.py",
       timeoutMs: 5_000,
       compileTimeoutMs: 5_000,
@@ -177,7 +227,10 @@ describe("judge contract", () => {
       body: JSON.stringify(request),
     });
     expect(response.status).toBe(200);
-    const result = (await response.json()) as { compile: { ok: boolean }; run: { stdout: string; ok: boolean } | null };
+    const result = (await response.json()) as {
+      compile: { ok: boolean };
+      run: { stdout: string; ok: boolean } | null;
+    };
     expect(result.compile.ok).toBe(true);
     expect(result.run?.ok).toBe(true);
     expect(result.run?.stdout.trim()).toBe("42");
@@ -206,7 +259,10 @@ describe("judge contract", () => {
       body: JSON.stringify(request),
     });
     expect(response.status).toBe(200);
-    const result = (await response.json()) as { compile: { ok: boolean; diagnostics: Array<{ message: string }> }; run: unknown };
+    const result = (await response.json()) as {
+      compile: { ok: boolean; diagnostics: Array<{ message: string }> };
+      run: unknown;
+    };
     expect(result.compile.ok).toBe(false);
     expect(result.run).toBeNull();
     expect(result.compile.diagnostics.length).toBeGreaterThan(0);
@@ -409,8 +465,7 @@ describe("submission and evaluation system", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "cp-rejudge-"));
     tempDirs.push(dir);
     const filePath = path.join(dir, "submissions.json");
-    const source =
-      "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b)std::cout<<a+b;}\n";
+    const source = "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b)std::cout<<a+b;}\n";
     const problem = BUILTIN_PROBLEMS.find((candidate) => candidate.id === "p-sum-ab");
     expect(problem).toBeDefined();
 
@@ -477,8 +532,7 @@ describe("submission and evaluation system", () => {
       },
       "admin-1",
     );
-    const source =
-      "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b)std::cout<<a+b;}\n";
+    const source = "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b)std::cout<<a+b;}\n";
     const queue1 = new InMemoryJudgeQueue({ maxConcurrency: 1, pollMs: 5 });
     openQueues.push(queue1);
     queue1.start();
@@ -499,9 +553,7 @@ describe("submission and evaluation system", () => {
       language: "cpp17",
       source,
       request: cppRequest(source),
-      ...(v1
-        ? { problemVersion: v1.version, tests: v1.tests, scoring: v1.scoring }
-        : {}),
+      ...(v1 ? { problemVersion: v1.version, tests: v1.tests, scoring: v1.scoring } : {}),
     });
     for (let i = 0; i < 400; i++) {
       const current = store1.get(created.id);
@@ -562,9 +614,7 @@ describe("submission and evaluation system", () => {
     const ce = (await ceResponse.json()) as { id: string };
     const ceResult = await waitForSubmission(url, ce.id, "token-a");
     expect(ceResult.verdict).toBe("CE");
-    expect(
-      (ceResult.compileOutput as { stderr: string }).stderr.length,
-    ).toBeGreaterThan(0);
+    expect((ceResult.compileOutput as { stderr: string }).stderr.length).toBeGreaterThan(0);
 
     const runtime = "int main(){ return 3; }\n";
     const reResponse = await submit(url, "token-a", {
@@ -582,8 +632,7 @@ describe("submission and evaluation system", () => {
   it("enforces the execution timeout and returns TLE", async () => {
     if (!gppAvailable) return;
     const { url } = await submissionServer({ verifier });
-    const source =
-      "int main(){ volatile long long x = 0; for(;;){ x = x + 1; } }\n";
+    const source = "int main(){ volatile long long x = 0; for(;;){ x = x + 1; } }\n";
     const response = await submit(url, "token-a", {
       problemId: "p-sum-ab",
       language: "cpp17",
@@ -616,7 +665,12 @@ describe("submission and evaluation system", () => {
     });
     const started = Date.now();
     let current = store.get(created.id) as Record<string, unknown> | null;
-    while (current && current.status !== "DONE" && current.status !== "ERROR" && Date.now() - started < 20_000) {
+    while (
+      current &&
+      current.status !== "DONE" &&
+      current.status !== "ERROR" &&
+      Date.now() - started < 20_000
+    ) {
       await new Promise((resolve) => setTimeout(resolve, 25));
       current = store.get(created.id) as Record<string, unknown> | null;
     }
@@ -659,9 +713,7 @@ describe("managed problem catalog API", () => {
         { id: "sample", name: "Mau", input: "2 3\n", expectedOutput: "5", hidden: false },
         { id: "private", name: "An", input: "10 20\n", expectedOutput: "30", hidden: true },
       ],
-      subtasks: [
-        { id: "all", nameVi: "Toan bo", points: 100, testCaseIds: ["sample", "private"] },
-      ],
+      subtasks: [{ id: "all", nameVi: "Toan bo", points: 100, testCaseIds: ["sample", "private"] }],
       maxPoints: 100,
     };
 
@@ -698,8 +750,7 @@ describe("managed problem catalog API", () => {
     expect(detailText).toContain("2 3");
     expect(detailText).not.toContain("10 20");
 
-    const source =
-      "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b) std::cout<<a+b;}\n";
+    const source = "#include <iostream>\nint main(){int a,b;if(std::cin>>a>>b) std::cout<<a+b;}\n";
     const submission = await submit(url, "token-a", {
       problemId: "p-managed-sum",
       language: "cpp17",
@@ -926,7 +977,10 @@ describe("Firebase ID token verification", () => {
 describe("admin RBAC and audit log", () => {
   it("rejects non-admin UID with 403 and allows admin UID to read overview and record audit", async () => {
     const verifier = {
-      verify: async (t: string) => ({ uid: t === "admin-token" ? "admin-1" : "user-2", email: null }),
+      verify: async (t: string) => ({
+        uid: t === "admin-token" ? "admin-1" : "user-2",
+        email: null,
+      }),
     } as unknown as FirebaseTokenVerifier;
     const url = await listeningServer({ verifier, adminUids: ["admin-1"] });
 

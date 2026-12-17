@@ -10,9 +10,11 @@ import {
 } from "@platform/sync-engine";
 import type { WikiArticle } from "@platform/knowledge";
 import { platform } from "./platform";
+import type { OutboxOperation } from "@platform/shared-types";
 
 const SESSION_KEY = "cp-learning:firebaseSession";
 const ID_TOKEN_KEY = "cp-learning:firebaseIdToken";
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 export const FIREBASE_CONFIG = readFirebaseWebConfig({
   VITE_FIREBASE_API_KEY:
@@ -128,8 +130,25 @@ function isWikiArticle(value: unknown): value is WikiArticle {
   return true;
 }
 
-/** Reads published and draft Wiki documents from the public, read-only content project. */
+/** Reads published Wiki documents from the app API, with Firebase as a transition fallback. */
 export async function fetchWikiArticles(): Promise<WikiArticle[] | null> {
+  if (API_BASE_URL) {
+    const response = await fetch(`${API_BASE_URL}/api/wikiArticles`);
+    if (!response.ok) {
+      throw new Error(`Không tải được Wiki từ Supabase API (HTTP ${response.status}).`);
+    }
+    const data: unknown = await response.json();
+    if (!isRecord(data) || !Array.isArray(data.articles)) {
+      throw new Error("Supabase API trả về danh sách Wiki không hợp lệ.");
+    }
+    return data.articles.map((raw) => {
+      if (!isWikiArticle(raw) || raw.status !== "published") {
+        throw new Error("Supabase API trả về bài Wiki không hợp lệ hoặc chưa publish.");
+      }
+      return raw;
+    });
+  }
+
   const databaseUrl = FIREBASE_PROJECTS.content.databaseUrl;
   if (!databaseUrl) return null;
 
@@ -253,6 +272,99 @@ export async function currentIdToken(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+export async function migrateFirebaseDataToSupabase(): Promise<{
+  sourceCount: number;
+  accepted: number;
+  rejected: Array<{ id: string; error: string }>;
+}> {
+  const session = await validSession();
+  const targetUrl = SYNC_BASE_URL || API_BASE_URL;
+  if (!targetUrl) throw new Error("Chưa cấu hình VITE_SYNC_BASE_URL cho Supabase API.");
+
+  const source = createFirebaseCloudProvider({
+    config: requireConfig(),
+    getSession: () => session,
+  });
+  const target = createHttpSyncProvider({
+    baseUrl: targetUrl,
+    getSession: () => session,
+  });
+  const { changes } = await source.pull(null);
+  const collectionMappings = {
+    settings: { entityType: "settings", policy: "field-level-lww" },
+    notes: { entityType: "note", policy: "versioned-conflict" },
+    projects: { entityType: "project", policy: "versioned-conflict" },
+    progress: { entityType: "progress", policy: "merge-progress-events" },
+    bookmarks: { entityType: "bookmark", policy: "field-level-lww" },
+    submissions: { entityType: "submission", policy: "immutable" },
+  } as const;
+  const operations: OutboxOperation[] = [];
+
+  for (const change of changes) {
+    if (!isRecord(change)) continue;
+    const collection = typeof change.collection === "string" ? change.collection : "";
+    const [scope, uid, nestedCollection] = collection.split("/");
+    const collectionName = nestedCollection ?? scope;
+    const mapping = collectionMappings[collectionName as keyof typeof collectionMappings];
+    const documentId = typeof change.documentId === "string" ? change.documentId : "";
+    const isOwnedDocument =
+      (scope === "users" && uid === session.localId) ||
+      (collectionName === "submissions" && change.uid === session.localId);
+    if (!isOwnedDocument || !mapping || !documentId) continue;
+
+    const version =
+      typeof change.version === "number" && Number.isInteger(change.version) && change.version > 0
+        ? change.version
+        : 1;
+    const entityId =
+      mapping.entityType === "progress" || mapping.entityType === "submission"
+        ? documentId
+        : typeof change.entityId === "string"
+          ? change.entityId
+          : documentId;
+    const createdAt =
+      typeof change.updatedAt === "string" && Number.isFinite(Date.parse(change.updatedAt))
+        ? change.updatedAt
+        : new Date().toISOString();
+    const payload = Object.fromEntries(
+      Object.entries(change).filter(
+        ([key]) => key !== "collection" && key !== "documentId" && key !== "updatedAt",
+      ),
+    );
+    const id = `firebase-import:${collectionName}:${documentId}:${version}`;
+    operations.push({
+      id,
+      entityId,
+      entityType: mapping.entityType,
+      opType:
+        mapping.entityType === "submission"
+          ? "create"
+          : (mapping.entityType === "note" || mapping.entityType === "project") &&
+              change.deleted === true
+            ? "delete"
+            : "update",
+      payload,
+      policy: mapping.policy,
+      idempotencyKey: `firebase-import:${collectionName}:${documentId}:${version}`,
+      version,
+      createdAt,
+      retryCount: 0,
+      status: "pending",
+      lastError: null,
+      nextAttemptAt: null,
+    });
+  }
+
+  const accepted: string[] = [];
+  const rejected: Array<{ id: string; error: string }> = [];
+  for (let offset = 0; offset < operations.length; offset += 500) {
+    const result = await target.push(operations.slice(offset, offset + 500));
+    accepted.push(...result.accepted);
+    rejected.push(...result.rejected);
+  }
+  return { sourceCount: operations.length, accepted: accepted.length, rejected };
 }
 
 export function cloudProvider(): CloudSyncProvider {

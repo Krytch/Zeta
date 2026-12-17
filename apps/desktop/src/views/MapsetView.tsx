@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CURRICULUM } from "@platform/curriculum";
+import { normalizeVietnamese } from "@platform/core";
 import type { Lesson } from "@platform/shared-types";
 import { t, type UiLanguage } from "../i18n";
 
@@ -10,7 +11,15 @@ interface Props {
   uiLang?: UiLanguage;
 }
 
-type Group = { id: string; title: string; level: string; lessons: Lesson[] };
+type Group = {
+  id: string;
+  part: string;
+  title: string;
+  description: string;
+  level: string;
+  order: number;
+  lessons: Lesson[];
+};
 
 function levelOrder(level: string): number {
   const m: Record<string, number> = { CORE: 0, INTERMEDIATE: 1, ADVANCED: 2, EXPERT: 3 };
@@ -30,20 +39,24 @@ export function MapsetView({
   );
 
   const groups = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const needle = normalizeVietnamese(q);
     const filtered = lessons.filter((l) => {
       if (!needle) return true;
-      return `${l.titleVi} ${l.titleEn} ${l.summaryVi} ${l.moduleId} ${l.level} ${l.kind}`
-        .toLowerCase()
-        .includes(needle);
+      return normalizeVietnamese(
+        `${l.titleVi} ${l.titleEn} ${l.summaryVi} ${l.moduleId} ${l.level} ${l.kind}`,
+      ).includes(needle);
     });
     const by = new Map<string, Group>();
     for (const l of filtered) {
-      const module = CURRICULUM.modules.find((item) => item.id === l.moduleId);
+      const moduleIndex = CURRICULUM.modules.findIndex((item) => item.id === l.moduleId);
+      const module = moduleIndex >= 0 ? CURRICULUM.modules[moduleIndex] : undefined;
       const g = by.get(l.moduleId) ?? {
         id: l.moduleId,
+        part: module?.part ?? "",
         title: module?.titleVi ?? l.moduleId,
+        description: module?.descriptionVi ?? "",
         level: l.level,
+        order: moduleIndex < 0 ? CURRICULUM.modules.length : moduleIndex,
         lessons: [],
       };
       g.lessons.push(l);
@@ -51,7 +64,10 @@ export function MapsetView({
       by.set(l.moduleId, g);
     }
     return [...by.values()].sort(
-      (a, b) => levelOrder(a.level) - levelOrder(b.level) || a.title.localeCompare(b.title, "vi"),
+      (a, b) =>
+        a.order - b.order ||
+        levelOrder(a.level) - levelOrder(b.level) ||
+        a.title.localeCompare(b.title, "vi"),
     );
   }, [lessons, q]);
 
@@ -83,8 +99,12 @@ export function MapsetView({
           <div key={g.id} className="card mapset-card">
             <div className="mapset-card-head">
               <div>
-                <div className="mapset-kicker">{g.level}</div>
+                <div className="mapset-kicker">
+                  {g.part && `${uiLang === "en" ? "Part" : "Phần"} ${g.part} · `}
+                  {g.level}
+                </div>
                 <h3 style={{ margin: "4px 0 0" }}>{g.title}</h3>
+                {g.description && <p className="muted mapset-description">{g.description}</p>}
               </div>
               <span className="pill">{g.lessons.length} bài</span>
             </div>

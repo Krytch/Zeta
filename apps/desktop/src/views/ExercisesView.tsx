@@ -161,23 +161,10 @@ export function ExercisesView({
 
   return (
     <>
-      <div className="page-head">
-        <h2>{t(uiLang, "exercises.title")}</h2>
-        {section === "problems" && (
-          <p>
-            Chế độ <strong>{languageMode === "python" ? "Python" : "C++"}</strong>: chỉ hiển thị bài
-            tập của ngôn ngữ đang chọn. Có 2 loại: <strong>bài built-in</strong> (đề + bộ test đi
-            kèm, chấm % ngay trong IDE) và <strong>liên kết OJ ngoài</strong> (metadata + link nguồn
-            gốc, không nhận verdict OJ ngoài).
-          </p>
-        )}
-      </div>
-
       <div
-        className="toolbar compact-sticky-bar exercise-tabs"
+        className="toolbar compact-tab-bar exercise-tabs page-tab-dock"
         role="tablist"
         aria-label={t(uiLang, "exercises.title")}
-        style={{ marginBottom: 12 }}
       >
         <button
           className={section === "problems" ? "primary" : "secondary"}

@@ -3,10 +3,13 @@ import { enqueue } from "@platform/sync-engine";
 import {
   buildDocument,
   createPostgresSyncProvider,
+  createPostgresWikiStore,
   ensurePostgresSyncSchema,
+  ensureWikiArticlesSchema,
   type PoolClientLike,
   type PoolLike,
   type QueryResult,
+  type WikiArticleRecord,
 } from "./index";
 
 interface FakeState {
@@ -70,6 +73,34 @@ describe("PostgreSQL sync provider", () => {
     await ensurePostgresSyncSchema(new FakePool(state));
     expect(state.queries.some((text) => text.includes("sync_documents"))).toBe(true);
     expect(state.queries.some((text) => text.includes("outbox_processed"))).toBe(true);
+  });
+
+  it("creates published-only Wiki access and locks user sync tables behind RLS", async () => {
+    const state: FakeState = { data: null, ledger: false, queries: [], released: 0 };
+    await ensurePostgresSyncSchema(new FakePool(state));
+    await ensureWikiArticlesSchema(new FakePool(state));
+    expect(
+      state.queries.some((text) => text.includes("CREATE TABLE IF NOT EXISTS wiki_articles")),
+    ).toBe(true);
+    expect(state.queries.some((text) => text.includes("USING (status = 'published')"))).toBe(true);
+    expect(state.queries).toContain("ALTER TABLE sync_documents ENABLE ROW LEVEL SECURITY");
+    expect(state.queries).toContain("ALTER TABLE outbox_processed ENABLE ROW LEVEL SECURITY");
+  });
+
+  it("upserts Wiki articles transactionally", async () => {
+    const state: FakeState = { data: null, ledger: false, queries: [], released: 0 };
+    const store = createPostgresWikiStore(new FakePool(state));
+    const article: WikiArticleRecord = {
+      id: "binary-search",
+      titleVi: "Tìm kiếm nhị phân",
+      track: "cpp",
+      status: "published",
+    };
+    await store.upsertMany([article]);
+    expect(state.queries[0]).toBe("BEGIN");
+    expect(state.queries.some((text) => text.startsWith("INSERT INTO wiki_articles"))).toBe(true);
+    expect(state.queries).toContain("COMMIT");
+    expect(state.released).toBe(1);
   });
 
   it("applies field-level LWW and writes the idempotency ledger in one transaction", async () => {

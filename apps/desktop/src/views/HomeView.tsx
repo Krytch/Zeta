@@ -48,9 +48,25 @@ export function HomeView({
   }, [progressEvents]);
   return (
     <>
-      <div className="page-head">
-        <h2>{t(uiLang, "home.title")}</h2>
-      </div>
+      <section className="home-hero">
+        <div>
+          <span className="home-kicker">ZETA · LEARNING STUDIO</span>
+          <h2>{t(uiLang, "home.title")}</h2>
+          <p>
+            {uiLang === "en"
+              ? "Learn algorithms, practise problems, and explore each step in one workspace."
+              : "Học thuật toán, luyện bài tập và khám phá từng bước trong cùng một không gian."}
+          </p>
+        </div>
+        <div className="home-hero-actions">
+          <button className="primary" onClick={() => onNavigate("wiki")}>
+            {t(uiLang, "nav.wiki")}
+          </button>
+          <button className="secondary" onClick={() => onNavigate("exercises")}>
+            {t(uiLang, "nav.exercises")}
+          </button>
+        </div>
+      </section>
 
       <div className="grid cols-2">
         <button

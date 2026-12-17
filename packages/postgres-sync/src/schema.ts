@@ -24,3 +24,10 @@ export const outboxProcessed = pgTable(
   },
   (table) => [primaryKey({ columns: [table.uid, table.idempotencyKey] })],
 );
+
+export const wikiArticles = pgTable("wiki_articles", {
+  id: text("id").primaryKey(),
+  status: text("status").notNull(),
+  article: jsonb("article").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

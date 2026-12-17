@@ -52,8 +52,18 @@ const NAV_ITEMS: Array<{
   { id: "settings", labelKey: "nav.settings", icon: "settings" },
 ];
 
+const NAV_GROUPS: Array<{ labelKey: UiStringKey | null; ids: View[] }> = [
+  { labelKey: "nav.groupPractice", ids: ["home", "exercises", "ide", "visualizer"] },
+  { labelKey: "nav.groupDiscover", ids: ["wiki", "roadmap", "stl"] },
+  { labelKey: "nav.groupSystem", ids: ["settings"] },
+];
+
 export function App() {
   const [view, setView] = useState<View>("home");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    const saved = localStorage.getItem("cpls.sidebarCollapsed");
+    return saved === null ? window.matchMedia("(max-width: 760px)").matches : saved === "true";
+  });
   const [languageMode, setLanguageMode] = useState<LanguageModeUi>(() =>
     localStorage.getItem("cpls.languageMode") === "python" ? "python" : "cpp",
   );
@@ -232,214 +242,260 @@ export function App() {
     () => CURRICULUM.lessons.filter((l) => !completed.has(l.id)).slice(0, 5),
     [completed],
   );
+  const activePageLabel =
+    view === "lesson"
+      ? (selectedLesson?.titleVi ?? t(uiLang, "nav.wiki"))
+      : t(uiLang, NAV_ITEMS.find((item) => item.id === view)?.labelKey ?? "nav.home");
+  const toggleSidebar = () => {
+    setSidebarCollapsed((collapsed) => {
+      const next = !collapsed;
+      localStorage.setItem("cpls.sidebarCollapsed", String(next));
+      return next;
+    });
+  };
 
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="topbar-left">
-          <div
-            className="brand"
-            onClick={() => {
-              setView("home");
-            }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") setView("home");
-            }}
+    <div className={`app${sidebarCollapsed ? " is-collapsed" : ""}`}>
+      <aside className="app-sidebar" aria-label="Zeta navigation">
+        <div className="app-sidebar-head">
+          <button
+            type="button"
+            className="sidebar-brand"
+            onClick={() => setView("home")}
+            title={t(uiLang, "nav.home")}
           >
-            <div className="brand-mark zeta-mark" aria-label="Zeta logo">
+            <span className="brand-mark zeta-mark" aria-hidden="true">
               <BrandMark className="zeta-logo" size={28} />
-            </div>
-            <div className="brand-text">
-              <h1 className="brand-name">Zeta</h1>
-              <small>{t(uiLang, "brand.subtitle")}</small>
-            </div>
-          </div>
-          <div className="mode-switch" role="group" aria-label="Chọn ngôn ngữ">
-            <button
-              className={languageMode === "cpp" ? "active" : ""}
-              onClick={() => switchMode("cpp")}
-            >
-              C++
-            </button>
-            <button
-              className={languageMode === "python" ? "active" : ""}
-              onClick={() => switchMode("python")}
-            >
-              Python
-            </button>
-          </div>
+            </span>
+            <span className="sidebar-brand-text">
+              <strong className="brand-name">Zeta</strong>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="sidebar-toggle"
+            onClick={toggleSidebar}
+            aria-label={t(uiLang, sidebarCollapsed ? "nav.expand" : "nav.collapse")}
+            aria-expanded={!sidebarCollapsed}
+            title={t(uiLang, sidebarCollapsed ? "nav.expand" : "nav.collapse")}
+          >
+            <AppIcon
+              name={sidebarCollapsed ? "panel-open" : "panel-close"}
+              size="md"
+              strokeWidth={2.2}
+            />
+          </button>
         </div>
-        <nav className="nav" aria-label="Điều hướng chính">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              className={view === item.id ? "active" : ""}
-              onClick={() => {
-                if (item.id !== "ide") setLessonForIde(null);
-                setView(item.id);
-              }}
-              title={t(uiLang, item.labelKey)}
-            >
-              <AppIcon name={item.icon} size="sm" />
-              <span className="nav-label">{t(uiLang, item.labelKey)}</span>
-            </button>
+
+        <nav className="sidebar-nav" aria-label="Điều hướng chính">
+          {NAV_GROUPS.map((group) => (
+            <div className="sidebar-nav-group" key={group.labelKey ?? "main"}>
+              {group.labelKey && <p className="sidebar-group-label">{t(uiLang, group.labelKey)}</p>}
+              {NAV_ITEMS.filter((item) => group.ids.includes(item.id)).map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`sidebar-nav-item${view === item.id ? " active" : ""}`}
+                  onClick={() => {
+                    if (item.id !== "ide") setLessonForIde(null);
+                    setView(item.id);
+                  }}
+                  title={t(uiLang, item.labelKey)}
+                  aria-current={view === item.id ? "page" : undefined}
+                >
+                  <AppIcon name={item.icon} size={19} strokeWidth={2.15} />
+                  <span className="sidebar-nav-label">{t(uiLang, item.labelKey)}</span>
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
-        <div className="topbar-right">
-          <div className="mode-switch" role="group" aria-label={t(uiLang, "lang.ariaLabel")}>
-            <button className={uiLang === "vi" ? "active" : ""} onClick={() => switchUiLang("vi")}>
-              VI
-            </button>
-            <button className={uiLang === "en" ? "active" : ""} onClick={() => switchUiLang("en")}>
-              EN
-            </button>
+      </aside>
+
+      <div className="app-workspace">
+        <header className="topbar">
+          <div className="topbar-left">
+            <span className="workspace-title">{activePageLabel}</span>
           </div>
-          <span className="topbar-meta">{storage?.mode ?? "..."}</span>
-        </div>
-      </header>
-
-      <main className="main">
-        {error && (
-          <div className="error" style={{ marginBottom: 12 }}>
-            {error}{" "}
-            <button className="secondary" style={{ marginLeft: 8 }} onClick={() => setError("")}>
-              {t(uiLang, "common.close")}
-            </button>
+          <div className="topbar-right">
+            <div className="mode-switch" role="group" aria-label="Chọn ngôn ngữ">
+              <button
+                className={languageMode === "cpp" ? "active" : ""}
+                onClick={() => switchMode("cpp")}
+              >
+                C++
+              </button>
+              <button
+                className={languageMode === "python" ? "active" : ""}
+                onClick={() => switchMode("python")}
+              >
+                Python
+              </button>
+            </div>
+            <div className="mode-switch" role="group" aria-label={t(uiLang, "lang.ariaLabel")}>
+              <button
+                className={uiLang === "vi" ? "active" : ""}
+                onClick={() => switchUiLang("vi")}
+              >
+                VI
+              </button>
+              <button
+                className={uiLang === "en" ? "active" : ""}
+                onClick={() => switchUiLang("en")}
+              >
+                EN
+              </button>
+            </div>
+            <span className="topbar-meta">{storage?.mode ?? "..."}</span>
           </div>
-        )}
+        </header>
 
-        {view === "home" && (
-          <HomeView
-            storage={storage}
-            sync={sync}
-            lessonCount={
-              CURRICULUM.lessons.filter((l) => (l.language ?? "cpp") === languageMode).length
-            }
-            completedCount={completed.size}
-            recentLessons={recentLessons.filter((l) => (l.language ?? "cpp") === languageMode)}
-            progressEvents={progressEvents}
-            onOpenLesson={openLesson}
-            onNavigate={setView}
-            languageMode={languageMode}
-            uiLang={uiLang}
-          />
-        )}
+        <main
+          className={`${view === "wiki" ? "main wiki-main" : "main"}${
+            ["settings", "exercises", "roadmap"].includes(view) ? " main-with-tab-dock" : ""
+          }`}
+        >
+          {error && (
+            <div className="error" style={{ marginBottom: 12 }}>
+              {error}{" "}
+              <button className="secondary" style={{ marginLeft: 8 }} onClick={() => setError("")}>
+                {t(uiLang, "common.close")}
+              </button>
+            </div>
+          )}
 
-        {view === "wiki" && (
-          <Suspense fallback={<div className="card">{t(uiLang, "common.loadingWiki")}</div>}>
-            <WikiView
-              initialArticleId={wikiArticleId}
+          {view === "home" && (
+            <HomeView
+              storage={storage}
+              sync={sync}
+              lessonCount={
+                CURRICULUM.lessons.filter((l) => (l.language ?? "cpp") === languageMode).length
+              }
+              completedCount={completed.size}
+              recentLessons={recentLessons.filter((l) => (l.language ?? "cpp") === languageMode)}
+              progressEvents={progressEvents}
               onOpenLesson={openLesson}
-              onOpenVisualizer={openVisualizer}
+              onNavigate={setView}
+              languageMode={languageMode}
+              uiLang={uiLang}
+            />
+          )}
+
+          {view === "wiki" && (
+            <Suspense fallback={<div className="card">{t(uiLang, "common.loadingWiki")}</div>}>
+              <WikiView
+                initialArticleId={wikiArticleId}
+                onOpenLesson={openLesson}
+                onOpenVisualizer={openVisualizer}
+                onOpenIde={openIde}
+                languageMode={languageMode}
+              />
+            </Suspense>
+          )}
+
+          {view === "stl" && (
+            <StlView
+              onOpenLesson={openLesson}
               onOpenIde={openIde}
               languageMode={languageMode}
               uiLang={uiLang}
             />
-          </Suspense>
-        )}
+          )}
 
-        {view === "stl" && (
-          <StlView
-            onOpenLesson={openLesson}
-            onOpenIde={openIde}
-            languageMode={languageMode}
-            uiLang={uiLang}
-          />
-        )}
+          {view === "exercises" && (
+            <Suspense fallback={<div className="card">{t(uiLang, "common.loadingExercises")}</div>}>
+              <ExercisesView
+                onOpenLesson={openLesson}
+                onOpenVisualizer={openVisualizer}
+                onOpenGraph={openGraph}
+                onOpenProblem={openProblem}
+                languageMode={languageMode}
+                uiLang={uiLang}
+                solvedIds={solvedProblems}
+                apiBase={API_BASE}
+              />
+            </Suspense>
+          )}
 
-        {view === "exercises" && (
-          <Suspense fallback={<div className="card">{t(uiLang, "common.loadingExercises")}</div>}>
-            <ExercisesView
-              onOpenLesson={openLesson}
-              onOpenVisualizer={openVisualizer}
-              onOpenGraph={openGraph}
-              onOpenProblem={openProblem}
+          {view === "ide" && (
+            <IDEView
+              lesson={lessonForIde}
+              problem={problemForIde}
+              toolchains={toolchains}
+              profiles={profiles}
               languageMode={languageMode}
               uiLang={uiLang}
-              solvedIds={solvedProblems}
-              apiBase={API_BASE}
+              onProgress={(entityId, title, eventType) =>
+                void recordEvent(
+                  entityId,
+                  title ??
+                    CURRICULUM.lessons.find((l) => l.id === entityId)?.titleVi ??
+                    BUILTIN_PROBLEMS.find((p) => p.id === entityId)?.titleVi ??
+                    "IDE run",
+                  eventType ?? "lesson_completed",
+                )
+              }
+              onError={showError}
             />
-          </Suspense>
-        )}
+          )}
 
-        {view === "ide" && (
-          <IDEView
-            lesson={lessonForIde}
-            problem={problemForIde}
-            toolchains={toolchains}
-            profiles={profiles}
-            languageMode={languageMode}
-            uiLang={uiLang}
-            onProgress={(entityId, title, eventType) =>
-              void recordEvent(
-                entityId,
-                title ??
-                  CURRICULUM.lessons.find((l) => l.id === entityId)?.titleVi ??
-                  BUILTIN_PROBLEMS.find((p) => p.id === entityId)?.titleVi ??
-                  "IDE run",
-                eventType ?? "lesson_completed",
-              )
-            }
-            onError={showError}
-          />
-        )}
+          {view === "visualizer" && (
+            <Suspense
+              fallback={<div className="card">{t(uiLang, "common.loadingVisualizer")}</div>}
+            >
+              <VisualizerView
+                initialId={visualizerId}
+                onBack={() => openWiki()}
+                onOpenWiki={openWiki}
+                onOpenLesson={openLesson}
+                onOpenProblem={(id) => {
+                  const problem = BUILTIN_PROBLEMS.find((item) => item.id === id);
+                  if (problem) openProblem(problem);
+                }}
+                uiLang={uiLang}
+              />
+            </Suspense>
+          )}
 
-        {view === "visualizer" && (
-          <Suspense fallback={<div className="card">{t(uiLang, "common.loadingVisualizer")}</div>}>
-            <VisualizerView
-              initialId={visualizerId}
-              onBack={() => openWiki()}
-              onOpenWiki={openWiki}
+          {view === "roadmap" && (
+            <RoadmapView
+              section={roadmapSection}
+              onSectionChange={setRoadmapSection}
+              focusLessonId={graphFocusId}
+              onFocusLesson={setGraphFocusId}
               onOpenLesson={openLesson}
-              onOpenProblem={(id) => {
-                const problem = BUILTIN_PROBLEMS.find((item) => item.id === id);
-                if (problem) openProblem(problem);
+              onOpenIde={(lesson: Lesson | null) => {
+                setProblemForIde(null);
+                setLessonForIde(lesson);
+                if (lesson) setLessonId(lesson.id);
+                setView("ide");
               }}
+              languageMode={languageMode}
               uiLang={uiLang}
             />
-          </Suspense>
-        )}
+          )}
 
-        {view === "roadmap" && (
-          <RoadmapView
-            section={roadmapSection}
-            onSectionChange={setRoadmapSection}
-            focusLessonId={graphFocusId}
-            onFocusLesson={setGraphFocusId}
-            onOpenLesson={openLesson}
-            onOpenIde={(lesson: Lesson | null) => {
-              setProblemForIde(null);
-              setLessonForIde(lesson);
-              if (lesson) setLessonId(lesson.id);
-              setView("ide");
-            }}
-            languageMode={languageMode}
-            uiLang={uiLang}
-          />
-        )}
+          {view === "settings" && (
+            <SettingsHubView
+              toolchains={toolchains}
+              profiles={profiles}
+              onReloadToolchains={() => void reloadToolchains()}
+              onError={showError}
+              uiLang={uiLang}
+            />
+          )}
 
-        {view === "settings" && (
-          <SettingsHubView
-            toolchains={toolchains}
-            profiles={profiles}
-            onReloadToolchains={() => void reloadToolchains()}
-            onError={showError}
-            uiLang={uiLang}
-          />
-        )}
-
-        {view === "lesson" && selectedLesson && (
-          <LessonView
-            lesson={selectedLesson}
-            onBack={() => setView("wiki")}
-            onOpenIde={openIde}
-            onComplete={(lesson) => void recordEvent(lesson.id, lesson.titleVi)}
-            uiLang={uiLang}
-          />
-        )}
-      </main>
+          {view === "lesson" && selectedLesson && (
+            <LessonView
+              lesson={selectedLesson}
+              onBack={() => setView("wiki")}
+              onOpenIde={openIde}
+              onComplete={(lesson) => void recordEvent(lesson.id, lesson.titleVi)}
+              uiLang={uiLang}
+            />
+          )}
+        </main>
+      </div>
     </div>
   );
 }

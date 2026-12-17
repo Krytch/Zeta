@@ -60,6 +60,19 @@ const DEFAULT_TESTS: TestCase[] = [
   { id: "t3", name: "Số âm", input: "-3\n", expectedOutput: "9" },
 ];
 
+type RunOutput =
+  | {
+      kind: "single";
+      input: string;
+      expectedOutput: string;
+      result: JudgeTestResult;
+      response: ExecuteResult;
+    }
+  | {
+      kind: "tests";
+      cases: Array<{ test: TestCase; result: JudgeTestResult }>;
+    };
+
 const API_BASE = String(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 function verdictLabel(v: string): string {
@@ -122,6 +135,7 @@ export function IDEView({
   const [compilerPath, setCompilerPath] = useState("");
   const [customFlags, setCustomFlags] = useState("");
   const [result, setResult] = useState<ExecuteResult | null>(null);
+  const [runOutput, setRunOutput] = useState<RunOutput | null>(null);
   const [judge, setJudge] = useState<JudgeRunResult | null>(null);
   const [running, setRunning] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -130,6 +144,7 @@ export function IDEView({
   const [notice, setNotice] = useState("");
   const [genKind, setGenKind] = useState<TestGeneratorKind>("int-array");
   const [genMode, setGenMode] = useState<TestGeneratorMode>("random");
+  const [testsOpen, setTestsOpen] = useState(false);
 
   useEffect(() => {
     if (!problem) return;
@@ -180,6 +195,7 @@ export function IDEView({
       setExpected(first.expectedOutput);
     }
     setResult(null);
+    setRunOutput(null);
     setJudge(null);
     setServerResult(null);
     setNotice(
@@ -271,6 +287,7 @@ export function IDEView({
     setExecutionId(id);
     setRunning(true);
     setResult(null);
+    setRunOutput(null);
     setJudge(null);
     try {
       const fileName = isPython ? "main.py" : "main.cpp";
@@ -289,12 +306,13 @@ export function IDEView({
         language: isPython ? "python" : "cpp",
       });
       setResult(response);
-      const one = buildJudgeTestResult(
+      const testResult = buildJudgeTestResult(
         { id: "single", name: "Run", input, expectedOutput },
         response.compile,
         response.run,
       );
-      const summary = scoreJudgeResults(response.compile, [one]);
+      setRunOutput({ kind: "single", input, expectedOutput, result: testResult, response });
+      const summary = scoreJudgeResults(response.compile, [testResult]);
       setJudge(summary);
       try {
         await platform.saveSubmission({
@@ -335,7 +353,9 @@ export function IDEView({
     setRunning(true);
     setJudge(null);
     setResult(null);
+    setRunOutput({ kind: "tests", cases: [] });
     const perTest: JudgeTestResult[] = [];
+    const outputCases: Array<{ test: TestCase; result: JudgeTestResult }> = [];
     let compile: ExecuteResult["compile"] | null = null;
     try {
       const fileName = isPython ? "main.py" : "main.cpp";
@@ -358,7 +378,10 @@ export function IDEView({
         });
         compile = response.compile;
         setResult(response);
-        perTest.push(buildJudgeTestResult(tc, response.compile, response.run));
+        const testResult = buildJudgeTestResult(tc, response.compile, response.run);
+        perTest.push(testResult);
+        outputCases.push({ test: tc, result: testResult });
+        setRunOutput({ kind: "tests", cases: [...outputCases] });
         if (!response.compile.ok) break; // CE: no point running remaining tests
       }
       if (compile) {
@@ -514,12 +537,6 @@ export function IDEView({
 
   return (
     <>
-      <div className="page-head">
-        <h2>
-          IDE {isPython ? "Python 3" : "C++17"} {remoteAvailable ? "(remote judge)" : "(local)"}
-        </h2>
-      </div>
-
       {problem && (
         <div className="card" style={{ marginBottom: 12 }}>
           <h3>{problem.titleVi}</h3>
@@ -734,8 +751,16 @@ export function IDEView({
             </div>
           </div>
           <div className="card ide-run-output">
-            <h3>{uiLang === "en" ? "Program output" : "Kết quả chạy"}</h3>
-            {!result && (
+            <h3>
+              {runOutput?.kind === "tests"
+                ? uiLang === "en"
+                  ? `Test outputs (${runOutput.cases.length})`
+                  : `Kết quả các test (${runOutput.cases.length})`
+                : uiLang === "en"
+                  ? "Program output"
+                  : "Kết quả chạy"}
+            </h3>
+            {!runOutput && (
               <div className="empty-state">
                 <strong>{uiLang === "en" ? "No output yet" : "Chưa có output"}</strong>
                 {uiLang === "en"
@@ -743,134 +768,230 @@ export function IDEView({
                   : "Chạy code để xem output ngay bên dưới."}
               </div>
             )}
-            {result && (
-              <>
-                <label>Stdout</label>
-                <pre className="code">{result.run?.stdout || "—"}</pre>
-                <label>Stderr / compiler</label>
-                <pre className="code">
-                  {[result.compile.stderr, result.run?.stderr].filter(Boolean).join("\n") || "—"}
-                </pre>
-              </>
+            {runOutput?.kind === "tests" && runOutput.cases.length === 0 && (
+              <div className="empty-state">
+                <strong>
+                  {running
+                    ? uiLang === "en"
+                      ? "Running tests"
+                      : "Đang chạy test"
+                    : uiLang === "en"
+                      ? "No test output"
+                      : "Chưa có output test"}
+                </strong>
+                {running
+                  ? uiLang === "en"
+                    ? "Test results will appear here as they finish."
+                    : "Kết quả từng test sẽ xuất hiện tại đây khi chạy xong."
+                  : uiLang === "en"
+                    ? "Run the test suite to see input and output for each test."
+                    : "Chấm test để xem input và output của từng test."}
+              </div>
+            )}
+            {runOutput?.kind === "single" && (
+              <div className="ide-test-result">
+                <div className="ide-test-result-heading">
+                  <strong>{uiLang === "en" ? "Sample run" : "Chạy input riêng"}</strong>
+                  <span className={`status-pill ${runOutput.result.passed ? "ok" : "err"}`}>
+                    {verdictLabel(runOutput.result.verdict)}
+                  </span>
+                </div>
+                <div className="ide-test-result-grid">
+                  <div>
+                    <label>Input</label>
+                    <pre className="code">{runOutput.input || "—"}</pre>
+                  </div>
+                  <div>
+                    <label>{uiLang === "en" ? "Expected output" : "Output mong đợi"}</label>
+                    <pre className="code">{runOutput.expectedOutput || "—"}</pre>
+                  </div>
+                  <div>
+                    <label>{uiLang === "en" ? "Actual output" : "Output thực tế"}</label>
+                    <pre className="code">
+                      {runOutput.result.stdout || runOutput.result.stderr || "—"}
+                    </pre>
+                  </div>
+                </div>
+                {(runOutput.response.compile.stderr || runOutput.response.run?.stderr) && (
+                  <>
+                    <label>{uiLang === "en" ? "Stderr / compiler" : "Lỗi / biên dịch"}</label>
+                    <pre className="code">
+                      {[runOutput.response.compile.stderr, runOutput.response.run?.stderr]
+                        .filter(Boolean)
+                        .join("\n")}
+                    </pre>
+                  </>
+                )}
+              </div>
+            )}
+            {runOutput?.kind === "tests" && runOutput.cases.length > 0 && (
+              <div className="ide-test-output-list">
+                {runOutput.cases.map(({ test, result: testResult }) => (
+                  <section className="ide-test-result" key={test.id}>
+                    <div className="ide-test-result-heading">
+                      <strong>{test.name}</strong>
+                      <span className={`status-pill ${testResult.passed ? "ok" : "err"}`}>
+                        {verdictLabel(testResult.verdict)}
+                      </span>
+                    </div>
+                    <div className="ide-test-result-grid">
+                      <div>
+                        <label>Input</label>
+                        <pre className="code">{test.input || "—"}</pre>
+                      </div>
+                      <div>
+                        <label>{uiLang === "en" ? "Expected output" : "Output mong đợi"}</label>
+                        <pre className="code">{test.expectedOutput || "—"}</pre>
+                      </div>
+                      <div>
+                        <label>{uiLang === "en" ? "Actual output" : "Output thực tế"}</label>
+                        <pre className="code">
+                          {testResult.stdout || testResult.stderr || "—"}
+                        </pre>
+                      </div>
+                    </div>
+                  </section>
+                ))}
+              </div>
             )}
           </div>
         </div>
 
         <div className="ide-side-panel">
-          <div className="card">
-            <h3>
-              {uiLang === "en" ? `Test Suite (${tests.length})` : `Bộ test (${tests.length})`}
-            </h3>
-            <div className="toolbar" style={{ marginBottom: 8, flexWrap: "wrap" }}>
-              <select
-                aria-label="Test generator kind"
-                value={genKind}
-                onChange={(e) => setGenKind(e.target.value as TestGeneratorKind)}
-              >
-                <option value="int-array">int-array</option>
-                <option value="int-pair">int-pair</option>
-                <option value="string">string</option>
-              </select>
-              <select
-                aria-label="Test generator mode"
-                value={genMode}
-                onChange={(e) => setGenMode(e.target.value as TestGeneratorMode)}
-              >
-                <option value="random">Random</option>
-                <option value="boundary">Boundary</option>
-                <option value="special">Special</option>
-              </select>
-              <button
-                className="secondary"
-                onClick={() => {
-                  const seed = Date.now() & 0xffff;
-                  const generated = problem
-                    ? generateTestsFromProblem(problem, genMode, 3, seed)
-                    : generateConstraintTests({ kind: genKind, mode: genMode, count: 3, seed });
-                  setTests((prev) => [...prev, ...generated]);
-                }}
-              >
-                {uiLang === "en" ? "+ Generate 3 tests" : "+ Sinh 3 test"}
-              </button>
-              <button
-                className="secondary"
-                onClick={() => {
-                  const baseSeed = Date.now() & 0xffff;
-                  const allCases = problem
-                    ? [
-                        ...generateTestsFromProblem(problem, "random", 2, baseSeed),
-                        ...generateTestsFromProblem(problem, "boundary", 2, baseSeed + 1),
-                        ...generateTestsFromProblem(problem, "special", 2, baseSeed + 2),
-                      ]
-                    : [
-                        ...generateConstraintTests({
-                          kind: genKind,
-                          mode: "random",
-                          count: 2,
-                          seed: baseSeed,
-                        }),
-                        ...generateConstraintTests({
-                          kind: genKind,
-                          mode: "boundary",
-                          count: 2,
-                          seed: baseSeed + 1,
-                        }),
-                        ...generateConstraintTests({
-                          kind: genKind,
-                          mode: "special",
-                          count: 2,
-                          seed: baseSeed + 2,
-                        }),
-                      ];
-                  setTests((prev) => [...prev, ...allCases]);
-                }}
-              >
-                {uiLang === "en" ? "+ All cases (6)" : "+ Đủ bộ (6)"}
-              </button>
-            </div>
-            <div className="scroll ide-test-scroll" style={{ maxHeight: 160 }}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Tên</th>
-                    <th>Input</th>
-                    <th>Expected</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tests.map((t) => (
-                    <tr key={t.id}>
-                      <td>
-                        <input
-                          value={t.name}
-                          onChange={(e) => updateTest(t.id, { name: e.target.value })}
-                        />
-                      </td>
-                      <td>
-                        <textarea
-                          value={t.input}
-                          onChange={(e) => updateTest(t.id, { input: e.target.value })}
-                          style={{ minHeight: 40 }}
-                        />
-                      </td>
-                      <td>
-                        <textarea
-                          value={t.expectedOutput}
-                          onChange={(e) => updateTest(t.id, { expectedOutput: e.target.value })}
-                          style={{ minHeight: 40 }}
-                        />
-                      </td>
-                      <td>
-                        <button className="danger" onClick={() => removeTest(t.id)}>
-                          Xóa
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div className="ide-test-panel">
+            <button
+              className="secondary ide-test-toggle"
+              type="button"
+              aria-expanded={testsOpen}
+              aria-controls="ide-test-controls"
+              onClick={() => setTestsOpen((open) => !open)}
+            >
+              <span>{uiLang === "en" ? "Test suite" : "Bộ test"}</span>
+              <span className="ide-test-count">{tests.length}</span>
+              <span className="ide-test-toggle-state">
+                {testsOpen
+                  ? uiLang === "en"
+                    ? "Hide"
+                    : "Thu gọn"
+                  : uiLang === "en"
+                    ? "Show"
+                    : "Mở"}
+              </span>
+            </button>
+            {testsOpen && (
+              <div className="card ide-test-content" id="ide-test-controls">
+                <div className="toolbar" style={{ marginBottom: 8, flexWrap: "wrap" }}>
+                  <select
+                    aria-label="Test generator kind"
+                    value={genKind}
+                    onChange={(e) => setGenKind(e.target.value as TestGeneratorKind)}
+                  >
+                    <option value="int-array">int-array</option>
+                    <option value="int-pair">int-pair</option>
+                    <option value="string">string</option>
+                  </select>
+                  <select
+                    aria-label="Test generator mode"
+                    value={genMode}
+                    onChange={(e) => setGenMode(e.target.value as TestGeneratorMode)}
+                  >
+                    <option value="random">Random</option>
+                    <option value="boundary">Boundary</option>
+                    <option value="special">Special</option>
+                  </select>
+                  <button
+                    className="secondary"
+                    onClick={() => {
+                      const seed = Date.now() & 0xffff;
+                      const generated = problem
+                        ? generateTestsFromProblem(problem, genMode, 3, seed)
+                        : generateConstraintTests({ kind: genKind, mode: genMode, count: 3, seed });
+                      setTests((prev) => [...prev, ...generated]);
+                    }}
+                  >
+                    {uiLang === "en" ? "+ Generate 3 tests" : "+ Sinh 3 test"}
+                  </button>
+                  <button
+                    className="secondary"
+                    onClick={() => {
+                      const baseSeed = Date.now() & 0xffff;
+                      const allCases = problem
+                        ? [
+                            ...generateTestsFromProblem(problem, "random", 2, baseSeed),
+                            ...generateTestsFromProblem(problem, "boundary", 2, baseSeed + 1),
+                            ...generateTestsFromProblem(problem, "special", 2, baseSeed + 2),
+                          ]
+                        : [
+                            ...generateConstraintTests({
+                              kind: genKind,
+                              mode: "random",
+                              count: 2,
+                              seed: baseSeed,
+                            }),
+                            ...generateConstraintTests({
+                              kind: genKind,
+                              mode: "boundary",
+                              count: 2,
+                              seed: baseSeed + 1,
+                            }),
+                            ...generateConstraintTests({
+                              kind: genKind,
+                              mode: "special",
+                              count: 2,
+                              seed: baseSeed + 2,
+                            }),
+                          ];
+                      setTests((prev) => [...prev, ...allCases]);
+                    }}
+                  >
+                    {uiLang === "en" ? "+ All cases (6)" : "+ Đủ bộ (6)"}
+                  </button>
+                </div>
+                <div className="scroll ide-test-scroll" style={{ maxHeight: 160 }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tên</th>
+                        <th>Input</th>
+                        <th>Expected</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tests.map((t) => (
+                        <tr key={t.id}>
+                          <td>
+                            <input
+                              value={t.name}
+                              onChange={(e) => updateTest(t.id, { name: e.target.value })}
+                            />
+                          </td>
+                          <td>
+                            <textarea
+                              value={t.input}
+                              onChange={(e) => updateTest(t.id, { input: e.target.value })}
+                              style={{ minHeight: 40 }}
+                            />
+                          </td>
+                          <td>
+                            <textarea
+                              value={t.expectedOutput}
+                              onChange={(e) => updateTest(t.id, { expectedOutput: e.target.value })}
+                              style={{ minHeight: 40 }}
+                            />
+                          </td>
+                          <td>
+                            <button className="danger" onClick={() => removeTest(t.id)}>
+                              Xóa
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="card">

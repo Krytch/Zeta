@@ -9,7 +9,6 @@ export function readInitialUiLanguage(): UiLanguage {
 
 export const UI_STRINGS = {
   vi: {
-    "brand.subtitle": "Học C++17 & Python",
     "nav.home": "Trang chủ",
     "nav.wiki": "Wiki / Kiến thức",
     "nav.exercises": "Bài tập",
@@ -18,6 +17,11 @@ export const UI_STRINGS = {
     "nav.roadmap": "Lộ trình",
     "nav.stl": "STL / Nguồn",
     "nav.settings": "Cài đặt",
+    "nav.groupPractice": "THỰC HÀNH",
+    "nav.groupDiscover": "HỌC TẬP & KHÁM PHÁ",
+    "nav.groupSystem": "HỆ THỐNG",
+    "nav.expand": "Mở rộng thanh điều hướng",
+    "nav.collapse": "Thu gọn thanh điều hướng",
     "common.close": "Đóng",
     "common.loadingWiki": "Đang tải Wiki...",
     "common.loadingExercises": "Đang tải bài tập...",
@@ -110,7 +114,6 @@ export const UI_STRINGS = {
     "admin.auditAction": "Ghi nhật ký kiểm tra",
   },
   en: {
-    "brand.subtitle": "Learn C++17 & Python",
     "nav.home": "Home",
     "nav.wiki": "Wiki / Knowledge",
     "nav.exercises": "Problems",
@@ -119,6 +122,11 @@ export const UI_STRINGS = {
     "nav.roadmap": "Roadmap",
     "nav.stl": "STL / Docs",
     "nav.settings": "Settings",
+    "nav.groupPractice": "PRACTICE",
+    "nav.groupDiscover": "LEARN & EXPLORE",
+    "nav.groupSystem": "SYSTEM",
+    "nav.expand": "Expand navigation",
+    "nav.collapse": "Collapse navigation",
     "common.close": "Close",
     "common.loadingWiki": "Loading Wiki...",
     "common.loadingExercises": "Loading problems...",
