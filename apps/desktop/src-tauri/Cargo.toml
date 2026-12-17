@@ -1,0 +1,20 @@
+[package]
+name = "cp-learning-studio"
+version = "0.1.0"
+description = "Desktop adapter for the unified C++ competitive programming learning platform"
+authors = ["OpenCode"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "cp_learning_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+native-core = { path = "../../../packages/native-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }

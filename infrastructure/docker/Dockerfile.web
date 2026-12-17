@@ -1,0 +1,14 @@
+# Static web/PWA shell. Build from repo root:
+#   docker build -f infrastructure/docker/Dockerfile.web -t cp-learning-web .
+# NOT verified here: Docker is not installed on the build machine.
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.json ./
+COPY packages ./packages
+COPY apps ./apps
+RUN npm ci --no-audit --no-fund && npm run build:web
+
+FROM nginx:1.27-alpine
+COPY infrastructure/docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/apps/desktop/dist /usr/share/nginx/html
+EXPOSE 80

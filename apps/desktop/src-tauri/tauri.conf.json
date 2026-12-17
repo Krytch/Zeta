@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zeta",
+  "version": "0.1.0",
+  "identifier": "com.codeplatform.learning",
+  "build": {
+    "beforeDevCommand": "npm run dev:web",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build:frontend",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Zeta - CP Learning Studio",
+        "label": "main",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 980,
+        "minHeight": 640,
+        "resizable": true,
+        "center": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob: asset:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "copyright": "CP Learning Studio (Zeta)",
+    "category": "Education",
+    "shortDescription": "Nền tảng học C++17 & Python offline-first",
+    "longDescription": "Zeta (CP Learning Studio): học C++17 và Python với bài tập, wiki, IDE, visualizer và đồng bộ tùy chọn.",
+    "windows": {
+      "nsis": {
+        "installMode": "both"
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  }
+}

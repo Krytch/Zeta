@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+**/dist
+target
+artifacts
+.git
+.env
+.env.*
+!.env.example
+*.log
+coverage
+infrastructure/firebase/functions/lib

@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Baseline only: not deployed or emulator-tested in milestone 1.
+    match /users/{uid}/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false; // uploads go through authenticated Cloud Functions
+    }
+    match /curriculum/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

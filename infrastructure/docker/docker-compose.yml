@@ -1,0 +1,83 @@
+# Optional self-hosted infrastructure. NOT verified here (Docker unavailable).
+# web = PWA shell, server = educational judge + AI gateway + PostgreSQL sync,
+# postgres = durable sync store for the optional self-hosted adapter.
+# Desktop uses SQLite and needs none of this.
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.server
+    ports:
+      - "8787:8787"
+    environment:
+      SERVER_PORT: 8787
+      SERVER_ALLOWED_ORIGINS: ${SERVER_ALLOWED_ORIGINS:-http://localhost:8080}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+      ADMIN_UIDS: ${ADMIN_UIDS:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      DATABASE_SSL: ${DATABASE_SSL:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cp_learning
+      POSTGRES_USER: cp_learning
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cp_learning -d cp_learning"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # One-shot schema init. Set DATABASE_URL in a gitignored .env next to this file,
+  # e.g. postgresql://cp_learning:<same password as the secret file>@postgres:5432/cp_learning
+  sync-migrate:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.server
+    command: ["npm", "run", "db:migrate", "-w", "@platform/server"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      DATABASE_SSL: ${DATABASE_SSL:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+secrets:
+  postgres_password:
+    file: ./postgres_password.txt
+
+volumes:
+  pgdata:

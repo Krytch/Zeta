@@ -1,0 +1,1113 @@
+{
+  "sourceUrl": "https://wiki.vnoi.info/roadmap/general-roadmap",
+  "fetchedAt": "2026-12-08T09:17:06Z",
+  "attributionVi": "Tiêu đề, mô tả ngắn và liên kết lộ trình thuộc VNOI Wiki. Chỉ lưu metadata/provenance, không sao chép nội dung bài viết.",
+  "scope": "1-3 stars (filtered from VNOI general roadmap)",
+  "sections": [
+    {
+      "id": "2afa1858-2358-4ce1-9488-2fe0290e2584",
+      "titleVi": "Khái niệm cơ bản",
+      "sortOrder": 0,
+      "topics": [
+        {
+          "id": "b57b6892-cec7-4802-b637-9ccc23b679de",
+          "titleVi": "Casework",
+          "summaryVi": "Xử lý các trường hợp riêng biệt bằng cấu trúc if-else hoặc switch-case.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": ""
+        },
+        {
+          "id": "f8eeb1fe-16b8-4963-a9e2-74bccfc9ab6d",
+          "titleVi": "Implementation",
+          "summaryVi": "Hiện thực hóa yêu cầu bài toán thành mã nguồn chính xác.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": ""
+        },
+        {
+          "id": "ee962486-9e5d-47b9-b146-6fdb42a33af0",
+          "titleVi": "Hardcode",
+          "summaryVi": "Gắn giá trị cố định trực tiếp vào mã nguồn khi tập giá trị nhỏ và cố định.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": ""
+        },
+        {
+          "id": "d456f4ce-1915-4063-a7b2-455f2184bc76",
+          "titleVi": "Truy vấn (Queries)",
+          "summaryVi": "Xử lý các truy vấn cập nhật và tìm kiếm trên dữ liệu.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "d28b988b-228b-4e04-8a53-51b5b659df61",
+      "titleVi": "Thuật toán cơ bản (Phần 1)",
+      "sortOrder": 10,
+      "topics": [
+        {
+          "id": "ec4499ca-c633-4932-89a9-820cf4175dbb",
+          "titleVi": "Tầm quan trọng của Thuật Toán",
+          "summaryVi": "Tại sao thuật toán quan trọng và cách tiếp cận bài toán.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/topcoder/The-Importance-of-Algorithm",
+          "externalUrl": ""
+        },
+        {
+          "id": "62f3e919-2b8f-45ee-bfba-b462a10ae3e0",
+          "titleVi": "Độ phức tạp thuật toán (Big-O)",
+          "summaryVi": "Phân tích thời gian và không gian bằng ký hiệu Big-O. Ước lượng giới hạn bài toán.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/computational-complexity",
+          "externalUrl": "",
+          "lessonIds": [
+            "complexity"
+          ]
+        },
+        {
+          "id": "31c8ca75-b0f7-4e07-b648-80bf34341318",
+          "titleVi": "Brute Force (Trâu bò)",
+          "summaryVi": "Thử tất cả khả năng, dùng khi không có giải pháp tối ưu hơn hoặc để kiểm tra.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/topcoder/Planning-an-Approach-to-a-Topcoder-Problem-Part-1",
+          "externalUrl": ""
+        },
+        {
+          "id": "d2ff3c18-8a21-4c10-a858-6cbd7da8baa8",
+          "titleVi": "Đệ quy (Recursion)",
+          "summaryVi": "Giải bài toán bằng cách chia nhỏ thành các phiên bản nhỏ hơn của chính nó.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/backtracking",
+          "externalUrl": ""
+        },
+        {
+          "id": "1f07ca0f-2fc4-4e22-b5fb-4096b7cefb04",
+          "titleVi": "Quay lui (Backtracking)",
+          "summaryVi": "Tìm kiếm có cắt tỉa, quay lại khi gặp nhánh không khả thi.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/backtracking",
+          "externalUrl": ""
+        },
+        {
+          "id": "666d955e-9506-46e5-baf3-35aa37cc773c",
+          "titleVi": "Nhánh cận (Branch & Bound)",
+          "summaryVi": "Kết hợp phân nhánh và giới hạn để tối ưu hoá tìm kiếm brute force.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "652a7b2c-fbda-4242-b040-3a54c0107df5",
+      "titleVi": "Lý thuyết số cơ bản",
+      "sortOrder": 20,
+      "topics": [
+        {
+          "id": "4b8c4117-64e5-481d-8b87-0c61cc5ffd9e",
+          "titleVi": "Modulo và GCD (Thuật toán Euclid)",
+          "summaryVi": "Phép toán modulo và ước chung lớn nhất bằng thuật toán Euclid O(log n).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/euclid",
+          "externalUrl": ""
+        },
+        {
+          "id": "f6a03f30-d066-4714-8087-fb14e3ef3d43",
+          "titleVi": "Sàng nguyên tố (Prime Sieve)",
+          "summaryVi": "Sàng Eratosthenes để liệt kê số nguyên tố đến n trong O(n log log n).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/prime_sieve",
+          "externalUrl": ""
+        },
+        {
+          "id": "d961de1d-b815-42e7-89f3-59124b307407",
+          "titleVi": "Lũy thừa nhị phân (Binary Exponentiation)",
+          "summaryVi": "Tính a^b mod c trong O(log b). Nền tảng cho nghịch đảo modulo và nhiều bài toán khác.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/binary_exponentation",
+          "externalUrl": ""
+        },
+        {
+          "id": "0fb0cd1d-961e-47b4-97f5-aeef22a20633",
+          "titleVi": "Nghịch đảo modulo",
+          "summaryVi": "Tính b sao cho a*b ≡ 1 (mod m), dùng để chia trong modulo.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/modular-inverse",
+          "externalUrl": ""
+        },
+        {
+          "id": "2896c61b-6068-405f-8463-f2b24e1c86d1",
+          "titleVi": "Hàm số học (Arithmetic Functions)",
+          "summaryVi": "Hàm đếm ước τ(n), tổng ước σ(n), phi hàm Euler φ(n).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/divisors",
+          "externalUrl": ""
+        },
+        {
+          "id": "5e57e3e4-eeb7-4095-b052-0c09fb029031",
+          "titleVi": "Hệ số nhị thức (nCk)",
+          "summaryVi": "Tính C(n,k) mod p bằng Pascal's triangle, nghịch đảo giai thừa, hoặc Lucas theorem.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/nCk",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "236bfa2c-57f7-4b02-8200-3958628785b6",
+      "titleVi": "Sắp xếp",
+      "sortOrder": 30,
+      "topics": [
+        {
+          "id": "95d5f988-a07f-43c7-826f-cd2a78f0b3cb",
+          "titleVi": "Tổng quan các thuật toán sắp xếp",
+          "summaryVi": "So sánh Quick Sort, Merge Sort, Heap Sort, Counting Sort, Radix Sort.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/sorting-new",
+          "externalUrl": ""
+        },
+        {
+          "id": "4d680939-ba92-41dc-bc91-24093fa59605",
+          "titleVi": "Quick Sort",
+          "summaryVi": "Chia để trị, O(n log n) trung bình, O(n²) xấu nhất. Thực tế rất nhanh.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/sorting-new",
+          "externalUrl": ""
+        },
+        {
+          "id": "ab74dda0-22b5-4ee9-a4d4-54fe60ec1f86",
+          "titleVi": "Merge Sort",
+          "summaryVi": "Chia để trị, O(n log n) mọi trường hợp. Ổn định, dùng đếm nghịch thế.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/sorting-new",
+          "externalUrl": ""
+        },
+        {
+          "id": "09a906cc-e9ee-4a2b-9834-34ae77fa4267",
+          "titleVi": "Counting Sort và Radix Sort",
+          "summaryVi": "Sắp xếp không so sánh O(n+k) và O(nk), dùng khi giá trị nằm trong phạm vi nhỏ.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/sorting-new",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "75591bec-49ef-4f5c-b45c-6f222895ebe0",
+      "titleVi": "Thuật toán Tham lam",
+      "sortOrder": 40,
+      "topics": [
+        {
+          "id": "8f69f4df-d6b1-43e8-b46f-e200be9c60b9",
+          "titleVi": "Tham lam cơ bản",
+          "summaryVi": "Tư duy và kỹ thuật tham lam, chứng minh tính đúng đắn bằng exchange argument.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/greedy-new",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "aff8c0ad-13fe-4989-af2f-e89cdf054545",
+      "titleVi": "Thuật toán cơ bản (Phần 2)",
+      "sortOrder": 50,
+      "topics": [
+        {
+          "id": "41035e54-b9c8-4db7-bcd8-f2a15e3d52f1",
+          "titleVi": "Hai con trỏ (Two Pointers)",
+          "summaryVi": "Kỹ thuật hai con trỏ để duyệt mảng trong O(n), thay cho O(n²) brute force.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/two-pointers",
+          "externalUrl": ""
+        },
+        {
+          "id": "522c7a93-ca1a-4830-8af0-61e2e836f5b3",
+          "titleVi": "Tìm kiếm nhị phân (Binary Search)",
+          "summaryVi": "Tìm kiếm trong O(log n) trên dữ liệu đã sắp xếp, hoặc chặt nhị phân trên đáp án.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/Binary-Search",
+          "externalUrl": ""
+        },
+        {
+          "id": "865ab20e-e335-4285-ac9d-20cb90039ce1",
+          "titleVi": "Dãy con tăng dài nhất (LIS)",
+          "summaryVi": "LIS trong O(n²) bằng QHĐ, hoặc O(n log n) bằng tìm kiếm nhị phân.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/basic-problems",
+          "externalUrl": ""
+        },
+        {
+          "id": "e591ba45-5a68-4ff4-a474-c61c50f08d93",
+          "titleVi": "Nhập môn Quy hoạch động",
+          "summaryVi": "Tư duy QHĐ: trạng thái, công thức chuyển tiếp. Các bài toán cơ bản (LIS, LCS).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/topcoder/dynamic-programming",
+          "externalUrl": ""
+        },
+        {
+          "id": "fc8724b0-cd9e-451c-8703-96d7847c249b",
+          "titleVi": "Xâu con chung dài nhất (LCS)",
+          "summaryVi": "LCS bằng QHĐ O(mn). Nền tảng cho nhiều bài toán xâu và chuỗi.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/basic-problems",
+          "externalUrl": ""
+        },
+        {
+          "id": "21b50d5b-3a7d-4fd8-bd7e-8cec73e6d4dc",
+          "titleVi": "Quy hoạch động cái túi (Knapsack)",
+          "summaryVi": "Bài toán 0/1 knapsack, unbounded knapsack, bounded knapsack.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/dp-knapsack-1",
+          "externalUrl": ""
+        },
+        {
+          "id": "b92a4a29-498f-46f5-9a00-9e9693ea1d18",
+          "titleVi": "Meet in the Middle",
+          "summaryVi": "Chia bài toán thành 2 nửa, giải độc lập rồi kết hợp. Từ O(2^n) xuống O(2^(n/2)).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/meet-in-the-middle",
+          "externalUrl": ""
+        },
+        {
+          "id": "04aaa0aa-dbb7-4eb7-b992-863967d72b2d",
+          "titleVi": "Thao tác bit (Bitwise Operations)",
+          "summaryVi": "Các phép AND, OR, XOR, NOT, shift. Ứng dụng bitmask trong QHĐ và tối ưu hoá.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/bitwise-operators",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "6cfb71b3-4ee4-45eb-830b-758cb9dfe7b1",
+      "titleVi": "Cấu trúc dữ liệu cơ bản (Phần 1)",
+      "sortOrder": 60,
+      "topics": [
+        {
+          "id": "622b6d49-90f6-48b5-9683-5d511e785058",
+          "titleVi": "Tổng quan về cấu trúc dữ liệu",
+          "summaryVi": "Giới thiệu các loại cấu trúc dữ liệu và khi nào nên dùng loại nào.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/data-structures-overview",
+          "externalUrl": ""
+        },
+        {
+          "id": "e415a1e7-e13f-4374-b253-b2714ddd6706",
+          "titleVi": "Ngăn xếp (Stack)",
+          "summaryVi": "LIFO. Ứng dụng: kiểm tra ngoặc, DFS, monotonic stack.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/Stack",
+          "externalUrl": ""
+        },
+        {
+          "id": "ff79ed07-53c3-4a74-bef6-647cac916214",
+          "titleVi": "Hàng đợi (Queue)",
+          "summaryVi": "FIFO. Ứng dụng: BFS, xử lý theo thứ tự đến.",
+          "difficulty": 1,
+          "articleUrl": "",
+          "externalUrl": "https://cplusplus.com/reference/queue/queue/"
+        },
+        {
+          "id": "d2aa2134-c60d-4117-943a-13597dd7bcfd",
+          "titleVi": "Mảng cộng dồn và Mảng hiệu",
+          "summaryVi": "Prefix sum để truy vấn tổng đoạn O(1). Difference array để cập nhật đoạn O(1).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/prefix-sum-and-difference-array",
+          "externalUrl": ""
+        },
+        {
+          "id": "9db33929-4c6f-4152-9c98-6da6563fa67a",
+          "titleVi": "Deque và Monotonic Stack/Queue",
+          "summaryVi": "Tìm min/max trên đoạn tịnh tiến (sliding window) trong O(n). Nền tảng tối ưu QHĐ.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/deque-min-max",
+          "externalUrl": ""
+        },
+        {
+          "id": "37144a2d-b2ab-4b76-a33a-a7618fedfbf9",
+          "titleVi": "Bảng thưa (Sparse Table) và RMQ",
+          "summaryVi": "Truy vấn min/max tĩnh O(1) sau O(n log n) tiền xử lý. Bài toán RMQ cổ điển.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/rmq",
+          "externalUrl": ""
+        },
+        {
+          "id": "0d3917d6-5459-41e4-9f47-1e64f4dc1e44",
+          "titleVi": "Hàng đợi ưu tiên (Priority Queue / Heap)",
+          "summaryVi": "Heap lấy min/max trong O(log n). Dùng trong Dijkstra, Prim, thuật toán tham lam.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/wcipeg/Binary-Heap",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "abc4ead1-de52-48d1-b17c-56334e2cb4be",
+      "titleVi": "Cấu trúc dữ liệu cơ bản (Phần 2)",
+      "sortOrder": 70,
+      "topics": [
+        {
+          "id": "29083f0f-bc96-40c5-a0a4-8c9877da5f78",
+          "titleVi": "Mảng và Danh sách liên kết",
+          "summaryVi": "So sánh mảng tĩnh, vector (resizing array) và linked list — ưu nhược điểm từng loại.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/array-vs-linked-lists",
+          "externalUrl": ""
+        },
+        {
+          "id": "6bc7e8b3-8189-41ed-8fe8-2f3d1c1fc382",
+          "titleVi": "Bảng băm (Hash Table)",
+          "summaryVi": "Tra cứu O(1) trung bình. unordered_map, unordered_set trong C++ STL.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/hash-table",
+          "externalUrl": ""
+        },
+        {
+          "id": "de0fbffb-404d-4b7f-8890-60e7fb55cb90",
+          "titleVi": "Cây đỏ đen (Set / Map)",
+          "summaryVi": "set, multiset, map, multimap trong C++ — tất cả thao tác O(log n). Dùng khi cần sắp xếp.",
+          "difficulty": 2,
+          "articleUrl": "",
+          "externalUrl": ""
+        },
+        {
+          "id": "e621d559-a1e2-4848-9074-9ba8ce683773",
+          "titleVi": "Rời rạc hoá (Nén số)",
+          "summaryVi": "Nén giá trị lớn về [1, n] để dùng với các cấu trúc dữ liệu dựa trên chỉ số.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/trick/Roi-rac-hoa-va-ung-dung",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "3a36a885-e036-4726-ae78-2be053567075",
+      "titleVi": "Lý thuyết đồ thị cơ bản",
+      "sortOrder": 80,
+      "topics": [
+        {
+          "id": "665cb980-8896-45f8-8500-c0a97d252507",
+          "titleVi": "Tổng quan lý thuyết đồ thị",
+          "summaryVi": "Các loại đồ thị, cách biểu diễn (danh sách kề, ma trận kề), các khái niệm cơ bản.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/graph",
+          "externalUrl": ""
+        },
+        {
+          "id": "fbe31e08-bdc0-49c5-bafd-5cd1dd003100",
+          "titleVi": "BFS (Duyệt theo chiều rộng)",
+          "summaryVi": "Duyệt đồ thị theo từng lớp, tìm đường đi ngắn nhất trên đồ thị không trọng số.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/breadth-first-search",
+          "externalUrl": ""
+        },
+        {
+          "id": "465277e6-f938-487b-8b55-17716318e775",
+          "titleVi": "BFS 0-1",
+          "summaryVi": "BFS với deque cho đồ thị cạnh trọng số 0 hoặc 1, hiệu quả hơn Dijkstra.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/bfs-01",
+          "externalUrl": ""
+        },
+        {
+          "id": "db056b89-bf05-45fc-bee7-fe0643f74568",
+          "titleVi": "DFS (Duyệt theo chiều sâu) và DFS Tree",
+          "summaryVi": "DFS tree, phân loại cạnh (tree/back/forward/cross), ứng dụng phát hiện chu trình.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "b1306a42-412a-4dc3-a46a-5d5453f79b04",
+          "titleVi": "Khớp và Cầu (Articulation Points & Bridges)",
+          "summaryVi": "Tìm điểm khớp và cầu bằng DFS Tree trong O(V+E). Phân tích tính bền vững mạng.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "73f6ca9d-be68-455f-8c61-1d6f46c6e654",
+          "titleVi": "Sắp xếp Tô-pô (Topological Sort)",
+          "summaryVi": "Sắp xếp đỉnh DAG theo thứ tự phụ thuộc. DFS hoặc thuật toán Kahn (BFS).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/topological-sort",
+          "externalUrl": ""
+        },
+        {
+          "id": "d0f4b3ef-056f-4097-bc42-755dc915f581",
+          "titleVi": "Thành phần liên thông mạnh (SCC)",
+          "summaryVi": "Thuật toán Tarjan hoặc Kosaraju tìm SCC trong O(V+E). Ứng dụng: 2-SAT, DP trên DAG thu gọn.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "acf71efb-f33d-42ae-8f0e-cde7b48300cb",
+          "titleVi": "Euler Tour trên cây",
+          "summaryVi": "DFS order (in/out time) để ánh xạ truy vấn cây thành truy vấn mảng.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/euler-tour-on-tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "90e48090-5b47-4037-97a7-c6244fd51555",
+          "titleVi": "Đường đi và Chu trình Euler",
+          "summaryVi": "Điều kiện tồn tại đường đi / chu trình Euler. Thuật toán Hierholzer O(E).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/euler-cycle",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "6e1a2ee4-ce6e-4ad4-a579-79da8007b41a",
+      "titleVi": "Đường đi ngắn nhất",
+      "sortOrder": 90,
+      "topics": [
+        {
+          "id": "a5ba901d-a7be-43ad-9b51-8618f9aed9c8",
+          "titleVi": "Đường đi ngắn nhất trên DAG",
+          "summaryVi": "Dùng sắp xếp tô-pô để tính đường đi ngắn nhất/dài nhất trên DAG trong O(V+E).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/shortest-path",
+          "externalUrl": ""
+        },
+        {
+          "id": "3c154638-3ede-4c6d-a75d-232c2244cb61",
+          "titleVi": "Floyd-Warshall",
+          "summaryVi": "Đường đi ngắn nhất mọi cặp đỉnh O(V³). Xử lý được trọng số âm (không có chu trình âm).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/shortest-path",
+          "externalUrl": ""
+        },
+        {
+          "id": "1cf79942-0d32-43a8-b3e0-53ac35f8c794",
+          "titleVi": "Dijkstra",
+          "summaryVi": "Đường đi ngắn nhất nguồn đơn với trọng số không âm, O((V+E) log V) với heap.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/shortest-path",
+          "externalUrl": ""
+        },
+        {
+          "id": "b9916763-5732-4d9f-8238-1253bb3fcc38",
+          "titleVi": "Bellman-Ford",
+          "summaryVi": "Đường đi ngắn nhất với trọng số âm O(VE). Phát hiện chu trình âm.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/shortest-path-2",
+          "externalUrl": ""
+        },
+        {
+          "id": "857b655c-42a7-472d-aaa2-a7d49c49ba38",
+          "titleVi": "SPFA (Shortest Path Faster Algorithm)",
+          "summaryVi": "Biến thể Bellman-Ford với hàng đợi, nhanh hơn trong thực hành.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/spfa",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "5ca9543e-f912-463e-bc76-2cc5831a6534",
+      "titleVi": "Lý thuyết đồ thị trung cấp",
+      "sortOrder": 100,
+      "topics": [
+        {
+          "id": "a4e2791b-9380-4f9d-8ded-67cacfc3afc6",
+          "titleVi": "Disjoint Set Union (DSU / Union-Find)",
+          "summaryVi": "Cấu trúc DSU với union by rank + path compression, gần O(1) mỗi thao tác.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/disjoint-set-union",
+          "externalUrl": ""
+        },
+        {
+          "id": "c3114d5f-4915-47ed-82d7-28c8020a0ff7",
+          "titleVi": "Cây khung nhỏ nhất (MST — Kruskal, Prim)",
+          "summaryVi": "Kruskal với DSU O(E log E); Prim với heap O(E log V). Ứng dụng trong mạng lưới.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/minimum-spanning-tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "cf34b59f-f1e0-4687-9972-a48e4388d112",
+          "titleVi": "LCA — Binary Lifting",
+          "summaryVi": "Tìm LCA trong O(log n) mỗi truy vấn, tiền xử lý O(n log n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/lca-binlift",
+          "externalUrl": ""
+        },
+        {
+          "id": "5fa4ae42-ac4d-44f5-ac2d-3493ec4f42f0",
+          "titleVi": "LCA — Euler Tour + RMQ",
+          "summaryVi": "Chuyển bài toán LCA về RMQ bằng Euler Tour để truy vấn O(1).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/topcoder/Range-Minimum-Query-and-Lowest-Common-Ancestor",
+          "externalUrl": ""
+        },
+        {
+          "id": "99b87ce4-e9a9-4e39-814b-ff097a6a3e53",
+          "titleVi": "DSU trên cây (DSU on Tree / Small to Large)",
+          "summaryVi": "Kỹ thuật gộp tập nhỏ vào tập lớn khi DFS, O(n log n) tổng thể.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/disjoint-set-union",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "b3274eee-7bf5-452b-9ded-8992754189b0",
+      "titleVi": "Cấu trúc dữ liệu dạng cây (Phần 1)",
+      "sortOrder": 110,
+      "topics": [
+        {
+          "id": "2d41ec87-729a-4951-a037-cdd83f2d31d7",
+          "titleVi": "Fenwick Tree (BIT — Binary Indexed Tree)",
+          "summaryVi": "BIT đơn giản, O(log n) cập nhật và truy vấn tổng tiền tố, bộ nhớ O(n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/fenwick",
+          "externalUrl": ""
+        },
+        {
+          "id": "6a8e1ee2-b737-491a-83b5-21a883f36566",
+          "titleVi": "Cây Phân Đoạn (Segment Tree)",
+          "summaryVi": "Segment Tree với lazy propagation để xử lý cập nhật đoạn và truy vấn đoạn O(log n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/segment-tree-basic",
+          "externalUrl": ""
+        },
+        {
+          "id": "e8ae6ae9-a403-464e-b4e3-9fbd4de89b18",
+          "titleVi": "Tìm kiếm trên Segment Tree (Segment Tree Walk)",
+          "summaryVi": "Duyệt xuống cây phân đoạn để tìm vị trí thỏa mãn điều kiện trong O(log n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/segment-tree-extend",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "ae6c2fbf-74b5-4220-a544-81b9d43eb392",
+      "titleVi": "Xử lý xâu cơ bản",
+      "sortOrder": 120,
+      "topics": [
+        {
+          "id": "640d97fe-8751-4182-a7dd-6f66391e4b05",
+          "titleVi": "Hash xâu (String Hashing)",
+          "summaryVi": "Băm xâu để so sánh xâu con O(1) sau tiền xử lý O(n). Dùng đa hash để tránh collision.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/hash",
+          "externalUrl": ""
+        },
+        {
+          "id": "8daeb7fb-f5ae-4556-a91c-e2322eccfd8c",
+          "titleVi": "Thuật toán KMP",
+          "summaryVi": "Tìm kiếm xâu con trong O(n+m) bằng failure function.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/kmp",
+          "externalUrl": ""
+        },
+        {
+          "id": "c3d524a4-5036-4e08-89e0-9ffe67ee3c87",
+          "titleVi": "Thuật toán Manacher",
+          "summaryVi": "Tìm tất cả xâu con đối xứng (palindrome) trong O(n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/manacher",
+          "externalUrl": ""
+        },
+        {
+          "id": "33d2caa2-4649-4310-a816-28c57c5bbd68",
+          "titleVi": "Trie (Cây tiền tố)",
+          "summaryVi": "Cây Trie để lưu và tìm kiếm tập xâu, tra cứu theo tiền tố O(L).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/trie",
+          "externalUrl": ""
+        },
+        {
+          "id": "b7158dfb-174e-495d-a0f1-77aa7638e7fa",
+          "titleVi": "Z-function",
+          "summaryVi": "Mảng Z để tìm kiếm xâu con và nhiều ứng dụng khác.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/z-algo",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "91800afd-a450-4672-8a92-83fde905c264",
+      "titleVi": "Hình học tính toán",
+      "sortOrder": 130,
+      "topics": [
+        {
+          "id": "30a4bedd-47b4-4d89-a95c-1f710a160692",
+          "titleVi": "Hình học cơ bản (Vector, Điểm, Đường thẳng)",
+          "summaryVi": "Tích chéo, tích vô hướng, kiểm tra giao nhau, diện tích đa giác (Shoelace).",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/geometry/basic-geometry-1",
+          "externalUrl": ""
+        },
+        {
+          "id": "642cc0f5-ed32-44e8-b47b-cb09b70cadf6",
+          "titleVi": "Đa giác và Điểm trong đa giác",
+          "summaryVi": "Kiểm tra điểm trong đa giác, tính diện tích, đa giác lồi.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/geometry/basic-geometry-3",
+          "externalUrl": ""
+        },
+        {
+          "id": "5c01a50d-8e61-4bdd-b694-8749c64775d6",
+          "titleVi": "Thuật toán đường quét (Sweep Line)",
+          "summaryVi": "Quét từ trái sang phải để giải bài hình học: giao đoạn thẳng, diện tích hợp nhất.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/geometry/Sweep-Line",
+          "externalUrl": ""
+        },
+        {
+          "id": "10f3377b-cef5-4d19-a94a-66c88fe43cb2",
+          "titleVi": "Bao lồi (Convex Hull)",
+          "summaryVi": "Graham scan / Andrew's monotone chain để tìm bao lồi O(n log n).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/wcipeg/Convex-Hull",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "7fbc9ce7-8262-4831-b751-4e12dbd1feef",
+      "titleVi": "Quy hoạch động nâng cao",
+      "sortOrder": 140,
+      "topics": [
+        {
+          "id": "62ad5e06-bb7c-431c-89a6-b8dc4e4de687",
+          "titleVi": "QHĐ Bitmask",
+          "summaryVi": "QHĐ trên tập hợp biểu diễn bằng bitmask. Ứng dụng: TSP, phủ tập, gán công việc.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/dp-bitmask",
+          "externalUrl": ""
+        },
+        {
+          "id": "3686438a-a8c7-4eb3-a1d9-89f16cece42b",
+          "titleVi": "QHĐ Chữ số (Digit DP)",
+          "summaryVi": "Đếm số nguyên trong [L, R] thỏa mãn điều kiện về các chữ số.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/digit-dp",
+          "externalUrl": ""
+        },
+        {
+          "id": "c5a3ee21-e898-4ebe-9085-73aabbce55d9",
+          "titleVi": "QHĐ trên cây",
+          "summaryVi": "QHĐ tối ưu hoá trên cây: bộ độc lập, tô màu, hợp nhất tập con (tree knapsack).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/treedp",
+          "externalUrl": ""
+        },
+        {
+          "id": "4639ba3f-2b0c-47fd-97f8-d05ffbef3b01",
+          "titleVi": "QHĐ Chia để trị (D&C Optimization)",
+          "summaryVi": "Tối ưu từ O(n²) xuống O(n log n) khi điểm tối ưu đơn điệu theo i.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/dpdnc",
+          "externalUrl": ""
+        },
+        {
+          "id": "d6143b57-becd-439c-9692-73598aafd4f8",
+          "titleVi": "Bao lồi trong QHĐ (Convex Hull Trick)",
+          "summaryVi": "CHT giảm QHĐ 1D/1D từ O(n²) xuống O(n log n) hoặc O(n) khi hàm chuyển tiếp là đường thẳng.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/cht",
+          "externalUrl": ""
+        },
+        {
+          "id": "493761e2-77a2-4a93-966b-e2f36c17be66",
+          "titleVi": "Tối ưu QHĐ 1D/1D",
+          "summaryVi": "Tối ưu bằng monotone queue khi điểm tối ưu đơn điệu, giảm từ O(n²) xuống O(n).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/vnoi-magazine/2023/1d1d-dp-optimization",
+          "externalUrl": ""
+        },
+        {
+          "id": "8e84f8e5-dea9-4aff-a368-d0218e0b1630",
+          "titleVi": "Nhân ma trận và QHĐ tuyến tính",
+          "summaryVi": "Dùng lũy thừa ma trận O(k³ log n) để tính nhanh công thức truy hồi tuyến tính.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/trick/matrix-multiplication",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "8bf79029-4e54-4bf4-87e7-b0751a585f56",
+      "titleVi": "Chia căn (Sqrt Decomposition)",
+      "sortOrder": 150,
+      "topics": [
+        {
+          "id": "9c764850-6612-43e8-b56e-f6a030ff6da8",
+          "titleVi": "Chia căn cơ bản",
+          "summaryVi": "Chia mảng thành block kích thước √n, mỗi thao tác O(√n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/sqrt-decomposition-I-new",
+          "externalUrl": ""
+        },
+        {
+          "id": "6aa577e3-bab6-4320-ba5c-4b2a6857dfc2",
+          "titleVi": "Giải thuật Mo (Mo's Algorithm)",
+          "summaryVi": "Xử lý offline truy vấn đoạn trong O((n+q)√n) bằng cách sắp xếp truy vấn thông minh.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/mo-algorithm",
+          "externalUrl": ""
+        },
+        {
+          "id": "13ff2111-05dd-49f8-b1c2-28617206ec9f",
+          "titleVi": "Chia căn nâng cao",
+          "summaryVi": "Các kỹ thuật chia căn nâng cao: offline với updates, Mo on trees.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/sqrt-decomposition-II-new",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "42b2e0b1-0da3-46e3-8198-54a4b460fa9f",
+      "titleVi": "Toán học trung cấp",
+      "sortOrder": 160,
+      "topics": [
+        {
+          "id": "61fc6392-e4e8-4915-858c-95d9c6262ef3",
+          "titleVi": "Kiểm tra số nguyên tố",
+          "summaryVi": "Trial division O(√n), Miller-Rabin probabilistic O(k log² n).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/primality_check",
+          "externalUrl": ""
+        },
+        {
+          "id": "5c7cfa8b-ee31-4222-8f2a-9ae12a69f887",
+          "titleVi": "Phân tích thừa số nguyên tố",
+          "summaryVi": "Phân tích bằng sàng (nhiều số nhỏ) hoặc Pollard's rho (số lớn).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/integer-factorization",
+          "externalUrl": ""
+        },
+        {
+          "id": "0ea47f4f-f019-49ec-800b-4945a097d0ed",
+          "titleVi": "Phi hàm Euler và Định lý Euler",
+          "summaryVi": "φ(n), định lý Euler a^φ(n) ≡ 1 (mod n), tính theo sàng.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/phi-ham-euler",
+          "externalUrl": ""
+        },
+        {
+          "id": "2074dcd5-f3d8-4aea-86c6-015ad4df6f1d",
+          "titleVi": "Định lý Thặng dư Trung Hoa (CRT)",
+          "summaryVi": "Giải hệ phương trình đồng dư với modulo nguyên tố cùng nhau.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/crt",
+          "externalUrl": ""
+        },
+        {
+          "id": "25f854a4-1d86-4e90-bc19-e2d9f662ef52",
+          "titleVi": "Tổ hợp và Xác suất",
+          "summaryVi": "Quy tắc đếm, hoán vị, tổ hợp, kỳ vọng tuyến tính, chuỗi Markov.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/he/Number-Theory-5",
+          "externalUrl": ""
+        },
+        {
+          "id": "909f4584-1983-42e5-b671-30df31127bc7",
+          "titleVi": "Bao hàm - Loại trừ (Inclusion-Exclusion)",
+          "summaryVi": "Đếm số phần tử thỏa mãn ít nhất một điều kiện bằng nguyên lý bao hàm-loại trừ.",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/algebra/pie",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "acfb4915-6315-46a2-8077-a31c2a02309a",
+      "titleVi": "Kỹ năng thi cử",
+      "sortOrder": 170,
+      "topics": [
+        {
+          "id": "dde9bb02-8c6e-47e4-b6a4-cb86e84ba8b2",
+          "titleVi": "Kỹ thuật sinh test và stress test",
+          "summaryVi": "Sinh test ngẫu nhiên và so sánh kết quả giữa brute force và code chính thức.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/skill/sinh-test-new",
+          "externalUrl": ""
+        },
+        {
+          "id": "096f96fe-7038-4f39-96ca-3e15dd4b7dcd",
+          "titleVi": "Viết trình chấm (Checker)",
+          "summaryVi": "Tự viết checker để kiểm tra output khi đáp án không duy nhất.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/skill/viet-trinh-cham",
+          "externalUrl": ""
+        },
+        {
+          "id": "9d61ecb0-39c3-4c63-a57a-2a263b651ba1",
+          "titleVi": "Tổng hợp lời khuyên cho kỳ thi",
+          "summaryVi": "Chiến lược đọc đề, phân bổ thời gian, quản lý code trong kỳ thi.",
+          "difficulty": 1,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/skill/Ki-nang-thi-cu",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "66a0c607-d0d8-4741-9aaa-ecd480b20edf",
+      "titleVi": "Lý thuyết trò chơi",
+      "sortOrder": 180,
+      "topics": [
+        {
+          "id": "948a826b-f28b-41f8-9379-70c8ac26ded1",
+          "titleVi": "Trò chơi Nim và Định lý Sprague-Grundy",
+          "summaryVi": "XOR Nim-value, Grundy number. Áp dụng cho mọi trò chơi tổ hợp công bằng.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/game-theory",
+          "externalUrl": ""
+        },
+        {
+          "id": "32edba62-df65-45b9-b959-522fcea46ce4",
+          "titleVi": "Cắt tỉa Alpha-Beta",
+          "summaryVi": "Minimax + Alpha-Beta pruning để tìm nước đi tốt nhất trong trò chơi đối kháng.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/games/Giai-Thuat-Cat-Tia-Alpha-beta",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "42184f70-40b0-4574-985e-67f2081fccfb",
+      "titleVi": "Tìm kiếm nâng cao",
+      "sortOrder": 190,
+      "topics": [
+        {
+          "id": "ac26e3c0-2fd3-49bc-9ac3-643a393e985d",
+          "titleVi": "Chặt nhị phân song song (Parallel Binary Search)",
+          "summaryVi": "Xử lý nhiều truy vấn chặt nhị phân cùng lúc, giảm từ O(q log n · f) xuống O((n + q) log q · f).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/search/parallel-binary-search",
+          "externalUrl": ""
+        },
+        {
+          "id": "e7905c27-7be8-4a97-80df-2c8ece4e11f1",
+          "titleVi": "Tìm kiếm tam phân (Ternary Search)",
+          "summaryVi": "Tìm cực trị của hàm đơn cực trên đoạn liên tục hoặc rời rạc.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/emaxx/Tim-kiem-tam-phan-Ternary-Search",
+          "externalUrl": ""
+        },
+        {
+          "id": "72859954-ea31-4561-94f2-58b7b51bc147",
+          "titleVi": "Local Search",
+          "summaryVi": "Tìm kiếm cục bộ (hill climbing, simulated annealing) cho các bài toán tối ưu NP-hard.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/search/Local-Search",
+          "externalUrl": ""
+        },
+        {
+          "id": "05a95dce-fb06-4df9-9306-078b37a7f03c",
+          "titleVi": "Chia để trị (Divide & Conquer)",
+          "summaryVi": "Kỹ thuật chia để trị tổng quát và các biến thể (Chen Danqi D&C).",
+          "difficulty": 2,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/basic/divide-and-conquer",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "34d934af-1018-44a8-b32c-56bee41da496",
+      "titleVi": "Lý thuyết đồ thị nâng cao",
+      "sortOrder": 200,
+      "topics": [
+        {
+          "id": "e8f8000b-272a-4817-9206-f75f2a1517a7",
+          "titleVi": "Bài toán 2-SAT",
+          "summaryVi": "Giải 2-SAT bằng đồ thị hàm ý và SCC. Ứng dụng trong bài toán thỏa mãn ràng buộc.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/2-SAT",
+          "externalUrl": ""
+        },
+        {
+          "id": "16bb914f-26a9-418d-9eb7-bb35f9669f0f",
+          "titleVi": "DSU Rollback (DSU với hoàn tác)",
+          "summaryVi": "DSU hỗ trợ undone thao tác, dùng trong MST động offline hoặc bài toán theo thời gian.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/dsu-rollback",
+          "externalUrl": ""
+        },
+        {
+          "id": "7567500c-d1a2-421a-9b26-7234b0282f09",
+          "titleVi": "Heavy Light Decomposition (HLD)",
+          "summaryVi": "Phân rã nặng nhẹ để truy vấn đường đi trên cây bằng Segment Tree, O(log² n) mỗi truy vấn.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/heavy-light-decomposition",
+          "externalUrl": ""
+        },
+        {
+          "id": "ae64ac50-2f2d-49e3-b309-047e568e0c28",
+          "titleVi": "Phân tách trọng tâm (Centroid Decomposition)",
+          "summaryVi": "Phân tách cây theo trọng tâm để giải bài toán đường đi trên cây trong O(n log n).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/centroid-decomposition",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "e603874c-23a5-41f7-9935-09cecd4f3852",
+      "titleVi": "Cấu trúc dữ liệu cây nâng cao",
+      "sortOrder": 210,
+      "topics": [
+        {
+          "id": "52e9a98b-e1e6-46c6-966d-646b04eaed7d",
+          "titleVi": "Segment Tree viết gọn và hiệu quả",
+          "summaryVi": "Các kỹ thuật viết Segment Tree gọn hơn, nhanh hơn trong thực hành thi đấu.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/translate/codeforces/Efficient-and-easy-segment-trees",
+          "externalUrl": ""
+        },
+        {
+          "id": "a94bd9a6-5e79-4a23-a8ac-df64dcdc61bb",
+          "titleVi": "Fenwick Tree 2D",
+          "summaryVi": "BIT 2 chiều để truy vấn tổng hình chữ nhật O(log² n).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/fenwick-2d",
+          "externalUrl": ""
+        },
+        {
+          "id": "b14617ff-42a1-41cc-8b17-e5493ccb8261",
+          "titleVi": "Persistent Data Structures",
+          "summaryVi": "Lưu toàn bộ lịch sử thay đổi. Persistent Segment Tree cho truy vấn trên phiên bản cũ.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/persistent-data-structures-2",
+          "externalUrl": ""
+        },
+        {
+          "id": "0bf37755-9e0b-4f94-9c25-2d8afb0fc350",
+          "titleVi": "Static Wavelet Tree",
+          "summaryVi": "Trả lời truy vấn thứ tự thống kê trên đoạn: k-th element, count less than k.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/static-wavelet-tree",
+          "externalUrl": ""
+        },
+        {
+          "id": "ff755e3b-f163-4257-ada3-0c145e6e280b",
+          "titleVi": "Skip List",
+          "summaryVi": "Danh sách nhảy với O(log n) kỳ vọng mỗi thao tác, thay thế cho balanced BST.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/data-structures/Skip-Lists",
+          "externalUrl": ""
+        },
+        {
+          "id": "ecb94bdf-318d-40f4-94c7-bf8610b63a72",
+          "titleVi": "Nhảy nhị phân bộ nhớ O(n)",
+          "summaryVi": "Kỹ thuật nhảy nhị phân tối ưu bộ nhớ từ O(n log n) xuống O(n).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/vnoi-magazine/2023/binary-lifting",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "951f0e4b-ae15-4be8-b117-7e60a819fac5",
+      "titleVi": "Luồng (Flow)",
+      "sortOrder": 220,
+      "topics": [
+        {
+          "id": "61505b9d-1b65-4f67-aa1a-71469a8291ef",
+          "titleVi": "Luồng cực đại (Max Flow)",
+          "summaryVi": "Định lý max-flow min-cut. Thuật toán Ford-Fulkerson, Edmonds-Karp, Dinic.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/flow",
+          "externalUrl": ""
+        },
+        {
+          "id": "1cbafef5-4cc8-4831-a16d-511484119263",
+          "titleVi": "Luồng với chi phí cực tiểu (MCMF)",
+          "summaryVi": "Tìm luồng cực đại với tổng chi phí nhỏ nhất bằng SPFA augmenting path.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/min-cost-flow",
+          "externalUrl": ""
+        },
+        {
+          "id": "ca605b78-3592-41b1-9ac4-fcefdf82923b",
+          "titleVi": "Cặp ghép cực đại (Bipartite Matching)",
+          "summaryVi": "Thuật toán Hungary (Kuhn), định lý König. Ứng dụng rộng rãi trong thi đấu.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/max-matching",
+          "externalUrl": ""
+        },
+        {
+          "id": "f98d7a3c-d799-42b6-a814-a3ed8ebc83c9",
+          "titleVi": "Ứng dụng của luồng trên mạng",
+          "summaryVi": "Phủ tối thiểu, phân công, HAP graph, các bài toán thực tế dựa trên luồng.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/graph-theory/flow-application",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "4982b0a4-3ebf-445e-81fe-fcb6b7abe8d0",
+      "titleVi": "Toán học nâng cao",
+      "sortOrder": 230,
+      "topics": [
+        {
+          "id": "7f96ea65-95dc-442e-bedd-b65b62bc187e",
+          "titleVi": "Logarit rời rạc",
+          "summaryVi": "Giải a^x ≡ b (mod p) bằng Baby-step Giant-step O(√p log p).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/discrete-log",
+          "externalUrl": ""
+        },
+        {
+          "id": "71bc08b9-8156-43fb-b01c-fc87a89d5daf",
+          "titleVi": "Căn bậc hai modulo",
+          "summaryVi": "Tìm x sao cho x² ≡ n (mod p) bằng Tonelli-Shanks O(log² p).",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/math/sqrt-mod-p",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "e45b8142-23da-4224-9634-71c016794019",
+      "titleVi": "Xử lý xâu nâng cao",
+      "sortOrder": 240,
+      "topics": [
+        {
+          "id": "c6d9a42e-5a6f-42ca-b690-4121c45b0e91",
+          "titleVi": "Aho-Corasick",
+          "summaryVi": "Tìm kiếm nhiều xâu mẫu cùng lúc trong O(n + m + k) bằng Trie + failure links.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/string/aho-corasick",
+          "externalUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "e4742811-9454-4576-a1cc-0c1c883ad331",
+      "titleVi": "Kỹ thuật Quy hoạch động nâng cao",
+      "sortOrder": 250,
+      "topics": [
+        {
+          "id": "53379a40-2a78-4760-b001-f375ad0ddf0e",
+          "titleVi": "QHĐ SOS (Sum over Subsets) — Phần 1",
+          "summaryVi": "Tính tổng trên tất cả tập con trong O(n·2^n). Dùng trong đếm bitmask DP.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/algo/dp/dp-sos-1",
+          "externalUrl": ""
+        },
+        {
+          "id": "d21f50cc-3ce0-44a7-9154-c663cea1b147",
+          "titleVi": "Áp dụng bất ngờ của đạo hàm",
+          "summaryVi": "Ứng dụng giải tích (đạo hàm) để tối ưu hoá bài toán QHĐ trên đa giác.",
+          "difficulty": 3,
+          "articleUrl": "https://wiki.vnoi.info/vi/vnoi-magazine/2023/derivative-application",
+          "externalUrl": ""
+        }
+      ]
+    }
+  ]
+}

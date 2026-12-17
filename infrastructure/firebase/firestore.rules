@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Baseline only: not deployed or emulator-tested in milestone 1.
+    // User data is written exclusively through Cloud Functions using the Admin SDK
+    // after validating the durable local outbox operation and idempotency key.
+
+    match /curriculum/{lessonId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /users/{uid}/settings/{key} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /users/{uid}/notes/{noteId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /users/{uid}/projects/{projectId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /users/{uid}/progress/{eventId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /users/{uid}/bookmarks/{bookmarkId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.uid;
+      // All writes go through syncOutbox so uid and immutability are enforced server-side.
+      allow write: if false;
+    }
+
+    match /outboxProcessed/{operationId} {
+      allow read, write: if false;
+    }
+  }
+}

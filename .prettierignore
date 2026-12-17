@@ -1,0 +1,12 @@
+# Vendored third-party skill pack (Forge Coding Skills v1.0, MIT).
+# Keep upstream formatting so future re-installs can be diffed cleanly.
+.opencode/skills/
+
+# Generated / snapshot artifacts
+dist/
+build/
+target/
+node_modules/
+coverage/
+*.min.js
+*.min.css

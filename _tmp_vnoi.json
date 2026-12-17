@@ -1,0 +1,1565 @@
+{
+  "id": "general-roadmap",
+  "title": "VNOI Wiki - Lộ trình tổng quát",
+  "description": "Lộ trình học lập trình thi đấu dành cho người học, được sắp xếp theo thứ tự tiến trình từ cơ bản đến nâng cao.",
+  "isEnabled": true,
+  "sortOrder": 0,
+  "sections": [
+    {
+      "id": "2afa1858-2358-4ce1-9488-2fe0290e2584",
+      "title": "Khái niệm cơ bản",
+      "sortOrder": 0,
+      "nodes": [
+        {
+          "id": "b57b6892-cec7-4802-b637-9ccc23b679de",
+          "title": "Casework",
+          "description": "Xử lý các trường hợp riêng biệt bằng cấu trúc if-else hoặc switch-case.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 0
+        },
+        {
+          "id": "f8eeb1fe-16b8-4963-a9e2-74bccfc9ab6d",
+          "title": "Implementation",
+          "description": "Hiện thực hóa yêu cầu bài toán thành mã nguồn chính xác.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 10
+        },
+        {
+          "id": "ee962486-9e5d-47b9-b146-6fdb42a33af0",
+          "title": "Hardcode",
+          "description": "Gắn giá trị cố định trực tiếp vào mã nguồn khi tập giá trị nhỏ và cố định.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 20
+        },
+        {
+          "id": "d456f4ce-1915-4063-a7b2-455f2184bc76",
+          "title": "Truy vấn (Queries)",
+          "description": "Xử lý các truy vấn cập nhật và tìm kiếm trên dữ liệu.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 30
+        }
+      ]
+    },
+    {
+      "id": "d28b988b-228b-4e04-8a53-51b5b659df61",
+      "title": "Thuật toán cơ bản (Phần 1)",
+      "sortOrder": 10,
+      "nodes": [
+        {
+          "id": "ec4499ca-c633-4932-89a9-820cf4175dbb",
+          "title": "Tầm quan trọng của Thuật Toán",
+          "description": "Tại sao thuật toán quan trọng và cách tiếp cận bài toán.",
+          "difficulty": 1,
+          "articlePath": "vi/translate/topcoder/The-Importance-of-Algorithm",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 167,
+          "pageTitle": "Tầm Quan Trọng Của Thuật Toán"
+        },
+        {
+          "id": "62f3e919-2b8f-45ee-bfba-b462a10ae3e0",
+          "title": "Độ phức tạp thuật toán (Big-O)",
+          "description": "Phân tích thời gian và không gian bằng ký hiệu Big-O. Ước lượng giới hạn bài toán.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/computational-complexity",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 55,
+          "pageTitle": "Độ phức tạp thời gian"
+        },
+        {
+          "id": "31c8ca75-b0f7-4e07-b648-80bf34341318",
+          "title": "Brute Force (Trâu bò)",
+          "description": "Thử tất cả khả năng, dùng khi không có giải pháp tối ưu hơn hoặc để kiểm tra.",
+          "difficulty": 1,
+          "articlePath": "vi/translate/topcoder/Planning-an-Approach-to-a-Topcoder-Problem-Part-1",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 164,
+          "pageTitle": "Những cách tiếp cận bài toán: Phần 1"
+        },
+        {
+          "id": "d2ff3c18-8a21-4c10-a858-6cbd7da8baa8",
+          "title": "Đệ quy (Recursion)",
+          "description": "Giải bài toán bằng cách chia nhỏ thành các phiên bản nhỏ hơn của chính nó.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/backtracking",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 53,
+          "pageTitle": "Đệ quy và Thuật toán quay lui"
+        },
+        {
+          "id": "1f07ca0f-2fc4-4e22-b5fb-4096b7cefb04",
+          "title": "Quay lui (Backtracking)",
+          "description": "Tìm kiếm có cắt tỉa, quay lại khi gặp nhánh không khả thi.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/backtracking",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 53,
+          "pageTitle": "Đệ quy và Thuật toán quay lui"
+        },
+        {
+          "id": "666d955e-9506-46e5-baf3-35aa37cc773c",
+          "title": "Nhánh cận (Branch & Bound)",
+          "description": "Kết hợp phân nhánh và giới hạn để tối ưu hoá tìm kiếm brute force.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 50
+        }
+      ]
+    },
+    {
+      "id": "652a7b2c-fbda-4242-b040-3a54c0107df5",
+      "title": "Lý thuyết số cơ bản",
+      "sortOrder": 20,
+      "nodes": [
+        {
+          "id": "4b8c4117-64e5-481d-8b87-0c61cc5ffd9e",
+          "title": "Modulo và GCD (Thuật toán Euclid)",
+          "description": "Phép toán modulo và ước chung lớn nhất bằng thuật toán Euclid O(log n).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/algebra/euclid",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 47,
+          "pageTitle": "Thuật toán Euclid"
+        },
+        {
+          "id": "f6a03f30-d066-4714-8087-fb14e3ef3d43",
+          "title": "Sàng nguyên tố (Prime Sieve)",
+          "description": "Sàng Eratosthenes để liệt kê số nguyên tố đến n trong O(n log log n).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/algebra/prime_sieve",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 50,
+          "pageTitle": "Sàng nguyên tố"
+        },
+        {
+          "id": "d961de1d-b815-42e7-89f3-59124b307407",
+          "title": "Lũy thừa nhị phân (Binary Exponentiation)",
+          "description": "Tính a^b mod c trong O(log b). Nền tảng cho nghịch đảo modulo và nhiều bài toán khác.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/algebra/binary_exponentation",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 46,
+          "pageTitle": "Lũy thừa nhị phân"
+        },
+        {
+          "id": "0fb0cd1d-961e-47b4-97f5-aeef22a20633",
+          "title": "Nghịch đảo modulo",
+          "description": "Tính b sao cho a*b ≡ 1 (mod m), dùng để chia trong modulo.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/math/modular-inverse",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 111,
+          "pageTitle": "Nghịch đảo modulo"
+        },
+        {
+          "id": "2896c61b-6068-405f-8463-f2b24e1c86d1",
+          "title": "Hàm số học (Arithmetic Functions)",
+          "description": "Hàm đếm ước τ(n), tổng ước σ(n), phi hàm Euler φ(n).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/math/divisors",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 187,
+          "pageTitle": "Số các ước và Tổng các ước"
+        },
+        {
+          "id": "5e57e3e4-eeb7-4095-b052-0c09fb029031",
+          "title": "Hệ số nhị thức (nCk)",
+          "description": "Tính C(n,k) mod p bằng Pascal's triangle, nghịch đảo giai thừa, hoặc Lucas theorem.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/algebra/nCk",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 48,
+          "pageTitle": "Cách tính nCk"
+        }
+      ]
+    },
+    {
+      "id": "236bfa2c-57f7-4b02-8200-3958628785b6",
+      "title": "Sắp xếp",
+      "sortOrder": 30,
+      "nodes": [
+        {
+          "id": "95d5f988-a07f-43c7-826f-cd2a78f0b3cb",
+          "title": "Tổng quan các thuật toán sắp xếp",
+          "description": "So sánh Quick Sort, Merge Sort, Heap Sort, Counting Sort, Radix Sort.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/sorting-new",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 227,
+          "pageTitle": "Thuật toán sắp xếp"
+        },
+        {
+          "id": "4d680939-ba92-41dc-bc91-24093fa59605",
+          "title": "Quick Sort",
+          "description": "Chia để trị, O(n log n) trung bình, O(n²) xấu nhất. Thực tế rất nhanh.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/sorting-new",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 227,
+          "pageTitle": "Thuật toán sắp xếp"
+        },
+        {
+          "id": "ab74dda0-22b5-4ee9-a4d4-54fe60ec1f86",
+          "title": "Merge Sort",
+          "description": "Chia để trị, O(n log n) mọi trường hợp. Ổn định, dùng đếm nghịch thế.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/sorting-new",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 227,
+          "pageTitle": "Thuật toán sắp xếp"
+        },
+        {
+          "id": "09a906cc-e9ee-4a2b-9834-34ae77fa4267",
+          "title": "Counting Sort và Radix Sort",
+          "description": "Sắp xếp không so sánh O(n+k) và O(nk), dùng khi giá trị nằm trong phạm vi nhỏ.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/sorting-new",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 227,
+          "pageTitle": "Thuật toán sắp xếp"
+        }
+      ]
+    },
+    {
+      "id": "75591bec-49ef-4f5c-b45c-6f222895ebe0",
+      "title": "Thuật toán Tham lam",
+      "sortOrder": 40,
+      "nodes": [
+        {
+          "id": "8f69f4df-d6b1-43e8-b46f-e200be9c60b9",
+          "title": "Tham lam cơ bản",
+          "description": "Tư duy và kỹ thuật tham lam, chứng minh tính đúng đắn bằng exchange argument.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/greedy-new",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 224,
+          "pageTitle": "Tham lam"
+        }
+      ]
+    },
+    {
+      "id": "aff8c0ad-13fe-4989-af2f-e89cdf054545",
+      "title": "Thuật toán cơ bản (Phần 2)",
+      "sortOrder": 50,
+      "nodes": [
+        {
+          "id": "41035e54-b9c8-4db7-bcd8-f2a15e3d52f1",
+          "title": "Hai con trỏ (Two Pointers)",
+          "description": "Kỹ thuật hai con trỏ để duyệt mảng trong O(n), thay cho O(n²) brute force.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/two-pointers",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 60,
+          "pageTitle": "Kĩ thuật hai con trỏ"
+        },
+        {
+          "id": "522c7a93-ca1a-4830-8af0-61e2e836f5b3",
+          "title": "Tìm kiếm nhị phân (Binary Search)",
+          "description": "Tìm kiếm trong O(log n) trên dữ liệu đã sắp xếp, hoặc chặt nhị phân trên đáp án.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/Binary-Search",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 51,
+          "pageTitle": "Tìm kiếm nhị phân"
+        },
+        {
+          "id": "865ab20e-e335-4285-ac9d-20cb90039ce1",
+          "title": "Dãy con tăng dài nhất (LIS)",
+          "description": "LIS trong O(n²) bằng QHĐ, hoặc O(n log n) bằng tìm kiếm nhị phân.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/dp/basic-problems",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 91,
+          "pageTitle": "Một số bài toán quy hoạch động điển hình"
+        },
+        {
+          "id": "e591ba45-5a68-4ff4-a474-c61c50f08d93",
+          "title": "Nhập môn Quy hoạch động",
+          "description": "Tư duy QHĐ: trạng thái, công thức chuyển tiếp. Các bài toán cơ bản (LIS, LCS).",
+          "difficulty": 1,
+          "articlePath": "vi/translate/topcoder/dynamic-programming",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 169,
+          "pageTitle": "Nhập môn Quy hoạch động"
+        },
+        {
+          "id": "fc8724b0-cd9e-451c-8703-96d7847c249b",
+          "title": "Xâu con chung dài nhất (LCS)",
+          "description": "LCS bằng QHĐ O(mn). Nền tảng cho nhiều bài toán xâu và chuỗi.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/dp/basic-problems",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 91,
+          "pageTitle": "Một số bài toán quy hoạch động điển hình"
+        },
+        {
+          "id": "21b50d5b-3a7d-4fd8-bd7e-8cec73e6d4dc",
+          "title": "Quy hoạch động cái túi (Knapsack)",
+          "description": "Bài toán 0/1 knapsack, unbounded knapsack, bounded knapsack.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/dp/dp-knapsack-1",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 222,
+          "pageTitle": "Quy hoạch động cái túi, phần 1"
+        },
+        {
+          "id": "b92a4a29-498f-46f5-9a00-9e9693ea1d18",
+          "title": "Meet in the Middle",
+          "description": "Chia bài toán thành 2 nửa, giải độc lập rồi kết hợp. Từ O(2^n) xuống O(2^(n/2)).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/basic/meet-in-the-middle",
+          "externalUrl": "",
+          "sortOrder": 60,
+          "pageId": 58,
+          "pageTitle": "Meet In The Middle (MITM)"
+        },
+        {
+          "id": "04aaa0aa-dbb7-4eb7-b992-863967d72b2d",
+          "title": "Thao tác bit (Bitwise Operations)",
+          "description": "Các phép AND, OR, XOR, NOT, shift. Ứng dụng bitmask trong QHĐ và tối ưu hoá.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/basic/bitwise-operators",
+          "externalUrl": "",
+          "sortOrder": 70,
+          "pageId": 54,
+          "pageTitle": "Phép toán bit"
+        }
+      ]
+    },
+    {
+      "id": "6cfb71b3-4ee4-45eb-830b-758cb9dfe7b1",
+      "title": "Cấu trúc dữ liệu cơ bản (Phần 1)",
+      "sortOrder": 60,
+      "nodes": [
+        {
+          "id": "622b6d49-90f6-48b5-9683-5d511e785058",
+          "title": "Tổng quan về cấu trúc dữ liệu",
+          "description": "Giới thiệu các loại cấu trúc dữ liệu và khi nào nên dùng loại nào.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/data-structures/data-structures-overview",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 66,
+          "pageTitle": "Tổng quan về Cấu Trúc Dữ Liệu"
+        },
+        {
+          "id": "e415a1e7-e13f-4374-b253-b2714ddd6706",
+          "title": "Ngăn xếp (Stack)",
+          "description": "LIFO. Ứng dụng: kiểm tra ngoặc, DFS, monotonic stack.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/data-structures/Stack",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 64,
+          "pageTitle": "Stack (ngăn xếp)"
+        },
+        {
+          "id": "ff79ed07-53c3-4a74-bef6-647cac916214",
+          "title": "Hàng đợi (Queue)",
+          "description": "FIFO. Ứng dụng: BFS, xử lý theo thứ tự đến.",
+          "difficulty": 1,
+          "articlePath": "",
+          "externalUrl": "https://cplusplus.com/reference/queue/queue/",
+          "sortOrder": 20
+        },
+        {
+          "id": "d2aa2134-c60d-4117-943a-13597dd7bcfd",
+          "title": "Mảng cộng dồn và Mảng hiệu",
+          "description": "Prefix sum để truy vấn tổng đoạn O(1). Difference array để cập nhật đoạn O(1).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/data-structures/prefix-sum-and-difference-array",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 80,
+          "pageTitle": "Mảng cộng dồn và mảng hiệu"
+        },
+        {
+          "id": "9db33929-4c6f-4152-9c98-6da6563fa67a",
+          "title": "Deque và Monotonic Stack/Queue",
+          "description": "Tìm min/max trên đoạn tịnh tiến (sliding window) trong O(n). Nền tảng tối ưu QHĐ.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/deque-min-max",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 67,
+          "pageTitle": "Hàng đợi hai đầu (deque) và Bài toán tìm max-min trong đoạn tịnh tiến"
+        },
+        {
+          "id": "37144a2d-b2ab-4b76-a33a-a7618fedfbf9",
+          "title": "Bảng thưa (Sparse Table) và RMQ",
+          "description": "Truy vấn min/max tĩnh O(1) sau O(n log n) tiền xử lý. Bài toán RMQ cổ điển.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/rmq",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 81,
+          "pageTitle": "Range Minimum Query (RMQ) - Sparse Table"
+        },
+        {
+          "id": "0d3917d6-5459-41e4-9f47-1e64f4dc1e44",
+          "title": "Hàng đợi ưu tiên (Priority Queue / Heap)",
+          "description": "Heap lấy min/max trong O(log n). Dùng trong Dijkstra, Prim, thuật toán tham lam.",
+          "difficulty": 2,
+          "articlePath": "vi/translate/wcipeg/Binary-Heap",
+          "externalUrl": "",
+          "sortOrder": 60,
+          "pageId": 173,
+          "pageTitle": "Binary Heap"
+        }
+      ]
+    },
+    {
+      "id": "abc4ead1-de52-48d1-b17c-56334e2cb4be",
+      "title": "Cấu trúc dữ liệu cơ bản (Phần 2)",
+      "sortOrder": 70,
+      "nodes": [
+        {
+          "id": "29083f0f-bc96-40c5-a0a4-8c9877da5f78",
+          "title": "Mảng và Danh sách liên kết",
+          "description": "So sánh mảng tĩnh, vector (resizing array) và linked list — ưu nhược điểm từng loại.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/array-vs-linked-lists",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 65,
+          "pageTitle": "Mảng và danh sách liên kết"
+        },
+        {
+          "id": "6bc7e8b3-8189-41ed-8fe8-2f3d1c1fc382",
+          "title": "Bảng băm (Hash Table)",
+          "description": "Tra cứu O(1) trung bình. unordered_map, unordered_set trong C++ STL.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/hash-table",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 72,
+          "pageTitle": "Bảng băm (Hash Table)"
+        },
+        {
+          "id": "de0fbffb-404d-4b7f-8890-60e7fb55cb90",
+          "title": "Cây đỏ đen (Set / Map)",
+          "description": "set, multiset, map, multimap trong C++ — tất cả thao tác O(log n). Dùng khi cần sắp xếp.",
+          "difficulty": 2,
+          "articlePath": "",
+          "externalUrl": "",
+          "sortOrder": 20
+        },
+        {
+          "id": "e621d559-a1e2-4848-9074-9ba8ce683773",
+          "title": "Rời rạc hoá (Nén số)",
+          "description": "Nén giá trị lớn về [1, n] để dùng với các cấu trúc dữ liệu dựa trên chỉ số.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/trick/Roi-rac-hoa-va-ung-dung",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 123,
+          "pageTitle": "Rời rạc hoá và ứng dụng"
+        }
+      ]
+    },
+    {
+      "id": "3a36a885-e036-4726-ae78-2be053567075",
+      "title": "Lý thuyết đồ thị cơ bản",
+      "sortOrder": 80,
+      "nodes": [
+        {
+          "id": "665cb980-8896-45f8-8500-c0a97d252507",
+          "title": "Tổng quan lý thuyết đồ thị",
+          "description": "Các loại đồ thị, cách biểu diễn (danh sách kề, ma trận kề), các khái niệm cơ bản.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/graph",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 202,
+          "pageTitle": "Tổng quan về lý thuyết đồ thị"
+        },
+        {
+          "id": "fbe31e08-bdc0-49c5-bafd-5cd1dd003100",
+          "title": "BFS (Duyệt theo chiều rộng)",
+          "description": "Duyệt đồ thị theo từng lớp, tìm đường đi ngắn nhất trên đồ thị không trọng số.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/breadth-first-search",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 99,
+          "pageTitle": "BFS (Breadth-first search)"
+        },
+        {
+          "id": "465277e6-f938-487b-8b55-17716318e775",
+          "title": "BFS 0-1",
+          "description": "BFS với deque cho đồ thị cạnh trọng số 0 hoặc 1, hiệu quả hơn Dijkstra.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/bfs-01",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 189,
+          "pageTitle": "BFS 0-1"
+        },
+        {
+          "id": "db056b89-bf05-45fc-bee7-fe0643f74568",
+          "title": "DFS (Duyệt theo chiều sâu) và DFS Tree",
+          "description": "DFS tree, phân loại cạnh (tree/back/forward/cross), ứng dụng phát hiện chu trình.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 98,
+          "pageTitle": "Cây DFS (Depth-First Search Tree) và ứng dụng"
+        },
+        {
+          "id": "b1306a42-412a-4dc3-a46a-5d5453f79b04",
+          "title": "Khớp và Cầu (Articulation Points & Bridges)",
+          "description": "Tìm điểm khớp và cầu bằng DFS Tree trong O(V+E). Phân tích tính bền vững mạng.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 98,
+          "pageTitle": "Cây DFS (Depth-First Search Tree) và ứng dụng"
+        },
+        {
+          "id": "73f6ca9d-be68-455f-8c61-1d6f46c6e654",
+          "title": "Sắp xếp Tô-pô (Topological Sort)",
+          "description": "Sắp xếp đỉnh DAG theo thứ tự phụ thuộc. DFS hoặc thuật toán Kahn (BFS).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/topological-sort",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 108,
+          "pageTitle": "Sắp xếp Tô-pô (Topological Sort)"
+        },
+        {
+          "id": "d0f4b3ef-056f-4097-bc42-755dc915f581",
+          "title": "Thành phần liên thông mạnh (SCC)",
+          "description": "Thuật toán Tarjan hoặc Kosaraju tìm SCC trong O(V+E). Ứng dụng: 2-SAT, DP trên DAG thu gọn.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/Depth-First-Search-Tree",
+          "externalUrl": "",
+          "sortOrder": 60,
+          "pageId": 98,
+          "pageTitle": "Cây DFS (Depth-First Search Tree) và ứng dụng"
+        },
+        {
+          "id": "acf71efb-f33d-42ae-8f0e-cde7b48300cb",
+          "title": "Euler Tour trên cây",
+          "description": "DFS order (in/out time) để ánh xạ truy vấn cây thành truy vấn mảng.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/euler-tour-on-tree",
+          "externalUrl": "",
+          "sortOrder": 70,
+          "pageId": 102,
+          "pageTitle": "Đường đi Euler trên cây"
+        },
+        {
+          "id": "90e48090-5b47-4037-97a7-c6244fd51555",
+          "title": "Đường đi và Chu trình Euler",
+          "description": "Điều kiện tồn tại đường đi / chu trình Euler. Thuật toán Hierholzer O(E).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/euler-cycle",
+          "externalUrl": "",
+          "sortOrder": 80,
+          "pageId": 101,
+          "pageTitle": "Đường đi - Chu trình Euler"
+        }
+      ]
+    },
+    {
+      "id": "6e1a2ee4-ce6e-4ad4-a579-79da8007b41a",
+      "title": "Đường đi ngắn nhất",
+      "sortOrder": 90,
+      "nodes": [
+        {
+          "id": "a5ba901d-a7be-43ad-9b51-8618f9aed9c8",
+          "title": "Đường đi ngắn nhất trên DAG",
+          "description": "Dùng sắp xếp tô-pô để tính đường đi ngắn nhất/dài nhất trên DAG trong O(V+E).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/graph-theory/shortest-path",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 107,
+          "pageTitle": "Các thuật toán tìm đường đi ngắn nhất - Phần 1"
+        },
+        {
+          "id": "3c154638-3ede-4c6d-a75d-232c2244cb61",
+          "title": "Floyd-Warshall",
+          "description": "Đường đi ngắn nhất mọi cặp đỉnh O(V³). Xử lý được trọng số âm (không có chu trình âm).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/shortest-path",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 107,
+          "pageTitle": "Các thuật toán tìm đường đi ngắn nhất - Phần 1"
+        },
+        {
+          "id": "1cf79942-0d32-43a8-b3e0-53ac35f8c794",
+          "title": "Dijkstra",
+          "description": "Đường đi ngắn nhất nguồn đơn với trọng số không âm, O((V+E) log V) với heap.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/shortest-path",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 107,
+          "pageTitle": "Các thuật toán tìm đường đi ngắn nhất - Phần 1"
+        },
+        {
+          "id": "b9916763-5732-4d9f-8238-1253bb3fcc38",
+          "title": "Bellman-Ford",
+          "description": "Đường đi ngắn nhất với trọng số âm O(VE). Phát hiện chu trình âm.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/shortest-path-2",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 208,
+          "pageTitle": "Các thuật toán tìm đường đi ngắn nhất - Phần 2"
+        },
+        {
+          "id": "857b655c-42a7-472d-aaa2-a7d49c49ba38",
+          "title": "SPFA (Shortest Path Faster Algorithm)",
+          "description": "Biến thể Bellman-Ford với hàng đợi, nhanh hơn trong thực hành.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/spfa",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 185,
+          "pageTitle": "Thuật toán SPFA"
+        }
+      ]
+    },
+    {
+      "id": "5ca9543e-f912-463e-bc76-2cc5831a6534",
+      "title": "Lý thuyết đồ thị trung cấp",
+      "sortOrder": 100,
+      "nodes": [
+        {
+          "id": "a4e2791b-9380-4f9d-8ded-67cacfc3afc6",
+          "title": "Disjoint Set Union (DSU / Union-Find)",
+          "description": "Cấu trúc DSU với union by rank + path compression, gần O(1) mỗi thao tác.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/disjoint-set-union",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 68,
+          "pageTitle": "Disjoint Set Union"
+        },
+        {
+          "id": "c3114d5f-4915-47ed-82d7-28c8020a0ff7",
+          "title": "Cây khung nhỏ nhất (MST — Kruskal, Prim)",
+          "description": "Kruskal với DSU O(E log E); Prim với heap O(E log V). Ứng dụng trong mạng lưới.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/graph-theory/minimum-spanning-tree",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 106,
+          "pageTitle": "Bài toán tìm cây khung nhỏ nhất trong đồ thị"
+        },
+        {
+          "id": "cf34b59f-f1e0-4687-9972-a48e4388d112",
+          "title": "LCA — Binary Lifting",
+          "description": "Tìm LCA trong O(log n) mỗi truy vấn, tiền xử lý O(n log n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/lca-binlift",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 75,
+          "pageTitle": "Lowest Common Ancestor (LCA) - Binary Lifting"
+        },
+        {
+          "id": "5fa4ae42-ac4d-44f5-ac2d-3493ec4f42f0",
+          "title": "LCA — Euler Tour + RMQ",
+          "description": "Chuyển bài toán LCA về RMQ bằng Euler Tour để truy vấn O(1).",
+          "difficulty": 2,
+          "articlePath": "vi/translate/topcoder/Range-Minimum-Query-and-Lowest-Common-Ancestor",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 166,
+          "pageTitle": "Bài toán RMQ và bài toán LCA"
+        },
+        {
+          "id": "99b87ce4-e9a9-4e39-814b-ff097a6a3e53",
+          "title": "DSU trên cây (DSU on Tree / Small to Large)",
+          "description": "Kỹ thuật gộp tập nhỏ vào tập lớn khi DFS, O(n log n) tổng thể.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/disjoint-set-union",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 68,
+          "pageTitle": "Disjoint Set Union"
+        }
+      ]
+    },
+    {
+      "id": "b3274eee-7bf5-452b-9ded-8992754189b0",
+      "title": "Cấu trúc dữ liệu dạng cây (Phần 1)",
+      "sortOrder": 110,
+      "nodes": [
+        {
+          "id": "2d41ec87-729a-4951-a037-cdd83f2d31d7",
+          "title": "Fenwick Tree (BIT — Binary Indexed Tree)",
+          "description": "BIT đơn giản, O(log n) cập nhật và truy vấn tổng tiền tố, bộ nhớ O(n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/fenwick",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 71,
+          "pageTitle": "Cây chỉ số nhị phân (Binary Indexed Tree)"
+        },
+        {
+          "id": "6a8e1ee2-b737-491a-83b5-21a883f36566",
+          "title": "Cây Phân Đoạn (Segment Tree)",
+          "description": "Segment Tree với lazy propagation để xử lý cập nhật đoạn và truy vấn đoạn O(log n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/segment-tree-basic",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 82,
+          "pageTitle": "Cây Phân Đoạn (cơ bản)"
+        },
+        {
+          "id": "e8ae6ae9-a403-464e-b4e3-9fbd4de89b18",
+          "title": "Tìm kiếm trên Segment Tree (Segment Tree Walk)",
+          "description": "Duyệt xuống cây phân đoạn để tìm vị trí thỏa mãn điều kiện trong O(log n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/segment-tree-extend",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 83,
+          "pageTitle": "Tất tần tật về Cây Phân Đoạn (Segment Tree)"
+        }
+      ]
+    },
+    {
+      "id": "ae6c2fbf-74b5-4220-a544-81b9d43eb392",
+      "title": "Xử lý xâu cơ bản",
+      "sortOrder": 120,
+      "nodes": [
+        {
+          "id": "640d97fe-8751-4182-a7dd-6f66391e4b05",
+          "title": "Hash xâu (String Hashing)",
+          "description": "Băm xâu để so sánh xâu con O(1) sau tiền xử lý O(n). Dùng đa hash để tránh collision.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/string/hash",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 118,
+          "pageTitle": "Hash: A String Matching Algorithm"
+        },
+        {
+          "id": "8daeb7fb-f5ae-4556-a91c-e2322eccfd8c",
+          "title": "Thuật toán KMP",
+          "description": "Tìm kiếm xâu con trong O(n+m) bằng failure function.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/string/kmp",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 119,
+          "pageTitle": "Thuật toán KMP"
+        },
+        {
+          "id": "c3d524a4-5036-4e08-89e0-9ffe67ee3c87",
+          "title": "Thuật toán Manacher",
+          "description": "Tìm tất cả xâu con đối xứng (palindrome) trong O(n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/string/manacher",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 120,
+          "pageTitle": "Thuật toán Manacher"
+        },
+        {
+          "id": "33d2caa2-4649-4310-a816-28c57c5bbd68",
+          "title": "Trie (Cây tiền tố)",
+          "description": "Cây Trie để lưu và tìm kiếm tập xâu, tra cứu theo tiền tố O(L).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/string/trie",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 87,
+          "pageTitle": "Trie"
+        },
+        {
+          "id": "b7158dfb-174e-495d-a0f1-77aa7638e7fa",
+          "title": "Z-function",
+          "description": "Mảng Z để tìm kiếm xâu con và nhiều ứng dụng khác.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/string/z-algo",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 121,
+          "pageTitle": "Z-function"
+        }
+      ]
+    },
+    {
+      "id": "91800afd-a450-4672-8a92-83fde905c264",
+      "title": "Hình học tính toán",
+      "sortOrder": 130,
+      "nodes": [
+        {
+          "id": "30a4bedd-47b4-4d89-a95c-1f710a160692",
+          "title": "Hình học cơ bản (Vector, Điểm, Đường thẳng)",
+          "description": "Tích chéo, tích vô hướng, kiểm tra giao nhau, diện tích đa giác (Shoelace).",
+          "difficulty": 1,
+          "articlePath": "vi/algo/geometry/basic-geometry-1",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 96,
+          "pageTitle": "Hình học tính toán phần 1: Những khái niệm cơ bản"
+        },
+        {
+          "id": "642cc0f5-ed32-44e8-b47b-cb09b70cadf6",
+          "title": "Đa giác và Điểm trong đa giác",
+          "description": "Kiểm tra điểm trong đa giác, tính diện tích, đa giác lồi.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/geometry/basic-geometry-3",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 218,
+          "pageTitle": "Hình học tính toán phần 3: Đa giác"
+        },
+        {
+          "id": "5c01a50d-8e61-4bdd-b694-8749c64775d6",
+          "title": "Thuật toán đường quét (Sweep Line)",
+          "description": "Quét từ trái sang phải để giải bài hình học: giao đoạn thẳng, diện tích hợp nhất.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/geometry/Sweep-Line",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 95,
+          "pageTitle": "Thuật toán đường quét"
+        },
+        {
+          "id": "10f3377b-cef5-4d19-a94a-66c88fe43cb2",
+          "title": "Bao lồi (Convex Hull)",
+          "description": "Graham scan / Andrew's monotone chain để tìm bao lồi O(n log n).",
+          "difficulty": 3,
+          "articlePath": "vi/translate/wcipeg/Convex-Hull",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 175,
+          "pageTitle": "Bao lồi (Convex Hull)"
+        }
+      ]
+    },
+    {
+      "id": "7fbc9ce7-8262-4831-b751-4e12dbd1feef",
+      "title": "Quy hoạch động nâng cao",
+      "sortOrder": 140,
+      "nodes": [
+        {
+          "id": "62ad5e06-bb7c-431c-89a6-b8dc4e4de687",
+          "title": "QHĐ Bitmask",
+          "description": "QHĐ trên tập hợp biểu diễn bằng bitmask. Ứng dụng: TSP, phủ tập, gán công việc.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/dp/dp-bitmask",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 192,
+          "pageTitle": "Quy hoạch động bitmask"
+        },
+        {
+          "id": "3686438a-a8c7-4eb3-a1d9-89f16cece42b",
+          "title": "QHĐ Chữ số (Digit DP)",
+          "description": "Đếm số nguyên trong [L, R] thỏa mãn điều kiện về các chữ số.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/dp/digit-dp",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 212,
+          "pageTitle": "Quy hoạch động chữ số"
+        },
+        {
+          "id": "c5a3ee21-e898-4ebe-9085-73aabbce55d9",
+          "title": "QHĐ trên cây",
+          "description": "QHĐ tối ưu hoá trên cây: bộ độc lập, tô màu, hợp nhất tập con (tree knapsack).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/dp/treedp",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 184,
+          "pageTitle": "Quy hoạch động trên cây"
+        },
+        {
+          "id": "4639ba3f-2b0c-47fd-97f8-d05ffbef3b01",
+          "title": "QHĐ Chia để trị (D&C Optimization)",
+          "description": "Tối ưu từ O(n²) xuống O(n log n) khi điểm tối ưu đơn điệu theo i.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/dp/dpdnc",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 186,
+          "pageTitle": "Quy hoạch động chia để trị (Divide and Conquer DP)"
+        },
+        {
+          "id": "d6143b57-becd-439c-9692-73598aafd4f8",
+          "title": "Bao lồi trong QHĐ (Convex Hull Trick)",
+          "description": "CHT giảm QHĐ 1D/1D từ O(n²) xuống O(n log n) hoặc O(n) khi hàm chuyển tiếp là đường thẳng.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/dp/cht",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 209,
+          "pageTitle": "Kĩ thuật Bao lồi (Convex Hull Trick)"
+        },
+        {
+          "id": "493761e2-77a2-4a93-966b-e2f36c17be66",
+          "title": "Tối ưu QHĐ 1D/1D",
+          "description": "Tối ưu bằng monotone queue khi điểm tối ưu đơn điệu, giảm từ O(n²) xuống O(n).",
+          "difficulty": 3,
+          "articlePath": "vi/vnoi-magazine/2023/1d1d-dp-optimization",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 179,
+          "pageTitle": "Tối ưu quy hoạch động 1 chiều"
+        },
+        {
+          "id": "8e84f8e5-dea9-4aff-a368-d0218e0b1630",
+          "title": "Nhân ma trận và QHĐ tuyến tính",
+          "description": "Dùng lũy thừa ma trận O(k³ log n) để tính nhanh công thức truy hồi tuyến tính.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/trick/matrix-multiplication",
+          "externalUrl": "",
+          "sortOrder": 60,
+          "pageId": 126,
+          "pageTitle": "Nhân ma trận (Matrix multiplication)"
+        }
+      ]
+    },
+    {
+      "id": "8bf79029-4e54-4bf4-87e7-b0751a585f56",
+      "title": "Chia căn (Sqrt Decomposition)",
+      "sortOrder": 150,
+      "nodes": [
+        {
+          "id": "9c764850-6612-43e8-b56e-f6a030ff6da8",
+          "title": "Chia căn cơ bản",
+          "description": "Chia mảng thành block kích thước √n, mỗi thao tác O(√n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/sqrt-decomposition-I-new",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 197,
+          "pageTitle": "Chia căn - Mới - Phần I"
+        },
+        {
+          "id": "6aa577e3-bab6-4320-ba5c-4b2a6857dfc2",
+          "title": "Giải thuật Mo (Mo's Algorithm)",
+          "description": "Xử lý offline truy vấn đoạn trong O((n+q)√n) bằng cách sắp xếp truy vấn thông minh.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/data-structures/mo-algorithm",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 77,
+          "pageTitle": "Chia căn (sqrt decomposition) và ứng dụng: Phần 2"
+        },
+        {
+          "id": "13ff2111-05dd-49f8-b1c2-28617206ec9f",
+          "title": "Chia căn nâng cao",
+          "description": "Các kỹ thuật chia căn nâng cao: offline với updates, Mo on trees.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/sqrt-decomposition-II-new",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 198,
+          "pageTitle": "Chia căn - Mới - Phần II"
+        }
+      ]
+    },
+    {
+      "id": "42b2e0b1-0da3-46e3-8198-54a4b460fa9f",
+      "title": "Toán học trung cấp",
+      "sortOrder": 160,
+      "nodes": [
+        {
+          "id": "61fc6392-e4e8-4915-858c-95d9c6262ef3",
+          "title": "Kiểm tra số nguyên tố",
+          "description": "Trial division O(√n), Miller-Rabin probabilistic O(k log² n).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/algebra/primality_check",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 49,
+          "pageTitle": "Kiểm tra số nguyên tố"
+        },
+        {
+          "id": "5c7cfa8b-ee31-4222-8f2a-9ae12a69f887",
+          "title": "Phân tích thừa số nguyên tố",
+          "description": "Phân tích bằng sàng (nhiều số nhỏ) hoặc Pollard's rho (số lớn).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/math/integer-factorization",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 205,
+          "pageTitle": "Phân tích thừa số nguyên tố"
+        },
+        {
+          "id": "0ea47f4f-f019-49ec-800b-4945a097d0ed",
+          "title": "Phi hàm Euler và Định lý Euler",
+          "description": "φ(n), định lý Euler a^φ(n) ≡ 1 (mod n), tính theo sàng.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/algebra/phi-ham-euler",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 221,
+          "pageTitle": "Phi hàm Euler"
+        },
+        {
+          "id": "2074dcd5-f3d8-4aea-86c6-015ad4df6f1d",
+          "title": "Định lý Thặng dư Trung Hoa (CRT)",
+          "description": "Giải hệ phương trình đồng dư với modulo nguyên tố cùng nhau.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/math/crt",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 210,
+          "pageTitle": "Định lý thặng dư Trung Hoa"
+        },
+        {
+          "id": "25f854a4-1d86-4e90-bc19-e2d9f662ef52",
+          "title": "Tổ hợp và Xác suất",
+          "description": "Quy tắc đếm, hoán vị, tổ hợp, kỳ vọng tuyến tính, chuỗi Markov.",
+          "difficulty": 2,
+          "articlePath": "vi/translate/he/Number-Theory-5",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 148,
+          "pageTitle": "Các kiến thức cơ bản về Tổ hợp (Combinatorics)"
+        },
+        {
+          "id": "909f4584-1983-42e5-b671-30df31127bc7",
+          "title": "Bao hàm - Loại trừ (Inclusion-Exclusion)",
+          "description": "Đếm số phần tử thỏa mãn ít nhất một điều kiện bằng nguyên lý bao hàm-loại trừ.",
+          "difficulty": 2,
+          "articlePath": "vi/algo/algebra/pie",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 228,
+          "pageTitle": "Bao hàm loại trừ"
+        }
+      ]
+    },
+    {
+      "id": "acfb4915-6315-46a2-8077-a31c2a02309a",
+      "title": "Kỹ năng thi cử",
+      "sortOrder": 170,
+      "nodes": [
+        {
+          "id": "dde9bb02-8c6e-47e4-b6a4-cb86e84ba8b2",
+          "title": "Kỹ thuật sinh test và stress test",
+          "description": "Sinh test ngẫu nhiên và so sánh kết quả giữa brute force và code chính thức.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/skill/sinh-test-new",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 226,
+          "pageTitle": "Kỹ thuật sinh test, tự kiểm tra code"
+        },
+        {
+          "id": "096f96fe-7038-4f39-96ca-3e15dd4b7dcd",
+          "title": "Viết trình chấm (Checker)",
+          "description": "Tự viết checker để kiểm tra output khi đáp án không duy nhất.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/skill/viet-trinh-cham",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 116,
+          "pageTitle": "Tự code, tự chấm, tự sướng - Bí kíp thi offline"
+        },
+        {
+          "id": "9d61ecb0-39c3-4c63-a57a-2a263b651ba1",
+          "title": "Tổng hợp lời khuyên cho kỳ thi",
+          "description": "Chiến lược đọc đề, phân bổ thời gian, quản lý code trong kỳ thi.",
+          "difficulty": 1,
+          "articlePath": "vi/algo/skill/Ki-nang-thi-cu",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 114,
+          "pageTitle": "Tổng hợp các lời khuyên cho các kỳ thi"
+        }
+      ]
+    },
+    {
+      "id": "66a0c607-d0d8-4741-9aaa-ecd480b20edf",
+      "title": "Lý thuyết trò chơi",
+      "sortOrder": 180,
+      "nodes": [
+        {
+          "id": "948a826b-f28b-41f8-9379-70c8ac26ded1",
+          "title": "Trò chơi Nim và Định lý Sprague-Grundy",
+          "description": "XOR Nim-value, Grundy number. Áp dụng cho mọi trò chơi tổ hợp công bằng.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/math/game-theory",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 110,
+          "pageTitle": "Trò chơi Nim & Định lý Sprague-Grundy"
+        },
+        {
+          "id": "32edba62-df65-45b9-b959-522fcea46ce4",
+          "title": "Cắt tỉa Alpha-Beta",
+          "description": "Minimax + Alpha-Beta pruning để tìm nước đi tốt nhất trong trò chơi đối kháng.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/games/Giai-Thuat-Cat-Tia-Alpha-beta",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 94,
+          "pageTitle": "Giải Thuật Cắt Tỉa Alpha-beta"
+        }
+      ]
+    },
+    {
+      "id": "42184f70-40b0-4574-985e-67f2081fccfb",
+      "title": "Tìm kiếm nâng cao",
+      "sortOrder": 190,
+      "nodes": [
+        {
+          "id": "ac26e3c0-2fd3-49bc-9ac3-643a393e985d",
+          "title": "Chặt nhị phân song song (Parallel Binary Search)",
+          "description": "Xử lý nhiều truy vấn chặt nhị phân cùng lúc, giảm từ O(q log n · f) xuống O((n + q) log q · f).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/search/parallel-binary-search",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 191,
+          "pageTitle": "Chặt nhị phân song song"
+        },
+        {
+          "id": "e7905c27-7be8-4a97-80df-2c8ece4e11f1",
+          "title": "Tìm kiếm tam phân (Ternary Search)",
+          "description": "Tìm cực trị của hàm đơn cực trên đoạn liên tục hoặc rời rạc.",
+          "difficulty": 3,
+          "articlePath": "vi/translate/emaxx/Tim-kiem-tam-phan-Ternary-Search",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 143,
+          "pageTitle": "Tìm kiếm tam phân - Ternary Search"
+        },
+        {
+          "id": "72859954-ea31-4561-94f2-58b7b51bc147",
+          "title": "Local Search",
+          "description": "Tìm kiếm cục bộ (hill climbing, simulated annealing) cho các bài toán tối ưu NP-hard.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/search/Local-Search",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 113,
+          "pageTitle": "Local Search"
+        },
+        {
+          "id": "05a95dce-fb06-4df9-9306-078b37a7f03c",
+          "title": "Chia để trị (Divide & Conquer)",
+          "description": "Kỹ thuật chia để trị tổng quát và các biến thể (Chen Danqi D&C).",
+          "difficulty": 2,
+          "articlePath": "vi/algo/basic/divide-and-conquer",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 190,
+          "pageTitle": "Chia để trị (Divide and Conquer)"
+        }
+      ]
+    },
+    {
+      "id": "34d934af-1018-44a8-b32c-56bee41da496",
+      "title": "Lý thuyết đồ thị nâng cao",
+      "sortOrder": 200,
+      "nodes": [
+        {
+          "id": "e8f8000b-272a-4817-9206-f75f2a1517a7",
+          "title": "Bài toán 2-SAT",
+          "description": "Giải 2-SAT bằng đồ thị hàm ý và SCC. Ứng dụng trong bài toán thỏa mãn ràng buộc.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/2-SAT",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 203,
+          "pageTitle": "2-SAT"
+        },
+        {
+          "id": "16bb914f-26a9-418d-9eb7-bb35f9669f0f",
+          "title": "DSU Rollback (DSU với hoàn tác)",
+          "description": "DSU hỗ trợ undone thao tác, dùng trong MST động offline hoặc bài toán theo thời gian.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/dsu-rollback",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 214,
+          "pageTitle": "Disjoint Set Union Rollback"
+        },
+        {
+          "id": "7567500c-d1a2-421a-9b26-7234b0282f09",
+          "title": "Heavy Light Decomposition (HLD)",
+          "description": "Phân rã nặng nhẹ để truy vấn đường đi trên cây bằng Segment Tree, O(log² n) mỗi truy vấn.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/heavy-light-decomposition",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 73,
+          "pageTitle": "Heavy-Light Decomposition (HLD)"
+        },
+        {
+          "id": "ae64ac50-2f2d-49e3-b309-047e568e0c28",
+          "title": "Phân tách trọng tâm (Centroid Decomposition)",
+          "description": "Phân tách cây theo trọng tâm để giải bài toán đường đi trên cây trong O(n log n).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/centroid-decomposition",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 100,
+          "pageTitle": "Thuật toán phân tách trọng tâm - Centroid decomposition"
+        }
+      ]
+    },
+    {
+      "id": "e603874c-23a5-41f7-9935-09cecd4f3852",
+      "title": "Cấu trúc dữ liệu cây nâng cao",
+      "sortOrder": 210,
+      "nodes": [
+        {
+          "id": "52e9a98b-e1e6-46c6-966d-646b04eaed7d",
+          "title": "Segment Tree viết gọn và hiệu quả",
+          "description": "Các kỹ thuật viết Segment Tree gọn hơn, nhanh hơn trong thực hành thi đấu.",
+          "difficulty": 3,
+          "articlePath": "vi/translate/codeforces/Efficient-and-easy-segment-trees",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 137,
+          "pageTitle": "Cài đặt cây phân đoạn hiệu quả (Efficient and easy segment trees)"
+        },
+        {
+          "id": "a94bd9a6-5e79-4a23-a8ac-df64dcdc61bb",
+          "title": "Fenwick Tree 2D",
+          "description": "BIT 2 chiều để truy vấn tổng hình chữ nhật O(log² n).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/fenwick-2d",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 70,
+          "pageTitle": "Cây chỉ số nhị phân 2 chiều (BIT 2 chiều)"
+        },
+        {
+          "id": "b14617ff-42a1-41cc-8b17-e5493ccb8261",
+          "title": "Persistent Data Structures",
+          "description": "Lưu toàn bộ lịch sử thay đổi. Persistent Segment Tree cho truy vấn trên phiên bản cũ.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/persistent-data-structures-2",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 215,
+          "pageTitle": "Persistent Data Structures"
+        },
+        {
+          "id": "dfc2c9d8-7438-468a-bcd5-46d569dd630f",
+          "title": "Li-chao Tree",
+          "description": "Segment Tree trên tập đường thẳng, dùng trong tối ưu CHT offline/online.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/data-structures/lichao-tree",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 206,
+          "pageTitle": "Li-chao Tree"
+        },
+        {
+          "id": "0bf37755-9e0b-4f94-9c25-2d8afb0fc350",
+          "title": "Static Wavelet Tree",
+          "description": "Trả lời truy vấn thứ tự thống kê trên đoạn: k-th element, count less than k.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/static-wavelet-tree",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 232,
+          "pageTitle": "Static Wavelet Tree"
+        },
+        {
+          "id": "ff755e3b-f163-4257-ada3-0c145e6e280b",
+          "title": "Skip List",
+          "description": "Danh sách nhảy với O(log n) kỳ vọng mỗi thao tác, thay thế cho balanced BST.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/data-structures/Skip-Lists",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 63,
+          "pageTitle": "Skip Lists"
+        },
+        {
+          "id": "ecb94bdf-318d-40f4-94c7-bf8610b63a72",
+          "title": "Nhảy nhị phân bộ nhớ O(n)",
+          "description": "Kỹ thuật nhảy nhị phân tối ưu bộ nhớ từ O(n log n) xuống O(n).",
+          "difficulty": 3,
+          "articlePath": "vi/vnoi-magazine/2023/binary-lifting",
+          "externalUrl": "",
+          "sortOrder": 60,
+          "pageId": 180,
+          "pageTitle": "\"Nhảy nhị phân\" với bộ nhớ O(n)"
+        }
+      ]
+    },
+    {
+      "id": "951f0e4b-ae15-4be8-b117-7e60a819fac5",
+      "title": "Luồng (Flow)",
+      "sortOrder": 220,
+      "nodes": [
+        {
+          "id": "61505b9d-1b65-4f67-aa1a-71469a8291ef",
+          "title": "Luồng cực đại (Max Flow)",
+          "description": "Định lý max-flow min-cut. Thuật toán Ford-Fulkerson, Edmonds-Karp, Dinic.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/flow",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 104,
+          "pageTitle": "Bài toán Luồng cực đại trên mạng"
+        },
+        {
+          "id": "1cbafef5-4cc8-4831-a16d-511484119263",
+          "title": "Luồng với chi phí cực tiểu (MCMF)",
+          "description": "Tìm luồng cực đại với tổng chi phí nhỏ nhất bằng SPFA augmenting path.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/min-cost-flow",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 220,
+          "pageTitle": "Luồng với chi phí cực tiểu"
+        },
+        {
+          "id": "ca605b78-3592-41b1-9ac4-fcefdf82923b",
+          "title": "Cặp ghép cực đại (Bipartite Matching)",
+          "description": "Thuật toán Hungary (Kuhn), định lý König. Ứng dụng rộng rãi trong thi đấu.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/max-matching",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 219,
+          "pageTitle": "Cặp ghép cực đại trên đồ thị hai phía"
+        },
+        {
+          "id": "f98d7a3c-d799-42b6-a814-a3ed8ebc83c9",
+          "title": "Ứng dụng của luồng trên mạng",
+          "description": "Phủ tối thiểu, phân công, HAP graph, các bài toán thực tế dựa trên luồng.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/graph-theory/flow-application",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 231,
+          "pageTitle": "Ứng dụng của luồng trên mạng"
+        }
+      ]
+    },
+    {
+      "id": "4982b0a4-3ebf-445e-81fe-fcb6b7abe8d0",
+      "title": "Toán học nâng cao",
+      "sortOrder": 230,
+      "nodes": [
+        {
+          "id": "7f96ea65-95dc-442e-bedd-b65b62bc187e",
+          "title": "Logarit rời rạc",
+          "description": "Giải a^x ≡ b (mod p) bằng Baby-step Giant-step O(√p log p).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/math/discrete-log",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 196,
+          "pageTitle": "Discrete Logarithm"
+        },
+        {
+          "id": "71bc08b9-8156-43fb-b01c-fc87a89d5daf",
+          "title": "Căn bậc hai modulo",
+          "description": "Tìm x sao cho x² ≡ n (mod p) bằng Tonelli-Shanks O(log² p).",
+          "difficulty": 3,
+          "articlePath": "vi/algo/math/sqrt-mod-p",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 194,
+          "pageTitle": "Căn bậc hai modulo"
+        },
+        {
+          "id": "35fbdfa1-8b66-4d91-8915-116804275361",
+          "title": "Nhân nhanh đa thức (FFT)",
+          "description": "Fast Fourier Transform để nhân hai đa thức trong O(n log n). Ứng dụng tích chập.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/trick/FFT",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 122,
+          "pageTitle": "FFT - Biến đổi Fourier nhanh"
+        },
+        {
+          "id": "e941704a-faad-4cfa-b594-367192505292",
+          "title": "Hàm Mobius và Đảo Mobius",
+          "description": "Hàm Mobius μ(n) và nguyên lý đảo Mobius, dùng trong đếm nâng cao.",
+          "difficulty": 4,
+          "articlePath": "vi/translate/quora/mobius-function",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 156,
+          "pageTitle": "Hàm Mobius"
+        },
+        {
+          "id": "bc2e52ec-d637-49ab-9c12-ae687517a999",
+          "title": "Hàm nhân tính (Multiplicative Function)",
+          "description": "Định nghĩa, tích Dirichlet, tính tổng hàm nhân tính hiệu quả.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/math/multiplicative-function",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 112,
+          "pageTitle": "Hàm nhân tính"
+        },
+        {
+          "id": "03c7edb9-df62-4cfa-8897-f00aface37fb",
+          "title": "Matroid",
+          "description": "Lý thuyết Matroid làm cơ sở toán học cho thuật toán tham lam. Matroid intersection.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/math/matroid",
+          "externalUrl": "",
+          "sortOrder": 50,
+          "pageId": 211,
+          "pageTitle": "Matroid"
+        }
+      ]
+    },
+    {
+      "id": "e45b8142-23da-4224-9634-71c016794019",
+      "title": "Xử lý xâu nâng cao",
+      "sortOrder": 240,
+      "nodes": [
+        {
+          "id": "c6d9a42e-5a6f-42ca-b690-4121c45b0e91",
+          "title": "Aho-Corasick",
+          "description": "Tìm kiếm nhiều xâu mẫu cùng lúc trong O(n + m + k) bằng Trie + failure links.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/string/aho-corasick",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 193,
+          "pageTitle": "Thuật toán Aho Corasick"
+        },
+        {
+          "id": "dec30e9b-7b99-4f21-b420-7bfea0bb1192",
+          "title": "Suffix Array",
+          "description": "Sắp xếp tất cả hậu tố, kết hợp với LCP Array để giải bài toán xâu nâng cao.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/string/suffix-array",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 85,
+          "pageTitle": "Mảng hậu tố (Suffix Array)"
+        },
+        {
+          "id": "e3e4b909-576e-4726-90f7-53fb6d113f1d",
+          "title": "Suffix Automaton (SAM)",
+          "description": "Ô-tô-mat hậu tố nhỏ gọn nhất cho tất cả hậu tố. Giải các bài toán xâu con phức tạp.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/string/suffix-automaton",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 86,
+          "pageTitle": "Suffix Automaton"
+        },
+        {
+          "id": "3012711f-20cb-4554-a5e1-6b36657d91a4",
+          "title": "Palindrome Tree (Eertree)",
+          "description": "Cấu trúc lưu tất cả xâu con đối xứng phân biệt, giải các bài toán palindrome nâng cao.",
+          "difficulty": 4,
+          "articlePath": "vi/translate/codeforces/palindrome-tree",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 139,
+          "pageTitle": "Palindrome tree"
+        }
+      ]
+    },
+    {
+      "id": "e4742811-9454-4576-a1cc-0c1c883ad331",
+      "title": "Kỹ thuật Quy hoạch động nâng cao",
+      "sortOrder": 250,
+      "nodes": [
+        {
+          "id": "53379a40-2a78-4760-b001-f375ad0ddf0e",
+          "title": "QHĐ SOS (Sum over Subsets) — Phần 1",
+          "description": "Tính tổng trên tất cả tập con trong O(n·2^n). Dùng trong đếm bitmask DP.",
+          "difficulty": 3,
+          "articlePath": "vi/algo/dp/dp-sos-1",
+          "externalUrl": "",
+          "sortOrder": 0,
+          "pageId": 213,
+          "pageTitle": "Quy hoạch động SOS - Phần 1"
+        },
+        {
+          "id": "63f0b0dc-632f-486a-ac6a-b7efd0ddb467",
+          "title": "QHĐ SOS — Phần 2",
+          "description": "Mở rộng nâng cao của SOS DP và các ứng dụng phức tạp.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/dp/dp-sos-2",
+          "externalUrl": "",
+          "sortOrder": 10,
+          "pageId": 216,
+          "pageTitle": "Quy hoạch động SOS - Phần 2"
+        },
+        {
+          "id": "ab805c47-44d9-450b-aac5-2547d8aeff87",
+          "title": "Knapsack nâng cao (Phần 2)",
+          "description": "Các biến thể khó của bài toán cái túi: dependent items, multiple constraints.",
+          "difficulty": 4,
+          "articlePath": "vi/algo/dp/dp-knapsack-2",
+          "externalUrl": "",
+          "sortOrder": 20,
+          "pageId": 223,
+          "pageTitle": "Quy hoạch động cái túi, phần 2"
+        },
+        {
+          "id": "d21f50cc-3ce0-44a7-9154-c663cea1b147",
+          "title": "Áp dụng bất ngờ của đạo hàm",
+          "description": "Ứng dụng giải tích (đạo hàm) để tối ưu hoá bài toán QHĐ trên đa giác.",
+          "difficulty": 3,
+          "articlePath": "vi/vnoi-magazine/2023/derivative-application",
+          "externalUrl": "",
+          "sortOrder": 30,
+          "pageId": 181,
+          "pageTitle": "Áp dụng bất ngờ của đạo hàm"
+        },
+        {
+          "id": "21b21393-f71e-48b3-b319-0ee052c70535",
+          "title": "Sum-constrained Convex Optimization",
+          "description": "Tối ưu lồi với ràng buộc tổng (Aliens trick / Lagrangian relaxation / WQS binary search).",
+          "difficulty": 5,
+          "articlePath": "vi/algo/trick/convex_greedy",
+          "externalUrl": "",
+          "sortOrder": 40,
+          "pageId": 124,
+          "pageTitle": "Sum-constrained convex optimization"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-10-06T16:24:06.523Z",
+  "updatedAt": "2026-10-08T16:04:23.174Z"
+}

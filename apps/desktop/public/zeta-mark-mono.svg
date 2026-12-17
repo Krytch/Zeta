@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Zeta logo monochrome">
+  <rect x="6.75" y="6.75" width="50.5" height="50.5" rx="15.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M20 20H44L20 44H44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+  <circle cx="44" cy="20" r="2.8" fill="currentColor"/>
+  <circle cx="20" cy="44" r="2.8" fill="currentColor"/>
+  <circle cx="44" cy="44" r="3.4" fill="currentColor"/>
+  <path d="M44 44L50.5 37.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="51.5" cy="36.5" r="1.7" fill="currentColor"/>
+</svg>

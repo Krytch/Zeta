@@ -1,0 +1,18 @@
+# Self-hosted judge + AI gateway + optional PostgreSQL sync. NOT verified here: Docker is unavailable locally.
+# The compiled program runs as the container user: this is process isolation, not a
+# hardened multi-tenant sandbox. Add seccomp/AppArmor, read-only FS and resource limits
+# before exposing it to untrusted users.
+FROM node:24-bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends g++ \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.json ./
+COPY packages ./packages
+COPY apps ./apps
+RUN npm ci --omit=dev --no-audit --no-fund
+ENV SERVER_PORT=8787 \
+    SERVER_ALLOWED_ORIGINS=* \
+    AI_PROVIDER=
+EXPOSE 8787
+CMD ["node", "--experimental-strip-types", "apps/server/src/index.ts"]

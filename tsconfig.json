@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "useDefineForClassFields": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "vitest/globals"],
+    "baseUrl": ".",
+    "paths": {
+      "@platform/shared-types": ["packages/shared-types/src/index.ts"],
+      "@platform/config": ["packages/config/src/index.ts"],
+      "@platform/core": ["packages/core/src/index.ts"],
+      "@platform/curriculum": ["packages/curriculum/src/index.ts"],
+      "@platform/database": ["packages/database/src/index.ts"],
+      "@platform/sync-engine": ["packages/sync-engine/src/index.ts"],
+      "@platform/learning-engine": ["packages/learning-engine/src/index.ts"],
+      "@platform/assessment": ["packages/assessment/src/index.ts"],
+      "@platform/ai-tutor": ["packages/ai-tutor/src/index.ts"],
+      "@platform/stl-docs": ["packages/stl-docs/src/index.ts"],
+      "@platform/knowledge": ["packages/knowledge/src/index.ts"],
+      "@platform/visualization-engine": ["packages/visualization-engine/src/index.ts"],
+      "@platform/problems": ["packages/problems/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "apps/desktop/vite.config.ts",
+    "eslint.config.js"
+  ],
+  "exclude": ["**/node_modules", "**/dist", "**/target", "apps/desktop/src-tauri"]
+}

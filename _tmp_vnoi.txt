@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html><html lang="vi"><head><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta charset="UTF-8"><meta name="viewport" content="user-scalable=yes, width=device-width, initial-scale=1, maximum-scale=5"><meta name="theme-color" content="#1976d2"><meta name="msapplication-TileColor" content="#0071bc"><meta name="msapplication-TileImage" content="/_assets/favicons/mstile-150x150.png"><title>VNOI Wiki - Lộ trình tổng quát | VNOI Wiki</title><meta name="description" content="Lộ trình học lập trình thi đấu dành cho người học, được sắp xếp theo thứ tự tiến trình từ cơ bản đến nâng cao."><meta property="og:title" content="VNOI Wiki - Lộ trình tổng quát"><meta property="og:type" content="website"><meta property="og:description" content="Lộ trình học lập trình thi đấu dành cho người học, được sắp xếp theo thứ tự tiến trình từ cơ bản đến nâng cao."><meta property="og:image"><meta property="og:url" content="https://wiki.vnoi.info/roadmap/general-roadmap"><meta property="og:site_name" content="VNOI Wiki"><link rel="apple-touch-icon" sizes="180x180" href="/_assets/favicons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="/_assets/favicons/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/_assets/favicons/android-chrome-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/_assets/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/_assets/favicons/favicon-16x16.png"><link rel="mask-icon" href="/_assets/favicons/safari-pinned-tab.svg" color="#0071bc"><link rel="manifest" href="/_assets/manifest.json"><script>var siteConfig = {"title":"VNOI Wiki","theme":"default","darkMode":false,"tocPosition":"right","lang":"vi","rtl":false,"company":"VNOI","contentLicense":"","footerOverride":"","logoUrl":"/uploads/vnoi.svg","progress":{"isEnabled":true,"showLinkMarkers":true,"statuses":[{"id":"none","label":"Chưa đọc","icon":"mdi-circle-outline","color":"grey","isDefault":true,"showMarker":false},{"id":"reading","label":"Đang đọc","icon":"mdi-book-open-blank-variant","color":"orange","isDefault":false,"showMarker":true},{"id":"completed","label":"Hoàn thành","icon":"mdi-check-circle","color":"green","isDefault":false,"showMarker":true},{"id":"skipped","label":"Bỏ qua","icon":"mdi-chevron-double-right","color":"blue","isDefault":false,"showMarker":true}]},"headerLinks":[{"name":"BÀI VIẾT","url":"https://wiki.vnoi.info/vi/articles","order":1},{"name":"ROADMAPS","url":"https://wiki.vnoi.info/roadmaps","order":2},{"name":"TẠP CHÍ","url":"https://oj.vnoi.info/blogs/","order":3},{"name":"ABOUT US","url":"https://wiki.vnoi.info/about","order":4},{"name":"VNOJ","url":"https://oj.vnoi.info/","order":5}]}
+var siteLangs = []
+</script><script>(function () {
+  var dark = siteConfig.darkMode || (!!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  try {
+    var t = window.localStorage.getItem('theme') || window.localStorage.getItem('themeAccount')
+    if (t) { dark = (t === 'dark') }
+  } catch (err) {}
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+})()
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"><link type="text/css" rel="stylesheet" href="/_assets/css/app.099d7c6d53172b43edde.css"><script type="text/javascript" src="/_assets/js/runtime.js?1796123999"></script><script type="text/javascript" src="/_assets/js/app.js?1796123999"></script><!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-49HNXZF980"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-49HNXZF980');
+</script>
+</he

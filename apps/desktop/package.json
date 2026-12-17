@@ -1,0 +1,37 @@
+{
+  "name": "@platform/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite",
+    "build": "vite build",
+    "build:frontend": "vite build",
+    "build:desktop": "tauri build",
+    "build:windows": "tauri build --bundles nsis,msi",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.2",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@platform/config": "0.1.0",
+    "@platform/core": "0.1.0",
+    "@platform/curriculum": "0.1.0",
+    "@platform/knowledge": "0.1.0",
+    "@platform/problems": "0.1.0",
+    "@platform/shared-types": "0.1.0",
+    "@platform/stl-docs": "0.1.0",
+    "@platform/sync-engine": "0.1.0",
+    "@platform/visualization-engine": "0.1.0",
+    "@tauri-apps/api": "^2.8.0",
+    "lucide-react": "^1.90.0",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

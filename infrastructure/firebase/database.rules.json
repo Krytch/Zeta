@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "wikiArticles": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-label="Zeta - CP Learning Studio">
+  <defs>
+    <linearGradient id="zetaGradPrimary" x1="8" y1="8" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="52" height="52" rx="16" fill="#0F172A"/>
+  <rect x="4.75" y="10.75" width="50.5" height="50.5" rx="15.25" fill="none" stroke="url(#zetaGradPrimary)" stroke-width="1.5"/>
+  <path d="M18 24H42L18 48H42" fill="none" stroke="url(#zetaGradPrimary)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="24" r="2.8" fill="#38BDF8"/>
+  <circle cx="42" cy="24" r="2.8" fill="#818CF8"/>
+  <circle cx="18" cy="48" r="2.8" fill="#818CF8"/>
+  <circle cx="42" cy="48" r="3.4" fill="#22D3EE"/>
+  <text x="72" y="40" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#E6EDF8">Zeta</text>
+  <text x="73" y="58" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#93A4C4" letter-spacing="1.4">CP LEARNING STUDIO</text>
+</svg>

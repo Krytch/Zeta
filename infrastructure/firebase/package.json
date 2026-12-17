@@ -1,0 +1,14 @@
+{
+  "name": "cp-learning-firebase-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only database,firestore --project demo-cp-learning --config firebase.json \"node test-rules.mjs\"",
+    "test:functions": "firebase emulators:exec --only firestore,auth,functions --project demo-cp-learning --config firebase.json \"node test-functions.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase-tools": "^15.37.0"
+  }
+}

@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Typecheck, tests, frontend, Rust
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Install npm dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm approve-scripts esbuild --allow-scripts-pin
+      - name: Typecheck
+        run: npm run typecheck
+      - name: TypeScript tests
+        run: npm run test:ts
+      - name: Lint and format
+        run: |
+          npm run lint
+          npm run format:check
+      - name: Firebase Cloud Function build
+        run: |
+          npm ci --prefix infrastructure/firebase/functions --no-audit --no-fund
+          npm run build --prefix infrastructure/firebase/functions
+      - name: Rust tests (real g++ integration)
+        run: cargo test -p native-core
+      - name: Tauri Rust check
+        run: cargo check -p cp-learning-studio
+      - name: Offline frontend build
+        run: npm run build:web
+      - name: Upload frontend bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: apps/desktop/dist
+
+  firebase-emulators:
+    name: Firebase rules + syncOutbox emulators
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix infrastructure/firebase --no-audit --no-fund
+          npm ci --prefix infrastructure/firebase/functions --no-audit --no-fund
+      - name: Firestore rules + Cloud Function tests
+        run: npm run test:emulators
+
+  package-windows:
+    name: Windows installers + portable
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - name: WiX Toolset v3
+        run: choco install wixtoolset --no-progress -y
+        continue-on-error: true
+      - name: Install npm dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm approve-scripts esbuild --allow-scripts-pin
+      - name: Build NSIS + MSI + portable
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File infrastructure/scripts/build-windows.ps1 -Portable
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-artifacts
+          path: |
+            target/release/bundle/nsis/*
+            target/release/bundle/msi/*
+            artifacts/cp-learning-studio-portable.zip
+          if-no-files-found: warn

@@ -1,0 +1,22 @@
+{
+  "name": "@platform/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local/self-hosted API for remote judge, AI tutor gateway and Firebase token verification.",
+  "scripts": {
+    "dev": "node --experimental-transform-types src/index.ts",
+    "start": "node --experimental-transform-types src/index.ts",
+    "db:migrate": "node --experimental-strip-types ../../packages/postgres-sync/src/migrate.ts",
+    "typecheck": "tsc -p ../../tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@platform/config": "0.1.0",
+    "@platform/core": "0.1.0",
+    "@platform/curriculum": "0.1.0",
+    "@platform/postgres-sync": "0.1.0",
+    "@platform/shared-types": "0.1.0",
+    "@platform/sync-engine": "0.1.0",
+    "pg": "^8.16.3"
+  }
+}

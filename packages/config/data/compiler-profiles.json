@@ -1,0 +1,60 @@
+[
+  {
+    "id": "learning",
+    "label": "Learning",
+    "labelVi": "Học tập",
+    "descriptionVi": "C++17, có debug symbols, cảnh báo dễ hiểu, tối ưu thấp để trace dễ dàng.",
+    "standard": "c++17",
+    "args": ["-std=c++17", "-g", "-O0", "-Wall", "-Wextra", "-fdiagnostics-color=never"]
+  },
+  {
+    "id": "competitive",
+    "label": "Competitive Programming",
+    "labelVi": "Thi đấu",
+    "descriptionVi": "C++17, tối ưu tốc độ, ít cảnh báo để giảm nhiễu khi nộp bài.",
+    "standard": "c++17",
+    "args": ["-std=c++17", "-O2", "-pipe", "-fdiagnostics-color=never"]
+  },
+  {
+    "id": "strict",
+    "label": "Strict",
+    "labelVi": "Nghiêm ngặt",
+    "descriptionVi": "C++17, pedantic và nhiều cảnh báo để phát hiện lỗi tiềm ẩn.",
+    "standard": "c++17",
+    "args": [
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-fdiagnostics-color=never"
+    ]
+  },
+  {
+    "id": "sanitizer",
+    "label": "Sanitizer",
+    "labelVi": "Kiểm tra bộ nhớ",
+    "descriptionVi": "AddressSanitizer và UndefinedBehaviorSanitizer (tùy thuộc toolchain hỗ trợ).",
+    "standard": "c++17",
+    "args": [
+      "-std=c++17",
+      "-g",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fdiagnostics-color=never"
+    ],
+    "noteVi": "MinGW-w64 8.1 thường không hỗ trợ đầy đủ ASan; dùng MSYS2 UCRT64 hoặc Clang khi có thể."
+  },
+  {
+    "id": "custom",
+    "label": "Custom",
+    "labelVi": "Tùy chỉnh",
+    "descriptionVi": "Người dùng tự nhập toàn bộ compiler arguments.",
+    "standard": "c++17",
+    "args": [],
+    "noteVi": "Tham số do người dùng nhập được đặt sau standard mặc định."
+  }
+]

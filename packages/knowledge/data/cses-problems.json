@@ -1,0 +1,3206 @@
+{
+  "sourceUrl": "https://cses.fi/problemset/",
+  "fetchedAt": "2026-12-04T07:29:23.941Z",
+  "items": [
+    {
+      "externalId": "1068",
+      "title": "Weird Algorithm",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1068",
+      "solvedCount": 185577,
+      "solvedRate": 95.8
+    },
+    {
+      "externalId": "1083",
+      "title": "Missing Number",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1083",
+      "solvedCount": 160072,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "1069",
+      "title": "Repetitions",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1069",
+      "solvedCount": 138973,
+      "solvedRate": 96.4
+    },
+    {
+      "externalId": "1094",
+      "title": "Increasing Array",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1094",
+      "solvedCount": 131105,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "1070",
+      "title": "Permutations",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1070",
+      "solvedCount": 114454,
+      "solvedRate": 97.2
+    },
+    {
+      "externalId": "1071",
+      "title": "Number Spiral",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1071",
+      "solvedCount": 81506,
+      "solvedRate": 92.4
+    },
+    {
+      "externalId": "1072",
+      "title": "Two Knights",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1072",
+      "solvedCount": 62911,
+      "solvedRate": 97.2
+    },
+    {
+      "externalId": "1092",
+      "title": "Two Sets",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1092",
+      "solvedCount": 68363,
+      "solvedRate": 93.6
+    },
+    {
+      "externalId": "1617",
+      "title": "Bit Strings",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1617",
+      "solvedCount": 77597,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "1618",
+      "title": "Trailing Zeros",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1618",
+      "solvedCount": 71787,
+      "solvedRate": 94.3
+    },
+    {
+      "externalId": "1754",
+      "title": "Coin Piles",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1754",
+      "solvedCount": 64002,
+      "solvedRate": 92
+    },
+    {
+      "externalId": "1755",
+      "title": "Palindrome Reorder",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1755",
+      "solvedCount": 59577,
+      "solvedRate": 95.2
+    },
+    {
+      "externalId": "2205",
+      "title": "Gray Code",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/2205",
+      "solvedCount": 40878,
+      "solvedRate": 89.9
+    },
+    {
+      "externalId": "2165",
+      "title": "Tower of Hanoi",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/2165",
+      "solvedCount": 38187,
+      "solvedRate": 96.4
+    },
+    {
+      "externalId": "1622",
+      "title": "Creating Strings",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1622",
+      "solvedCount": 50258,
+      "solvedRate": 97.7
+    },
+    {
+      "externalId": "1623",
+      "title": "Apple Division",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1623",
+      "solvedCount": 51223,
+      "solvedRate": 89.5
+    },
+    {
+      "externalId": "1624",
+      "title": "Chessboard and Queens",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1624",
+      "solvedCount": 31168,
+      "solvedRate": 98.4
+    },
+    {
+      "externalId": "3399",
+      "title": "Raab Game I",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/3399",
+      "solvedCount": 8828,
+      "solvedRate": 90
+    },
+    {
+      "externalId": "3419",
+      "title": "Mex Grid Construction",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/3419",
+      "solvedCount": 8508,
+      "solvedRate": 95.5
+    },
+    {
+      "externalId": "3217",
+      "title": "Knight Moves Grid",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/3217",
+      "solvedCount": 8593,
+      "solvedRate": 97.8
+    },
+    {
+      "externalId": "3311",
+      "title": "Grid Coloring I",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/3311",
+      "solvedCount": 7248,
+      "solvedRate": 96.7
+    },
+    {
+      "externalId": "2431",
+      "title": "Digit Queries",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/2431",
+      "solvedCount": 21788,
+      "solvedRate": 87.7
+    },
+    {
+      "externalId": "1743",
+      "title": "String Reorder",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1743",
+      "solvedCount": 6400,
+      "solvedRate": 87.8
+    },
+    {
+      "externalId": "1625",
+      "title": "Grid Path Description",
+      "category": "Introductory Problems",
+      "url": "https://cses.fi/problemset/task/1625",
+      "solvedCount": 12253,
+      "solvedRate": 78.6
+    },
+    {
+      "externalId": "1621",
+      "title": "Distinct Numbers",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1621",
+      "solvedCount": 92406,
+      "solvedRate": 93
+    },
+    {
+      "externalId": "1084",
+      "title": "Apartments",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1084",
+      "solvedCount": 69308,
+      "solvedRate": 91.1
+    },
+    {
+      "externalId": "1090",
+      "title": "Ferris Wheel",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1090",
+      "solvedCount": 67058,
+      "solvedRate": 93.5
+    },
+    {
+      "externalId": "1091",
+      "title": "Concert Tickets",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1091",
+      "solvedCount": 53682,
+      "solvedRate": 87
+    },
+    {
+      "externalId": "1619",
+      "title": "Restaurant Customers",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1619",
+      "solvedCount": 54538,
+      "solvedRate": 93.3
+    },
+    {
+      "externalId": "1629",
+      "title": "Movie Festival",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1629",
+      "solvedCount": 53128,
+      "solvedRate": 95
+    },
+    {
+      "externalId": "1640",
+      "title": "Sum of Two Values",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1640",
+      "solvedCount": 61609,
+      "solvedRate": 90.2
+    },
+    {
+      "externalId": "1643",
+      "title": "Maximum Subarray Sum",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1643",
+      "solvedCount": 58319,
+      "solvedRate": 96.1
+    },
+    {
+      "externalId": "1074",
+      "title": "Stick Lengths",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1074",
+      "solvedCount": 52250,
+      "solvedRate": 96
+    },
+    {
+      "externalId": "2183",
+      "title": "Missing Coin Sum",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2183",
+      "solvedCount": 40035,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "2216",
+      "title": "Collecting Numbers",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2216",
+      "solvedCount": 40928,
+      "solvedRate": 94
+    },
+    {
+      "externalId": "2217",
+      "title": "Collecting Numbers II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2217",
+      "solvedCount": 18200,
+      "solvedRate": 80.9
+    },
+    {
+      "externalId": "1141",
+      "title": "Playlist",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1141",
+      "solvedCount": 41054,
+      "solvedRate": 88.6
+    },
+    {
+      "externalId": "1073",
+      "title": "Towers",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1073",
+      "solvedCount": 40830,
+      "solvedRate": 93.8
+    },
+    {
+      "externalId": "1163",
+      "title": "Traffic Lights",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1163",
+      "solvedCount": 31786,
+      "solvedRate": 90.2
+    },
+    {
+      "externalId": "3420",
+      "title": "Distinct Values Subarrays",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/3420",
+      "solvedCount": 11834,
+      "solvedRate": 90.1
+    },
+    {
+      "externalId": "3421",
+      "title": "Distinct Values Subsequences",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/3421",
+      "solvedCount": 9116,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "2162",
+      "title": "Josephus Problem I",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2162",
+      "solvedCount": 24924,
+      "solvedRate": 91.8
+    },
+    {
+      "externalId": "2163",
+      "title": "Josephus Problem II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2163",
+      "solvedCount": 13517,
+      "solvedRate": 73
+    },
+    {
+      "externalId": "2168",
+      "title": "Nested Ranges Check",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2168",
+      "solvedCount": 14890,
+      "solvedRate": 88.9
+    },
+    {
+      "externalId": "2169",
+      "title": "Nested Ranges Count",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2169",
+      "solvedCount": 9994,
+      "solvedRate": 86
+    },
+    {
+      "externalId": "1164",
+      "title": "Room Allocation",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1164",
+      "solvedCount": 24256,
+      "solvedRate": 88.2
+    },
+    {
+      "externalId": "1620",
+      "title": "Factory Machines",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1620",
+      "solvedCount": 35562,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "1630",
+      "title": "Tasks and Deadlines",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1630",
+      "solvedCount": 28063,
+      "solvedRate": 98.2
+    },
+    {
+      "externalId": "1631",
+      "title": "Reading Books",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1631",
+      "solvedCount": 22785,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "1641",
+      "title": "Sum of Three Values",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1641",
+      "solvedCount": 32811,
+      "solvedRate": 91.2
+    },
+    {
+      "externalId": "1642",
+      "title": "Sum of Four Values",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1642",
+      "solvedCount": 20341,
+      "solvedRate": 90.9
+    },
+    {
+      "externalId": "1645",
+      "title": "Nearest Smaller Values",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1645",
+      "solvedCount": 27529,
+      "solvedRate": 97
+    },
+    {
+      "externalId": "1660",
+      "title": "Subarray Sums I",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1660",
+      "solvedCount": 36525,
+      "solvedRate": 94.5
+    },
+    {
+      "externalId": "1661",
+      "title": "Subarray Sums II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1661",
+      "solvedCount": 33386,
+      "solvedRate": 85.7
+    },
+    {
+      "externalId": "1662",
+      "title": "Subarray Divisibility",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1662",
+      "solvedCount": 30116,
+      "solvedRate": 92.6
+    },
+    {
+      "externalId": "2428",
+      "title": "Distinct Values Subarrays II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/2428",
+      "solvedCount": 18352,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "1085",
+      "title": "Array Division",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1085",
+      "solvedCount": 28527,
+      "solvedRate": 95.5
+    },
+    {
+      "externalId": "1632",
+      "title": "Movie Festival II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1632",
+      "solvedCount": 15529,
+      "solvedRate": 84.3
+    },
+    {
+      "externalId": "1644",
+      "title": "Maximum Subarray Sum II",
+      "category": "Sorting and Searching",
+      "url": "https://cses.fi/problemset/task/1644",
+      "solvedCount": 14524,
+      "solvedRate": 85.2
+    },
+    {
+      "externalId": "1633",
+      "title": "Dice Combinations",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1633",
+      "solvedCount": 96940,
+      "solvedRate": 94.8
+    },
+    {
+      "externalId": "1634",
+      "title": "Minimizing Coins",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1634",
+      "solvedCount": 83700,
+      "solvedRate": 93.5
+    },
+    {
+      "externalId": "1635",
+      "title": "Coin Combinations I",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1635",
+      "solvedCount": 76408,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "1636",
+      "title": "Coin Combinations II",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1636",
+      "solvedCount": 64822,
+      "solvedRate": 89.2
+    },
+    {
+      "externalId": "1637",
+      "title": "Removing Digits",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1637",
+      "solvedCount": 72084,
+      "solvedRate": 98.1
+    },
+    {
+      "externalId": "1638",
+      "title": "Grid Paths I",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1638",
+      "solvedCount": 67627,
+      "solvedRate": 97.4
+    },
+    {
+      "externalId": "1158",
+      "title": "Book Shop",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1158",
+      "solvedCount": 61127,
+      "solvedRate": 91.6
+    },
+    {
+      "externalId": "1746",
+      "title": "Array Description",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1746",
+      "solvedCount": 45256,
+      "solvedRate": 90.9
+    },
+    {
+      "externalId": "2413",
+      "title": "Counting Towers",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/2413",
+      "solvedCount": 28376,
+      "solvedRate": 94.9
+    },
+    {
+      "externalId": "1639",
+      "title": "Edit Distance",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1639",
+      "solvedCount": 44894,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "3403",
+      "title": "Longest Common Subsequence",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/3403",
+      "solvedCount": 16896,
+      "solvedRate": 96.9
+    },
+    {
+      "externalId": "1744",
+      "title": "Rectangle Cutting",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1744",
+      "solvedCount": 36986,
+      "solvedRate": 92.1
+    },
+    {
+      "externalId": "3359",
+      "title": "Minimal Grid Path",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/3359",
+      "solvedCount": 8049,
+      "solvedRate": 62.1
+    },
+    {
+      "externalId": "1745",
+      "title": "Money Sums",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1745",
+      "solvedCount": 43753,
+      "solvedRate": 96.6
+    },
+    {
+      "externalId": "1097",
+      "title": "Removal Game",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1097",
+      "solvedCount": 27388,
+      "solvedRate": 78.3
+    },
+    {
+      "externalId": "1093",
+      "title": "Two Sets II",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1093",
+      "solvedCount": 34536,
+      "solvedRate": 93.7
+    },
+    {
+      "externalId": "3314",
+      "title": "Mountain Range",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/3314",
+      "solvedCount": 5591,
+      "solvedRate": 60.3
+    },
+    {
+      "externalId": "1145",
+      "title": "Increasing Subsequence",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1145",
+      "solvedCount": 35106,
+      "solvedRate": 89.4
+    },
+    {
+      "externalId": "1140",
+      "title": "Projects",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1140",
+      "solvedCount": 24831,
+      "solvedRate": 90.3
+    },
+    {
+      "externalId": "1653",
+      "title": "Elevator Rides",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1653",
+      "solvedCount": 16491,
+      "solvedRate": 81.4
+    },
+    {
+      "externalId": "2181",
+      "title": "Counting Tilings",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/2181",
+      "solvedCount": 9658,
+      "solvedRate": 92.7
+    },
+    {
+      "externalId": "2220",
+      "title": "Counting Numbers",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/2220",
+      "solvedCount": 14464,
+      "solvedRate": 90.8
+    },
+    {
+      "externalId": "1748",
+      "title": "Increasing Subsequence II",
+      "category": "Dynamic Programming",
+      "url": "https://cses.fi/problemset/task/1748",
+      "solvedCount": 6778,
+      "solvedRate": 85.7
+    },
+    {
+      "externalId": "1192",
+      "title": "Counting Rooms",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1192",
+      "solvedCount": 67470,
+      "solvedRate": 95.6
+    },
+    {
+      "externalId": "1193",
+      "title": "Labyrinth",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1193",
+      "solvedCount": 48107,
+      "solvedRate": 85.6
+    },
+    {
+      "externalId": "1666",
+      "title": "Building Roads",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1666",
+      "solvedCount": 59060,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "1667",
+      "title": "Message Route",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1667",
+      "solvedCount": 51346,
+      "solvedRate": 96.6
+    },
+    {
+      "externalId": "1668",
+      "title": "Building Teams",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1668",
+      "solvedCount": 48367,
+      "solvedRate": 95.5
+    },
+    {
+      "externalId": "1669",
+      "title": "Round Trip",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1669",
+      "solvedCount": 38346,
+      "solvedRate": 92.7
+    },
+    {
+      "externalId": "1194",
+      "title": "Monsters",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1194",
+      "solvedCount": 27480,
+      "solvedRate": 87.1
+    },
+    {
+      "externalId": "1671",
+      "title": "Shortest Routes I",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1671",
+      "solvedCount": 42518,
+      "solvedRate": 91.9
+    },
+    {
+      "externalId": "1672",
+      "title": "Shortest Routes II",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1672",
+      "solvedCount": 34178,
+      "solvedRate": 90.3
+    },
+    {
+      "externalId": "1673",
+      "title": "High Score",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1673",
+      "solvedCount": 22174,
+      "solvedRate": 75
+    },
+    {
+      "externalId": "1195",
+      "title": "Flight Discount",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1195",
+      "solvedCount": 28311,
+      "solvedRate": 87.4
+    },
+    {
+      "externalId": "1197",
+      "title": "Cycle Finding",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1197",
+      "solvedCount": 20009,
+      "solvedRate": 84.2
+    },
+    {
+      "externalId": "1196",
+      "title": "Flight Routes",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1196",
+      "solvedCount": 19451,
+      "solvedRate": 90.9
+    },
+    {
+      "externalId": "1678",
+      "title": "Round Trip II",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1678",
+      "solvedCount": 21580,
+      "solvedRate": 90.3
+    },
+    {
+      "externalId": "1679",
+      "title": "Course Schedule",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1679",
+      "solvedCount": 28613,
+      "solvedRate": 95.4
+    },
+    {
+      "externalId": "1680",
+      "title": "Longest Flight Route",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1680",
+      "solvedCount": 20998,
+      "solvedRate": 83.8
+    },
+    {
+      "externalId": "1681",
+      "title": "Game Routes",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1681",
+      "solvedCount": 22782,
+      "solvedRate": 94.5
+    },
+    {
+      "externalId": "1202",
+      "title": "Investigation",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1202",
+      "solvedCount": 17413,
+      "solvedRate": 94
+    },
+    {
+      "externalId": "1750",
+      "title": "Planets Queries I",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1750",
+      "solvedCount": 15109,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "1160",
+      "title": "Planets Queries II",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1160",
+      "solvedCount": 5532,
+      "solvedRate": 81
+    },
+    {
+      "externalId": "1751",
+      "title": "Planets Cycles",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1751",
+      "solvedCount": 9135,
+      "solvedRate": 90.9
+    },
+    {
+      "externalId": "1675",
+      "title": "Road Reparation",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1675",
+      "solvedCount": 22418,
+      "solvedRate": 96.4
+    },
+    {
+      "externalId": "1676",
+      "title": "Road Construction",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1676",
+      "solvedCount": 24349,
+      "solvedRate": 97.2
+    },
+    {
+      "externalId": "1682",
+      "title": "Flight Routes Check",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1682",
+      "solvedCount": 19285,
+      "solvedRate": 93.2
+    },
+    {
+      "externalId": "1683",
+      "title": "Planets and Kingdoms",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1683",
+      "solvedCount": 15861,
+      "solvedRate": 96.2
+    },
+    {
+      "externalId": "1684",
+      "title": "Giant Pizza",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1684",
+      "solvedCount": 6692,
+      "solvedRate": 91.8
+    },
+    {
+      "externalId": "1686",
+      "title": "Coin Collector",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1686",
+      "solvedCount": 10578,
+      "solvedRate": 91.7
+    },
+    {
+      "externalId": "1691",
+      "title": "Mail Delivery",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1691",
+      "solvedCount": 8335,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "1692",
+      "title": "De Bruijn Sequence",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1692",
+      "solvedCount": 4394,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "1693",
+      "title": "Teleporters Path",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1693",
+      "solvedCount": 6445,
+      "solvedRate": 89.4
+    },
+    {
+      "externalId": "1690",
+      "title": "Hamiltonian Flights",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1690",
+      "solvedCount": 9962,
+      "solvedRate": 88.8
+    },
+    {
+      "externalId": "1689",
+      "title": "Knight's Tour",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1689",
+      "solvedCount": 3695,
+      "solvedRate": 84.1
+    },
+    {
+      "externalId": "1694",
+      "title": "Download Speed",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1694",
+      "solvedCount": 6459,
+      "solvedRate": 77.7
+    },
+    {
+      "externalId": "1695",
+      "title": "Police Chase",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1695",
+      "solvedCount": 5137,
+      "solvedRate": 90.5
+    },
+    {
+      "externalId": "1696",
+      "title": "School Dance",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1696",
+      "solvedCount": 5693,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "1711",
+      "title": "Distinct Routes",
+      "category": "Graph Algorithms",
+      "url": "https://cses.fi/problemset/task/1711",
+      "solvedCount": 3991,
+      "solvedRate": 78.8
+    },
+    {
+      "externalId": "1646",
+      "title": "Static Range Sum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1646",
+      "solvedCount": 47499,
+      "solvedRate": 95.9
+    },
+    {
+      "externalId": "1647",
+      "title": "Static Range Minimum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1647",
+      "solvedCount": 32504,
+      "solvedRate": 93.5
+    },
+    {
+      "externalId": "1648",
+      "title": "Dynamic Range Sum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1648",
+      "solvedCount": 33944,
+      "solvedRate": 96
+    },
+    {
+      "externalId": "1649",
+      "title": "Dynamic Range Minimum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1649",
+      "solvedCount": 30570,
+      "solvedRate": 97.8
+    },
+    {
+      "externalId": "1650",
+      "title": "Range Xor Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1650",
+      "solvedCount": 31121,
+      "solvedRate": 98.7
+    },
+    {
+      "externalId": "1651",
+      "title": "Range Update Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1651",
+      "solvedCount": 25333,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "1652",
+      "title": "Forest Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1652",
+      "solvedCount": 26024,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "1143",
+      "title": "Hotel Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1143",
+      "solvedCount": 18488,
+      "solvedRate": 95
+    },
+    {
+      "externalId": "1749",
+      "title": "List Removals",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1749",
+      "solvedCount": 15400,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "1144",
+      "title": "Salary Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1144",
+      "solvedCount": 12017,
+      "solvedRate": 81.6
+    },
+    {
+      "externalId": "2166",
+      "title": "Prefix Sum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/2166",
+      "solvedCount": 10018,
+      "solvedRate": 93.4
+    },
+    {
+      "externalId": "2206",
+      "title": "Pizzeria Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/2206",
+      "solvedCount": 8027,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "3304",
+      "title": "Visible Buildings Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/3304",
+      "solvedCount": 2635,
+      "solvedRate": 92.6
+    },
+    {
+      "externalId": "3163",
+      "title": "Range Interval Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/3163",
+      "solvedCount": 2007,
+      "solvedRate": 76.1
+    },
+    {
+      "externalId": "1190",
+      "title": "Subarray Sum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1190",
+      "solvedCount": 9202,
+      "solvedRate": 93
+    },
+    {
+      "externalId": "3226",
+      "title": "Subarray Sum Queries II",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/3226",
+      "solvedCount": 3052,
+      "solvedRate": 97.3
+    },
+    {
+      "externalId": "1734",
+      "title": "Distinct Values Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1734",
+      "solvedCount": 8720,
+      "solvedRate": 83.1
+    },
+    {
+      "externalId": "3356",
+      "title": "Distinct Values Queries II",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/3356",
+      "solvedCount": 1656,
+      "solvedRate": 88.6
+    },
+    {
+      "externalId": "2416",
+      "title": "Increasing Array Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/2416",
+      "solvedCount": 3329,
+      "solvedRate": 88.4
+    },
+    {
+      "externalId": "1664",
+      "title": "Movie Festival Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1664",
+      "solvedCount": 1929,
+      "solvedRate": 91.4
+    },
+    {
+      "externalId": "1739",
+      "title": "Forest Queries II",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1739",
+      "solvedCount": 5352,
+      "solvedRate": 93.6
+    },
+    {
+      "externalId": "1735",
+      "title": "Range Updates and Sums",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1735",
+      "solvedCount": 7678,
+      "solvedRate": 86
+    },
+    {
+      "externalId": "1736",
+      "title": "Polynomial Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1736",
+      "solvedCount": 5599,
+      "solvedRate": 86.4
+    },
+    {
+      "externalId": "1737",
+      "title": "Range Queries and Copies",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/1737",
+      "solvedCount": 3987,
+      "solvedRate": 94.2
+    },
+    {
+      "externalId": "2184",
+      "title": "Missing Coin Sum Queries",
+      "category": "Range Queries",
+      "url": "https://cses.fi/problemset/task/2184",
+      "solvedCount": 1004,
+      "solvedRate": 74.6
+    },
+    {
+      "externalId": "1674",
+      "title": "Subordinates",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1674",
+      "solvedCount": 38780,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "1130",
+      "title": "Tree Matching",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1130",
+      "solvedCount": 22623,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "1131",
+      "title": "Tree Diameter",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1131",
+      "solvedCount": 31821,
+      "solvedRate": 94.9
+    },
+    {
+      "externalId": "1132",
+      "title": "Tree Distances I",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1132",
+      "solvedCount": 24823,
+      "solvedRate": 93.8
+    },
+    {
+      "externalId": "1133",
+      "title": "Tree Distances II",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1133",
+      "solvedCount": 20243,
+      "solvedRate": 95.9
+    },
+    {
+      "externalId": "1687",
+      "title": "Company Queries I",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1687",
+      "solvedCount": 22777,
+      "solvedRate": 95.5
+    },
+    {
+      "externalId": "1688",
+      "title": "Company Queries II",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1688",
+      "solvedCount": 21295,
+      "solvedRate": 95.4
+    },
+    {
+      "externalId": "1135",
+      "title": "Distance Queries",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1135",
+      "solvedCount": 19158,
+      "solvedRate": 93.8
+    },
+    {
+      "externalId": "1136",
+      "title": "Counting Paths",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1136",
+      "solvedCount": 12197,
+      "solvedRate": 95
+    },
+    {
+      "externalId": "1137",
+      "title": "Subtree Queries",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1137",
+      "solvedCount": 14286,
+      "solvedRate": 94.3
+    },
+    {
+      "externalId": "1138",
+      "title": "Path Queries",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1138",
+      "solvedCount": 11560,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "2134",
+      "title": "Path Queries II",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/2134",
+      "solvedCount": 4902,
+      "solvedRate": 69.3
+    },
+    {
+      "externalId": "1139",
+      "title": "Distinct Colors",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/1139",
+      "solvedCount": 11043,
+      "solvedRate": 91.7
+    },
+    {
+      "externalId": "2079",
+      "title": "Finding a Centroid",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/2079",
+      "solvedCount": 8977,
+      "solvedRate": 96.3
+    },
+    {
+      "externalId": "2080",
+      "title": "Fixed-Length Paths I",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/2080",
+      "solvedCount": 4589,
+      "solvedRate": 80.6
+    },
+    {
+      "externalId": "2081",
+      "title": "Fixed-Length Paths II",
+      "category": "Tree Algorithms",
+      "url": "https://cses.fi/problemset/task/2081",
+      "solvedCount": 2290,
+      "solvedRate": 59.2
+    },
+    {
+      "externalId": "2164",
+      "title": "Josephus Queries",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2164",
+      "solvedCount": 6249,
+      "solvedRate": 80.8
+    },
+    {
+      "externalId": "1095",
+      "title": "Exponentiation",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1095",
+      "solvedCount": 30153,
+      "solvedRate": 94.1
+    },
+    {
+      "externalId": "1712",
+      "title": "Exponentiation II",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1712",
+      "solvedCount": 20933,
+      "solvedRate": 84.6
+    },
+    {
+      "externalId": "1713",
+      "title": "Counting Divisors",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1713",
+      "solvedCount": 27746,
+      "solvedRate": 89
+    },
+    {
+      "externalId": "1081",
+      "title": "Common Divisors",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1081",
+      "solvedCount": 17744,
+      "solvedRate": 87
+    },
+    {
+      "externalId": "1082",
+      "title": "Sum of Divisors",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1082",
+      "solvedCount": 10169,
+      "solvedRate": 69.1
+    },
+    {
+      "externalId": "2182",
+      "title": "Divisor Analysis",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2182",
+      "solvedCount": 6957,
+      "solvedRate": 76.3
+    },
+    {
+      "externalId": "2185",
+      "title": "Prime Multiples",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2185",
+      "solvedCount": 8124,
+      "solvedRate": 86.8
+    },
+    {
+      "externalId": "2417",
+      "title": "Counting Coprime Pairs",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2417",
+      "solvedCount": 5389,
+      "solvedRate": 87.4
+    },
+    {
+      "externalId": "3396",
+      "title": "Next Prime",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3396",
+      "solvedCount": 3087,
+      "solvedRate": 88.4
+    },
+    {
+      "externalId": "1079",
+      "title": "Binomial Coefficients",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1079",
+      "solvedCount": 13017,
+      "solvedRate": 90.8
+    },
+    {
+      "externalId": "1715",
+      "title": "Creating Strings II",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1715",
+      "solvedCount": 10739,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "1716",
+      "title": "Distributing Apples",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1716",
+      "solvedCount": 10268,
+      "solvedRate": 93.3
+    },
+    {
+      "externalId": "1717",
+      "title": "Christmas Party",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1717",
+      "solvedCount": 8535,
+      "solvedRate": 94
+    },
+    {
+      "externalId": "3397",
+      "title": "Permutation Order",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3397",
+      "solvedCount": 1497,
+      "solvedRate": 97.6
+    },
+    {
+      "externalId": "3398",
+      "title": "Permutation Rounds",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3398",
+      "solvedCount": 2206,
+      "solvedRate": 91.5
+    },
+    {
+      "externalId": "2064",
+      "title": "Bracket Sequences I",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2064",
+      "solvedCount": 5703,
+      "solvedRate": 92.5
+    },
+    {
+      "externalId": "2187",
+      "title": "Bracket Sequences II",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2187",
+      "solvedCount": 3083,
+      "solvedRate": 88.5
+    },
+    {
+      "externalId": "2209",
+      "title": "Counting Necklaces",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2209",
+      "solvedCount": 2794,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "2210",
+      "title": "Counting Grids",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2210",
+      "solvedCount": 2372,
+      "solvedRate": 94.6
+    },
+    {
+      "externalId": "1722",
+      "title": "Fibonacci Numbers",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1722",
+      "solvedCount": 8532,
+      "solvedRate": 80.7
+    },
+    {
+      "externalId": "1096",
+      "title": "Throwing Dice",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1096",
+      "solvedCount": 4486,
+      "solvedRate": 92.8
+    },
+    {
+      "externalId": "1723",
+      "title": "Graph Paths I",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1723",
+      "solvedCount": 4363,
+      "solvedRate": 94.1
+    },
+    {
+      "externalId": "1724",
+      "title": "Graph Paths II",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1724",
+      "solvedCount": 3667,
+      "solvedRate": 95.8
+    },
+    {
+      "externalId": "3154",
+      "title": "System of Linear Equations",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3154",
+      "solvedCount": 750,
+      "solvedRate": 93.3
+    },
+    {
+      "externalId": "3355",
+      "title": "Sum of Four Squares",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3355",
+      "solvedCount": 1075,
+      "solvedRate": 85
+    },
+    {
+      "externalId": "3406",
+      "title": "Triangle Number Sums",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/3406",
+      "solvedCount": 944,
+      "solvedRate": 84.8
+    },
+    {
+      "externalId": "1725",
+      "title": "Dice Probability",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1725",
+      "solvedCount": 3809,
+      "solvedRate": 93.3
+    },
+    {
+      "externalId": "1726",
+      "title": "Moving Robots",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1726",
+      "solvedCount": 2004,
+      "solvedRate": 95.2
+    },
+    {
+      "externalId": "1727",
+      "title": "Candy Lottery",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1727",
+      "solvedCount": 2177,
+      "solvedRate": 56.6
+    },
+    {
+      "externalId": "1728",
+      "title": "Inversion Probability",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1728",
+      "solvedCount": 678,
+      "solvedRate": 24
+    },
+    {
+      "externalId": "1729",
+      "title": "Stick Game",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1729",
+      "solvedCount": 4389,
+      "solvedRate": 97.8
+    },
+    {
+      "externalId": "1730",
+      "title": "Nim Game I",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1730",
+      "solvedCount": 5852,
+      "solvedRate": 96.6
+    },
+    {
+      "externalId": "1098",
+      "title": "Nim Game II",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1098",
+      "solvedCount": 4629,
+      "solvedRate": 96.4
+    },
+    {
+      "externalId": "1099",
+      "title": "Stair Game",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/1099",
+      "solvedCount": 3165,
+      "solvedRate": 92.6
+    },
+    {
+      "externalId": "2207",
+      "title": "Grundy's Game",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2207",
+      "solvedCount": 2215,
+      "solvedRate": 76.9
+    },
+    {
+      "externalId": "2208",
+      "title": "Another Game",
+      "category": "Mathematics",
+      "url": "https://cses.fi/problemset/task/2208",
+      "solvedCount": 2507,
+      "solvedRate": 93.4
+    },
+    {
+      "externalId": "1731",
+      "title": "Word Combinations",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1731",
+      "solvedCount": 7601,
+      "solvedRate": 71.5
+    },
+    {
+      "externalId": "1753",
+      "title": "String Matching",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1753",
+      "solvedCount": 14390,
+      "solvedRate": 76.1
+    },
+    {
+      "externalId": "1732",
+      "title": "Finding Borders",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1732",
+      "solvedCount": 10621,
+      "solvedRate": 92.2
+    },
+    {
+      "externalId": "1733",
+      "title": "Finding Periods",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1733",
+      "solvedCount": 7643,
+      "solvedRate": 89.4
+    },
+    {
+      "externalId": "1110",
+      "title": "Minimal Rotation",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1110",
+      "solvedCount": 3828,
+      "solvedRate": 69.6
+    },
+    {
+      "externalId": "1111",
+      "title": "Longest Palindrome",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1111",
+      "solvedCount": 5586,
+      "solvedRate": 77.9
+    },
+    {
+      "externalId": "3138",
+      "title": "All Palindromes",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/3138",
+      "solvedCount": 1145,
+      "solvedRate": 90.2
+    },
+    {
+      "externalId": "1112",
+      "title": "Required Substring",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1112",
+      "solvedCount": 2143,
+      "solvedRate": 68.1
+    },
+    {
+      "externalId": "2420",
+      "title": "Palindrome Queries",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2420",
+      "solvedCount": 2605,
+      "solvedRate": 87.2
+    },
+    {
+      "externalId": "2102",
+      "title": "Finding Patterns",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2102",
+      "solvedCount": 2540,
+      "solvedRate": 73.5
+    },
+    {
+      "externalId": "2103",
+      "title": "Counting Patterns",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2103",
+      "solvedCount": 2398,
+      "solvedRate": 83.1
+    },
+    {
+      "externalId": "2104",
+      "title": "Pattern Positions",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2104",
+      "solvedCount": 2029,
+      "solvedRate": 84
+    },
+    {
+      "externalId": "2105",
+      "title": "Distinct Substrings",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2105",
+      "solvedCount": 2254,
+      "solvedRate": 85.1
+    },
+    {
+      "externalId": "1149",
+      "title": "Distinct Subsequences",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1149",
+      "solvedCount": 1465,
+      "solvedRate": 94.9
+    },
+    {
+      "externalId": "2106",
+      "title": "Repeating Substring",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2106",
+      "solvedCount": 2412,
+      "solvedRate": 87.8
+    },
+    {
+      "externalId": "2107",
+      "title": "String Functions",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2107",
+      "solvedCount": 2116,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "3225",
+      "title": "Inverse Suffix Array",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/3225",
+      "solvedCount": 439,
+      "solvedRate": 88.5
+    },
+    {
+      "externalId": "1113",
+      "title": "String Transform",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/1113",
+      "solvedCount": 738,
+      "solvedRate": 85.1
+    },
+    {
+      "externalId": "2108",
+      "title": "Substring Order I",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2108",
+      "solvedCount": 1542,
+      "solvedRate": 91.2
+    },
+    {
+      "externalId": "2109",
+      "title": "Substring Order II",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2109",
+      "solvedCount": 1046,
+      "solvedRate": 79.1
+    },
+    {
+      "externalId": "2110",
+      "title": "Substring Distribution",
+      "category": "String Algorithms",
+      "url": "https://cses.fi/problemset/task/2110",
+      "solvedCount": 1429,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "2189",
+      "title": "Point Location Test",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2189",
+      "solvedCount": 9088,
+      "solvedRate": 90.5
+    },
+    {
+      "externalId": "2190",
+      "title": "Line Segment Intersection",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2190",
+      "solvedCount": 5429,
+      "solvedRate": 81.2
+    },
+    {
+      "externalId": "2191",
+      "title": "Polygon Area",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2191",
+      "solvedCount": 6190,
+      "solvedRate": 95.1
+    },
+    {
+      "externalId": "2192",
+      "title": "Point in Polygon",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2192",
+      "solvedCount": 3512,
+      "solvedRate": 80.4
+    },
+    {
+      "externalId": "2193",
+      "title": "Polygon Lattice Points",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2193",
+      "solvedCount": 2835,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "2194",
+      "title": "Minimum Euclidean Distance",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2194",
+      "solvedCount": 2522,
+      "solvedRate": 72.6
+    },
+    {
+      "externalId": "2195",
+      "title": "Convex Hull",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/2195",
+      "solvedCount": 4160,
+      "solvedRate": 85.1
+    },
+    {
+      "externalId": "3410",
+      "title": "Maximum Manhattan Distances",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3410",
+      "solvedCount": 1029,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "3411",
+      "title": "All Manhattan Distances",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3411",
+      "solvedCount": 1057,
+      "solvedRate": 91
+    },
+    {
+      "externalId": "1740",
+      "title": "Intersection Points",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/1740",
+      "solvedCount": 2503,
+      "solvedRate": 93
+    },
+    {
+      "externalId": "3427",
+      "title": "Line Segments Trace I",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3427",
+      "solvedCount": 553,
+      "solvedRate": 96.8
+    },
+    {
+      "externalId": "3428",
+      "title": "Line Segments Trace II",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3428",
+      "solvedCount": 461,
+      "solvedRate": 95.6
+    },
+    {
+      "externalId": "3429",
+      "title": "Lines and Queries I",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3429",
+      "solvedCount": 605,
+      "solvedRate": 95.9
+    },
+    {
+      "externalId": "3430",
+      "title": "Lines and Queries II",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/3430",
+      "solvedCount": 540,
+      "solvedRate": 96.3
+    },
+    {
+      "externalId": "1741",
+      "title": "Area of Rectangles",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/1741",
+      "solvedCount": 1494,
+      "solvedRate": 90.4
+    },
+    {
+      "externalId": "1742",
+      "title": "Robot Path",
+      "category": "Geometry",
+      "url": "https://cses.fi/problemset/task/1742",
+      "solvedCount": 417,
+      "solvedRate": 56.2
+    },
+    {
+      "externalId": "1628",
+      "title": "Meet in the Middle",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/1628",
+      "solvedCount": 8806,
+      "solvedRate": 75.2
+    },
+    {
+      "externalId": "2136",
+      "title": "Hamming Distance",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2136",
+      "solvedCount": 3853,
+      "solvedRate": 91.8
+    },
+    {
+      "externalId": "3360",
+      "title": "Corner Subgrid Check",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/3360",
+      "solvedCount": 411,
+      "solvedRate": 51.2
+    },
+    {
+      "externalId": "2137",
+      "title": "Corner Subgrid Count",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2137",
+      "solvedCount": 2595,
+      "solvedRate": 87.8
+    },
+    {
+      "externalId": "2138",
+      "title": "Reachable Nodes",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2138",
+      "solvedCount": 2745,
+      "solvedRate": 93.6
+    },
+    {
+      "externalId": "2143",
+      "title": "Reachability Queries",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2143",
+      "solvedCount": 1845,
+      "solvedRate": 85.7
+    },
+    {
+      "externalId": "2072",
+      "title": "Cut and Paste",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2072",
+      "solvedCount": 1917,
+      "solvedRate": 91
+    },
+    {
+      "externalId": "2073",
+      "title": "Substring Reversals",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2073",
+      "solvedCount": 1691,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "2074",
+      "title": "Reversals and Sums",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2074",
+      "solvedCount": 1711,
+      "solvedRate": 93.8
+    },
+    {
+      "externalId": "2076",
+      "title": "Necessary Roads",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2076",
+      "solvedCount": 2562,
+      "solvedRate": 97.6
+    },
+    {
+      "externalId": "2077",
+      "title": "Necessary Cities",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2077",
+      "solvedCount": 2354,
+      "solvedRate": 96
+    },
+    {
+      "externalId": "2078",
+      "title": "Eulerian Subgraphs",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2078",
+      "solvedCount": 973,
+      "solvedRate": 95.2
+    },
+    {
+      "externalId": "2084",
+      "title": "Monster Game I",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2084",
+      "solvedCount": 1499,
+      "solvedRate": 91
+    },
+    {
+      "externalId": "2085",
+      "title": "Monster Game II",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2085",
+      "solvedCount": 1324,
+      "solvedRate": 94
+    },
+    {
+      "externalId": "2086",
+      "title": "Subarray Squares",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2086",
+      "solvedCount": 1869,
+      "solvedRate": 86.9
+    },
+    {
+      "externalId": "2087",
+      "title": "Houses and Schools",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2087",
+      "solvedCount": 1002,
+      "solvedRate": 85.2
+    },
+    {
+      "externalId": "2088",
+      "title": "Knuth Division",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2088",
+      "solvedCount": 1195,
+      "solvedRate": 89.5
+    },
+    {
+      "externalId": "2111",
+      "title": "Apples and Bananas",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2111",
+      "solvedCount": 1430,
+      "solvedRate": 93.2
+    },
+    {
+      "externalId": "2112",
+      "title": "One Bit Positions",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2112",
+      "solvedCount": 1062,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "2113",
+      "title": "Signal Processing",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2113",
+      "solvedCount": 1066,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "2101",
+      "title": "New Roads Queries",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2101",
+      "solvedCount": 2796,
+      "solvedRate": 84.1
+    },
+    {
+      "externalId": "2133",
+      "title": "Dynamic Connectivity",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2133",
+      "solvedCount": 1290,
+      "solvedRate": 90
+    },
+    {
+      "externalId": "2121",
+      "title": "Parcel Delivery",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2121",
+      "solvedCount": 1027,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "2129",
+      "title": "Task Assignment",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2129",
+      "solvedCount": 1192,
+      "solvedRate": 93.2
+    },
+    {
+      "externalId": "2130",
+      "title": "Distinct Routes II",
+      "category": "Advanced Techniques",
+      "url": "https://cses.fi/problemset/task/2130",
+      "solvedCount": 786,
+      "solvedRate": 89.3
+    },
+    {
+      "externalId": "3220",
+      "title": "Sliding Window Sum",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3220",
+      "solvedCount": 9142,
+      "solvedRate": 96.9
+    },
+    {
+      "externalId": "3221",
+      "title": "Sliding Window Minimum",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3221",
+      "solvedCount": 6880,
+      "solvedRate": 87.9
+    },
+    {
+      "externalId": "3426",
+      "title": "Sliding Window Xor",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3426",
+      "solvedCount": 6742,
+      "solvedRate": 98.6
+    },
+    {
+      "externalId": "3405",
+      "title": "Sliding Window Or",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3405",
+      "solvedCount": 3083,
+      "solvedRate": 61.6
+    },
+    {
+      "externalId": "3222",
+      "title": "Sliding Window Distinct Values",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3222",
+      "solvedCount": 4892,
+      "solvedRate": 87.2
+    },
+    {
+      "externalId": "3224",
+      "title": "Sliding Window Mode",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3224",
+      "solvedCount": 3751,
+      "solvedRate": 94.7
+    },
+    {
+      "externalId": "3219",
+      "title": "Sliding Window Mex",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3219",
+      "solvedCount": 3537,
+      "solvedRate": 95.3
+    },
+    {
+      "externalId": "1076",
+      "title": "Sliding Window Median",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/1076",
+      "solvedCount": 15814,
+      "solvedRate": 88.2
+    },
+    {
+      "externalId": "1077",
+      "title": "Sliding Window Cost",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/1077",
+      "solvedCount": 10311,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "3223",
+      "title": "Sliding Window Inversions",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3223",
+      "solvedCount": 1961,
+      "solvedRate": 94.8
+    },
+    {
+      "externalId": "3227",
+      "title": "Sliding Window Advertisement",
+      "category": "Sliding Window Problems",
+      "url": "https://cses.fi/problemset/task/3227",
+      "solvedCount": 391,
+      "solvedRate": 65.9
+    },
+    {
+      "externalId": "3112",
+      "title": "Hidden Integer",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3112",
+      "solvedCount": 3227,
+      "solvedRate": 95.8
+    },
+    {
+      "externalId": "3139",
+      "title": "Hidden Permutation",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3139",
+      "solvedCount": 1465,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "3305",
+      "title": "K-th Highest Score",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3305",
+      "solvedCount": 684,
+      "solvedRate": 82.9
+    },
+    {
+      "externalId": "3228",
+      "title": "Permuted Binary Strings",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3228",
+      "solvedCount": 788,
+      "solvedRate": 97.6
+    },
+    {
+      "externalId": "3273",
+      "title": "Colored Chairs",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3273",
+      "solvedCount": 734,
+      "solvedRate": 94.3
+    },
+    {
+      "externalId": "3140",
+      "title": "Inversion Sorting",
+      "category": "Interactive Problems",
+      "url": "https://cses.fi/problemset/task/3140",
+      "solvedCount": 441,
+      "solvedRate": 90
+    },
+    {
+      "externalId": "1146",
+      "title": "Counting Bits",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/1146",
+      "solvedCount": 6731,
+      "solvedRate": 78.3
+    },
+    {
+      "externalId": "1655",
+      "title": "Maximum Xor Subarray",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/1655",
+      "solvedCount": 3993,
+      "solvedRate": 87.7
+    },
+    {
+      "externalId": "3191",
+      "title": "Maximum Xor Subset",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3191",
+      "solvedCount": 1584,
+      "solvedRate": 91.1
+    },
+    {
+      "externalId": "3211",
+      "title": "Number of Subset Xors",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3211",
+      "solvedCount": 1383,
+      "solvedRate": 97.8
+    },
+    {
+      "externalId": "3192",
+      "title": "K Subset Xors",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3192",
+      "solvedCount": 730,
+      "solvedRate": 86.4
+    },
+    {
+      "externalId": "3233",
+      "title": "All Subarray Xors",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3233",
+      "solvedCount": 438,
+      "solvedRate": 65.7
+    },
+    {
+      "externalId": "2419",
+      "title": "Xor Pyramid Peak",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/2419",
+      "solvedCount": 2635,
+      "solvedRate": 84.2
+    },
+    {
+      "externalId": "3194",
+      "title": "Xor Pyramid Diagonal",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3194",
+      "solvedCount": 503,
+      "solvedRate": 89.7
+    },
+    {
+      "externalId": "3195",
+      "title": "Xor Pyramid Row",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3195",
+      "solvedCount": 433,
+      "solvedRate": 86.6
+    },
+    {
+      "externalId": "1654",
+      "title": "SOS Bit Problem",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/1654",
+      "solvedCount": 2755,
+      "solvedRate": 94.6
+    },
+    {
+      "externalId": "3141",
+      "title": "And Subset Count",
+      "category": "Bitwise Operations",
+      "url": "https://cses.fi/problemset/task/3141",
+      "solvedCount": 693,
+      "solvedRate": 96.4
+    },
+    {
+      "externalId": "2214",
+      "title": "Inverse Inversions",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/2214",
+      "solvedCount": 2243,
+      "solvedRate": 93.7
+    },
+    {
+      "externalId": "2215",
+      "title": "Monotone Subsequences",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/2215",
+      "solvedCount": 1361,
+      "solvedRate": 84.9
+    },
+    {
+      "externalId": "3422",
+      "title": "Third Permutation",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/3422",
+      "solvedCount": 629,
+      "solvedRate": 81.9
+    },
+    {
+      "externalId": "3423",
+      "title": "Permutation Prime Sums",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/3423",
+      "solvedCount": 630,
+      "solvedRate": 93.6
+    },
+    {
+      "externalId": "1697",
+      "title": "Chess Tournament",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/1697",
+      "solvedCount": 1467,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "3424",
+      "title": "Distinct Sums Grid",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/3424",
+      "solvedCount": 239,
+      "solvedRate": 68.9
+    },
+    {
+      "externalId": "2423",
+      "title": "Filling Trominos",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/2423",
+      "solvedCount": 337,
+      "solvedRate": 59.8
+    },
+    {
+      "externalId": "2418",
+      "title": "Grid Path Construction",
+      "category": "Construction Problems",
+      "url": "https://cses.fi/problemset/task/2418",
+      "solvedCount": 194,
+      "solvedRate": 36.9
+    },
+    {
+      "externalId": "3303",
+      "title": "Nearest Shops",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3303",
+      "solvedCount": 1123,
+      "solvedRate": 79.4
+    },
+    {
+      "externalId": "1134",
+      "title": "Prüfer Code",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1134",
+      "solvedCount": 1837,
+      "solvedRate": 93.7
+    },
+    {
+      "externalId": "1702",
+      "title": "Tree Traversals",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1702",
+      "solvedCount": 1524,
+      "solvedRate": 91.8
+    },
+    {
+      "externalId": "1757",
+      "title": "Course Schedule II",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1757",
+      "solvedCount": 2602,
+      "solvedRate": 72.4
+    },
+    {
+      "externalId": "1756",
+      "title": "Acyclic Graph Edges",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1756",
+      "solvedCount": 2596,
+      "solvedRate": 94.5
+    },
+    {
+      "externalId": "2177",
+      "title": "Strongly Connected Edges",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/2177",
+      "solvedCount": 1934,
+      "solvedRate": 86.9
+    },
+    {
+      "externalId": "2179",
+      "title": "Even Outdegree Edges",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/2179",
+      "solvedCount": 1689,
+      "solvedRate": 86.3
+    },
+    {
+      "externalId": "1707",
+      "title": "Graph Girth",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1707",
+      "solvedCount": 4233,
+      "solvedRate": 89
+    },
+    {
+      "externalId": "3357",
+      "title": "Fixed Length Walk Queries",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3357",
+      "solvedCount": 560,
+      "solvedRate": 91.4
+    },
+    {
+      "externalId": "3111",
+      "title": "Transfer Speeds Sum",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3111",
+      "solvedCount": 625,
+      "solvedRate": 97.4
+    },
+    {
+      "externalId": "3407",
+      "title": "MST Edge Check",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3407",
+      "solvedCount": 1021,
+      "solvedRate": 92.8
+    },
+    {
+      "externalId": "3408",
+      "title": "MST Edge Set Check",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3408",
+      "solvedCount": 432,
+      "solvedRate": 90
+    },
+    {
+      "externalId": "3409",
+      "title": "MST Edge Cost",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3409",
+      "solvedCount": 600,
+      "solvedRate": 96.2
+    },
+    {
+      "externalId": "1677",
+      "title": "Network Breakdown",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1677",
+      "solvedCount": 1453,
+      "solvedRate": 92.6
+    },
+    {
+      "externalId": "3114",
+      "title": "Tree Coin Collecting I",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3114",
+      "solvedCount": 534,
+      "solvedRate": 92.9
+    },
+    {
+      "externalId": "3149",
+      "title": "Tree Coin Collecting II",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3149",
+      "solvedCount": 312,
+      "solvedRate": 88.6
+    },
+    {
+      "externalId": "1700",
+      "title": "Tree Isomorphism I",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1700",
+      "solvedCount": 1314,
+      "solvedRate": 85.2
+    },
+    {
+      "externalId": "1701",
+      "title": "Tree Isomorphism II",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1701",
+      "solvedCount": 1100,
+      "solvedRate": 87.9
+    },
+    {
+      "externalId": "1699",
+      "title": "Flight Route Requests",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1699",
+      "solvedCount": 633,
+      "solvedRate": 81.4
+    },
+    {
+      "externalId": "1703",
+      "title": "Critical Cities",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1703",
+      "solvedCount": 550,
+      "solvedRate": 68
+    },
+    {
+      "externalId": "1203",
+      "title": "Visiting Cities",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1203",
+      "solvedCount": 828,
+      "solvedRate": 77.8
+    },
+    {
+      "externalId": "3308",
+      "title": "Graph Coloring",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3308",
+      "solvedCount": 351,
+      "solvedRate": 86
+    },
+    {
+      "externalId": "3158",
+      "title": "Bus Companies",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3158",
+      "solvedCount": 404,
+      "solvedRate": 97.6
+    },
+    {
+      "externalId": "3358",
+      "title": "Split into Two Paths",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/3358",
+      "solvedCount": 164,
+      "solvedRate": 61
+    },
+    {
+      "externalId": "1704",
+      "title": "Network Renovation",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1704",
+      "solvedCount": 1097,
+      "solvedRate": 76.9
+    },
+    {
+      "externalId": "1705",
+      "title": "Forbidden Cities",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1705",
+      "solvedCount": 1075,
+      "solvedRate": 79.1
+    },
+    {
+      "externalId": "1752",
+      "title": "Creating Offices",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1752",
+      "solvedCount": 511,
+      "solvedRate": 77.5
+    },
+    {
+      "externalId": "1685",
+      "title": "New Flight Routes",
+      "category": "Advanced Graph Problems",
+      "url": "https://cses.fi/problemset/task/1685",
+      "solvedCount": 456,
+      "solvedRate": 41.1
+    },
+    {
+      "externalId": "3413",
+      "title": "Filled Subgrid Count I",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3413",
+      "solvedCount": 900,
+      "solvedRate": 90
+    },
+    {
+      "externalId": "3414",
+      "title": "Filled Subgrid Count II",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3414",
+      "solvedCount": 492,
+      "solvedRate": 82.3
+    },
+    {
+      "externalId": "3415",
+      "title": "All Letter Subgrid Count I",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3415",
+      "solvedCount": 287,
+      "solvedRate": 71.6
+    },
+    {
+      "externalId": "3416",
+      "title": "All Letter Subgrid Count II",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3416",
+      "solvedCount": 180,
+      "solvedRate": 69
+    },
+    {
+      "externalId": "3417",
+      "title": "Border Subgrid Count I",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3417",
+      "solvedCount": 145,
+      "solvedRate": 59.7
+    },
+    {
+      "externalId": "3418",
+      "title": "Border Subgrid Count II",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3418",
+      "solvedCount": 163,
+      "solvedRate": 87.6
+    },
+    {
+      "externalId": "3400",
+      "title": "Raab Game II",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3400",
+      "solvedCount": 171,
+      "solvedRate": 89.5
+    },
+    {
+      "externalId": "1080",
+      "title": "Empty String",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/1080",
+      "solvedCount": 2040,
+      "solvedRate": 82.8
+    },
+    {
+      "externalId": "2229",
+      "title": "Permutation Inversions",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2229",
+      "solvedCount": 1188,
+      "solvedRate": 91
+    },
+    {
+      "externalId": "2176",
+      "title": "Counting Bishops",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2176",
+      "solvedCount": 482,
+      "solvedRate": 90.3
+    },
+    {
+      "externalId": "2228",
+      "title": "Counting Sequences",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2228",
+      "solvedCount": 817,
+      "solvedRate": 93.7
+    },
+    {
+      "externalId": "1078",
+      "title": "Grid Paths II",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/1078",
+      "solvedCount": 897,
+      "solvedRate": 79.6
+    },
+    {
+      "externalId": "1075",
+      "title": "Counting Permutations",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/1075",
+      "solvedCount": 1042,
+      "solvedRate": 89.3
+    },
+    {
+      "externalId": "2429",
+      "title": "Grid Completion",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2429",
+      "solvedCount": 291,
+      "solvedRate": 81.1
+    },
+    {
+      "externalId": "2421",
+      "title": "Counting Reorders",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2421",
+      "solvedCount": 327,
+      "solvedRate": 73.8
+    },
+    {
+      "externalId": "3232",
+      "title": "Tournament Graph Distribution",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3232",
+      "solvedCount": 173,
+      "solvedRate": 94
+    },
+    {
+      "externalId": "3157",
+      "title": "Collecting Numbers Distribution",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/3157",
+      "solvedCount": 174,
+      "solvedRate": 95.6
+    },
+    {
+      "externalId": "2415",
+      "title": "Functional Graph Distribution",
+      "category": "Counting Problems",
+      "url": "https://cses.fi/problemset/task/2415",
+      "solvedCount": 299,
+      "solvedRate": 82.6
+    },
+    {
+      "externalId": "1087",
+      "title": "Shortest Subsequence",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1087",
+      "solvedCount": 3412,
+      "solvedRate": 77.2
+    },
+    {
+      "externalId": "3150",
+      "title": "Distinct Values Sum",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3150",
+      "solvedCount": 971,
+      "solvedRate": 97.5
+    },
+    {
+      "externalId": "3190",
+      "title": "Distinct Values Splits",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3190",
+      "solvedCount": 687,
+      "solvedRate": 93.9
+    },
+    {
+      "externalId": "1670",
+      "title": "Swap Game",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1670",
+      "solvedCount": 2360,
+      "solvedRate": 78.8
+    },
+    {
+      "externalId": "3175",
+      "title": "Beautiful Permutation II",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3175",
+      "solvedCount": 892,
+      "solvedRate": 65.5
+    },
+    {
+      "externalId": "2422",
+      "title": "Multiplication Table",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/2422",
+      "solvedCount": 8206,
+      "solvedRate": 90.2
+    },
+    {
+      "externalId": "3151",
+      "title": "Bubble Sort Rounds I",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3151",
+      "solvedCount": 635,
+      "solvedRate": 88.9
+    },
+    {
+      "externalId": "3152",
+      "title": "Bubble Sort Rounds II",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3152",
+      "solvedCount": 451,
+      "solvedRate": 91.3
+    },
+    {
+      "externalId": "3306",
+      "title": "Nearest Campsites I",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3306",
+      "solvedCount": 284,
+      "solvedRate": 87.1
+    },
+    {
+      "externalId": "3307",
+      "title": "Nearest Campsites II",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3307",
+      "solvedCount": 279,
+      "solvedRate": 93
+    },
+    {
+      "externalId": "1142",
+      "title": "Advertisement",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1142",
+      "solvedCount": 5200,
+      "solvedRate": 94.7
+    },
+    {
+      "externalId": "2186",
+      "title": "Special Substrings",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/2186",
+      "solvedCount": 1142,
+      "solvedRate": 91.4
+    },
+    {
+      "externalId": "3169",
+      "title": "Counting LCM Arrays",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3169",
+      "solvedCount": 437,
+      "solvedRate": 92.6
+    },
+    {
+      "externalId": "3193",
+      "title": "Square Subsets",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3193",
+      "solvedCount": 325,
+      "solvedRate": 90.8
+    },
+    {
+      "externalId": "3294",
+      "title": "Subarray Sum Constraints",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3294",
+      "solvedCount": 693,
+      "solvedRate": 94.4
+    },
+    {
+      "externalId": "3213",
+      "title": "Water Containers Moves",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3213",
+      "solvedCount": 273,
+      "solvedRate": 94.8
+    },
+    {
+      "externalId": "3214",
+      "title": "Water Containers Queries",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3214",
+      "solvedCount": 308,
+      "solvedRate": 96
+    },
+    {
+      "externalId": "2425",
+      "title": "Stack Weights",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/2425",
+      "solvedCount": 690,
+      "solvedRate": 84.4
+    },
+    {
+      "externalId": "3301",
+      "title": "Maximum Average Subarrays",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3301",
+      "solvedCount": 259,
+      "solvedRate": 91.5
+    },
+    {
+      "externalId": "3302",
+      "title": "Subsets with Fixed Average",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3302",
+      "solvedCount": 310,
+      "solvedRate": 92.3
+    },
+    {
+      "externalId": "3361",
+      "title": "Two Array Average",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3361",
+      "solvedCount": 314,
+      "solvedRate": 90.8
+    },
+    {
+      "externalId": "1747",
+      "title": "Pyramid Array",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1747",
+      "solvedCount": 944,
+      "solvedRate": 83.8
+    },
+    {
+      "externalId": "3404",
+      "title": "Permutation Subsequence",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/3404",
+      "solvedCount": 358,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "1188",
+      "title": "Bit Inversions",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1188",
+      "solvedCount": 2692,
+      "solvedRate": 89.2
+    },
+    {
+      "externalId": "1086",
+      "title": "Writing Numbers",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1086",
+      "solvedCount": 849,
+      "solvedRate": 92.8
+    },
+    {
+      "externalId": "2427",
+      "title": "Letter Pair Move Game",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/2427",
+      "solvedCount": 258,
+      "solvedRate": 74.4
+    },
+    {
+      "externalId": "1147",
+      "title": "Maximum Building I",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1147",
+      "solvedCount": 2419,
+      "solvedRate": 95.7
+    },
+    {
+      "externalId": "1162",
+      "title": "Sorting Methods",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1162",
+      "solvedCount": 901,
+      "solvedRate": 94.1
+    },
+    {
+      "externalId": "1191",
+      "title": "Cyclic Array",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/1191",
+      "solvedCount": 1471,
+      "solvedRate": 89
+    },
+    {
+      "externalId": "2414",
+      "title": "List of Sums",
+      "category": "Additional Problems I",
+      "url": "https://cses.fi/problemset/task/2414",
+      "solvedCount": 585,
+      "solvedRate": 78.2
+    },
+    {
+      "externalId": "3215",
+      "title": "Bouncing Ball Steps",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3215",
+      "solvedCount": 366,
+      "solvedRate": 91.3
+    },
+    {
+      "externalId": "3216",
+      "title": "Bouncing Ball Cycle",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3216",
+      "solvedCount": 162,
+      "solvedRate": 75.7
+    },
+    {
+      "externalId": "3218",
+      "title": "Knight Moves Queries",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3218",
+      "solvedCount": 195,
+      "solvedRate": 85.2
+    },
+    {
+      "externalId": "3108",
+      "title": "K Subset Sums I",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3108",
+      "solvedCount": 301,
+      "solvedRate": 82.5
+    },
+    {
+      "externalId": "3109",
+      "title": "K Subset Sums II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3109",
+      "solvedCount": 182,
+      "solvedRate": 82.4
+    },
+    {
+      "externalId": "2132",
+      "title": "Increasing Array II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2132",
+      "solvedCount": 966,
+      "solvedRate": 88
+    },
+    {
+      "externalId": "1189",
+      "title": "Food Division",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1189",
+      "solvedCount": 612,
+      "solvedRate": 84.5
+    },
+    {
+      "externalId": "1698",
+      "title": "Swap Round Sorting",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1698",
+      "solvedCount": 476,
+      "solvedRate": 81.4
+    },
+    {
+      "externalId": "2430",
+      "title": "Binary Subsequences",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2430",
+      "solvedCount": 365,
+      "solvedRate": 72.1
+    },
+    {
+      "externalId": "1706",
+      "title": "School Excursion",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1706",
+      "solvedCount": 1600,
+      "solvedRate": 94.5
+    },
+    {
+      "externalId": "1709",
+      "title": "Coin Grid",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1709",
+      "solvedCount": 1109,
+      "solvedRate": 87.3
+    },
+    {
+      "externalId": "3312",
+      "title": "Grid Coloring II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3312",
+      "solvedCount": 205,
+      "solvedRate": 77.7
+    },
+    {
+      "externalId": "2426",
+      "title": "Programmers and Artists",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2426",
+      "solvedCount": 619,
+      "solvedRate": 74
+    },
+    {
+      "externalId": "2174",
+      "title": "Removing Digits II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2174",
+      "solvedCount": 265,
+      "solvedRate": 48.5
+    },
+    {
+      "externalId": "2180",
+      "title": "Coin Arrangement",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2180",
+      "solvedCount": 409,
+      "solvedRate": 76.6
+    },
+    {
+      "externalId": "3159",
+      "title": "Replace with Difference",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3159",
+      "solvedCount": 206,
+      "solvedRate": 85.5
+    },
+    {
+      "externalId": "2432",
+      "title": "Grid Puzzle I",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2432",
+      "solvedCount": 654,
+      "solvedRate": 91.6
+    },
+    {
+      "externalId": "2131",
+      "title": "Grid Puzzle II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2131",
+      "solvedCount": 642,
+      "solvedRate": 92.1
+    },
+    {
+      "externalId": "2115",
+      "title": "Bit Substrings",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2115",
+      "solvedCount": 478,
+      "solvedRate": 83.4
+    },
+    {
+      "externalId": "2075",
+      "title": "Reversal Sorting",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2075",
+      "solvedCount": 426,
+      "solvedRate": 83.9
+    },
+    {
+      "externalId": "1159",
+      "title": "Book Shop II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1159",
+      "solvedCount": 1527,
+      "solvedRate": 88
+    },
+    {
+      "externalId": "3161",
+      "title": "GCD Subsets",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3161",
+      "solvedCount": 583,
+      "solvedRate": 97.2
+    },
+    {
+      "externalId": "3402",
+      "title": "Minimum Cost Pairs",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3402",
+      "solvedCount": 207,
+      "solvedRate": 81.5
+    },
+    {
+      "externalId": "3425",
+      "title": "Same Sum Subsets",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3425",
+      "solvedCount": 184,
+      "solvedRate": 54.4
+    },
+    {
+      "externalId": "1157",
+      "title": "Mex Grid Queries",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1157",
+      "solvedCount": 974,
+      "solvedRate": 86
+    },
+    {
+      "externalId": "1148",
+      "title": "Maximum Building II",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1148",
+      "solvedCount": 526,
+      "solvedRate": 82.6
+    },
+    {
+      "externalId": "1161",
+      "title": "Stick Divisions",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1161",
+      "solvedCount": 4345,
+      "solvedRate": 86.1
+    },
+    {
+      "externalId": "3401",
+      "title": "Stick Difference",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/3401",
+      "solvedCount": 128,
+      "solvedRate": 34.3
+    },
+    {
+      "externalId": "1665",
+      "title": "Coding Company",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/1665",
+      "solvedCount": 1734,
+      "solvedRate": 77.1
+    },
+    {
+      "externalId": "2402",
+      "title": "Two Stacks Sorting",
+      "category": "Additional Problems II",
+      "url": "https://cses.fi/problemset/task/2402",
+      "solvedCount": 238,
+      "solvedRate": 34.1
+    }
+  ]
+}

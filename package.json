@@ -1,0 +1,58 @@
+{
+  "name": "cpp-cp-learning-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified cross-platform competitive programming learning platform (desktop / web / self-hosted).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @platform/desktop",
+    "dev:server": "npm run dev -w @platform/server",
+    "start:server": "npm run start -w @platform/server",
+    "build": "npm run build:web && npm run build:desktop",
+    "build:web": "npm run build:frontend -w @platform/desktop",
+    "build:desktop": "npm run build:desktop -w @platform/desktop",
+    "build:functions": "npm run build --prefix infrastructure/firebase/functions",
+    "test:rules": "npm run test:rules --prefix infrastructure/firebase",
+    "test:functions:emulator": "npm run build:functions && npm run test:functions --prefix infrastructure/firebase",
+    "test:emulators": "npm run test:rules && npm run test:functions:emulator",
+    "firebase:login": "node infrastructure/firebase/node_modules/firebase-tools/lib/bin/firebase.js login",
+    "firebase:wiki:deploy-rules": "node infrastructure/firebase/node_modules/firebase-tools/lib/bin/firebase.js deploy --only database --project recording-1f600 --config infrastructure/firebase/firebase.json",
+    "firebase:wiki:check": "node infrastructure/firebase/functions/scripts/publish-wiki.mjs",
+    "firebase:wiki:publish": "node infrastructure/firebase/functions/scripts/publish-wiki.mjs --apply",
+    "build:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File infrastructure/scripts/build-windows.ps1",
+    "test": "npm run test:ts && npm run test:rust",
+    "test:ts": "vitest run",
+    "test:rust": "cargo test -p native-core",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "migrate:check": "vitest run packages/database/src"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vite": "^7.2.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
